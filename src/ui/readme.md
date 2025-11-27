@@ -1,3 +1,0 @@
-*Gère l'interface utilisateur*
-
-- Boutons, menus, fenêtres,...

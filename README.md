@@ -4,15 +4,15 @@ La version officielle de DAGO LIFE :madagascar:
 
 Developpement avec le _langage C_ et le framework _Raylib 5.5_
 
-![Cover](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/prod/assets/images/dago_life.png)
+- La GDD de DAGO LIFE est disponible ici : [GDD.md](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/prod/docs/GDD.md) (À lire attentivement)
 
-# To compile in Windows:
+- Avant d'integrer des modifications, veuillez lire les règles d'écritures de code dans [NORM.md](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/prod/docs/NORM.md)
 
-> cd src/ <br>
-> gcc .\main.c .\graphics\*.c .\core\*.c -o ..\build\main.exe -lraylib -lgdi32 -lwinmm
+- Voir l'historique des modifications dans [HISTORY.md](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/prod/docs/HISTORY.md) 
 
-# To Compile in linux:
+## Compile and run in linux:
 
-> cd src/ <br>
-> gcc main.c _//_.c -o ../build/main -lraylib -lm -lpthread -ldl -lX11
-> <br>
+> make
+> ./build/dago_life
+
+![Cover](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/prod/docs/dago_life.png)

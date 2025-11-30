@@ -1,19 +1,26 @@
-TARGET = ./build/dago_life
-
-SRC = scripts/*.c
-
 CC = gcc
-
 CFLAGS = -Wall -std=c99 -O2
-
 LIBS = -lraylib -lm -ldl -lpthread -lGL -lX11
 
-all: $(TARGET)
+BUILD_DIR = ./build
 
-$(TARGET): $(SRC)
-	$(CC) $(CFLAGS) -o $(TARGET) $(SRC) $(LIBS)
+TARGET_DAGO = $(BUILD_DIR)/dago_life
+SRC_DAGO = scripts/data_management.c scripts/main.c scripts/mouse_func.c \
+			scripts/raylib_utils.c scripts/text_func.c 
+
+TARGET_SETTINGS = $(BUILD_DIR)/settings
+SRC_SETTINGS = scripts/settings_ui.c 
+
+
+$(TARGET_DAGO): $(SRC_DAGO)
+	mkdir -p $(BUILD_DIR)
+	$(CC) $(CFLAGS) -o $@ $(SRC_DAGO) $(LIBS)
+
+$(TARGET_SETTINGS): $(SRC_SETTINGS)
+	mkdir -p $(BUILD_DIR)
+	$(CC) $(CFLAGS) -o $@ $(SRC_SETTINGS) $(LIBS)
 
 clean:
-	rm -f $(TARGET)
+	rm -f $(TARGET_DAGO) $(TARGET_SETTINGS)
 
 rebuild: clean all

@@ -1,4 +1,4 @@
-#include "settings.h"
+#include "../includes/settings.h"
 
 const char *resolutions[3] = {"800x600", "1280x720", "1920x1080"};
 Font font;
@@ -33,8 +33,8 @@ void InitTheme() {
 
 void DrawButton(Rectangle r, const char *text, bool survol) {
     Color c = survol ? theme.button_hover : theme.button;
-    DrawRectangleRounded(r, 0.15f, 6, c);
     DrawRectangleRounded((Rectangle){r.x + 3, r.y + 3, r.width, r.height}, 0.15f, 6, theme.shadow);
+    DrawRectangleRounded(r, 0.15f, 6, c);
 
     Vector2 text_size = MeasureTextEx(font, text, 22, 1);
     float posX = r.x + (r.width - text_size.x) / 2.0f;

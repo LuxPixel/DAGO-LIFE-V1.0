@@ -2,8 +2,12 @@
 #define DLF_H
 
 #include "raylib.h"
+#include "settings.h"
 #include <math.h>
+#include <stdio.h>
 #include <string.h>
+
+#define CONFIG_PATH    "assets/data/settings.cfg"
 
 typedef struct Button {
 	Rectangle rect;

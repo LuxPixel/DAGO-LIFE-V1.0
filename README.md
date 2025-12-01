@@ -12,7 +12,14 @@ Developpement avec le _langage C_ et le framework _Raylib 5.5_
 
 ## Compile and run in linux:
 
-> make
-> ./build/dago_life
+### dago_life:
+
+>make ./build/dago_life </br>
+>./build/dago_life
+
+### settings:
+
+>make ./build/settings </br>
+>./build/settings
 
 ![Cover](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/prod/docs/dago_life.png)

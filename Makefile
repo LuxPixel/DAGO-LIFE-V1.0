@@ -6,11 +6,12 @@ BUILD_DIR = ./build
 
 TARGET_DAGO = $(BUILD_DIR)/dago_life
 SRC_DAGO = scripts/data_management.c scripts/main.c scripts/mouse_func.c \
-			scripts/raylib_utils.c scripts/text_func.c 
+			scripts/raylib_utils.c scripts/text_func.c scripts/settings_manager.c
 
 TARGET_SETTINGS = $(BUILD_DIR)/settings
-SRC_SETTINGS = scripts/settings_ui.c 
+SRC_SETTINGS = scripts/settings_ui.c scripts/settings_manager.c \
 
+all: $(TARGET_DAGO) $(TARGET_SETTINGS)
 
 $(TARGET_DAGO): $(SRC_DAGO)
 	mkdir -p $(BUILD_DIR)

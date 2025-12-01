@@ -1,12 +1,7 @@
 #ifndef SETTINGS_H
 # define SETTINGS_H
 
-#include "raylib.h"
-#include <stdio.h>
-#include <string.h>
-
-#define CHEMIN_POLICE "assets/fonts/Montserrat-Bold.ttf"
-#define CHEMIN_CFG    "parametres.cfg"
+#define FONT_PATH "assets/fonts/Hack-Bold.ttf"
 
 typedef struct {
     Color bg;
@@ -16,6 +11,7 @@ typedef struct {
     Color text;
     Color accent;
     Color shadow;
+    Font  font;
 } Theme;
 
 typedef struct {
@@ -25,7 +21,8 @@ typedef struct {
     int right_touch;
 } Settings;
 
-
+void LoadSettings(Settings *settings);
+void SaveSettings(Settings *settings);
 
 #endif // !SETTINGS_H
 

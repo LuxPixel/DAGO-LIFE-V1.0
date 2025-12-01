@@ -1,22 +1,21 @@
 #include "../includes/dlf.h"
 
-
-
 int main(void)
 {
 	t_res res;
 	const int	screen_width = 1024;
 	const int	screen_height = 768;
 
-	InitWindow(screen_width, screen_height, "DAGO LIFE");
 	InitAudioDevice();
+	
+	InitWindow(screen_width, screen_height, "DAGO LIFE");
 
 	LoadResources(&res, screen_width, screen_height);
 
 	PlayMusicStream(res.bg_music);
 
-	int	money = 1500;
-	int	life = 3;
+	int			money = 1500;
+	int			life = 3;
 
 	float		alpha = 0.0f;
 	int			display_timer = 0;

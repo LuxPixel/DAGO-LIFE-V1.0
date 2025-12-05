@@ -65,5 +65,3 @@ void UpdatePlayer(Player *p, int screen_width)
     if (p->position.x < 15) p->position.x = 15;
     if (p->position.x > screen_width - 15) p->position.x = screen_width - 15;
 }
-
-

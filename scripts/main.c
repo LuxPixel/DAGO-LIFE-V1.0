@@ -2,7 +2,8 @@
 
 int main(void)
 {
-	t_res res;
+	t_res		res;
+	Player		player;
 	const int	screen_width = 1024;
 	const int	screen_height = 768;
 
@@ -11,6 +12,7 @@ int main(void)
 	InitWindow(screen_width, screen_height, "DAGO LIFE");
 
 	LoadResources(&res, screen_width, screen_height);
+	InitPlayer(&player, screen_width, screen_height);
 
 	PlayMusicStream(res.bg_music);
 
@@ -117,6 +119,7 @@ int main(void)
 				break;
 
 			case GAME_SCREEN:
+				UpdatePlayer(&player, screen_width);
 				if (IsKeyPressed(KEY_Q)) {
 					life--;
 					if (life <= 0) {
@@ -220,6 +223,8 @@ int main(void)
 		else if (res.current_state == GAME_SCREEN)
 		{
 			DrawRectangle(10, 10, 350, 140, Fade(BLACK, 0.5f));
+
+			DrawPlayer(player);
 
 			DrawText("life : ", 20, 20, 24, RED);
 

@@ -1,5 +1,14 @@
-#include "dlf.h"
+#include "../includes/dlf.h"
 
+void InitPlayer(Player *p, int screen_width, int screen_height)
+{
+    p->position = (Vector2){screen_width / 2, screen_height * 0.75};
+	p->state = IDLE;
+	p->speed = 200;
+	p->direction = 1;
+	p->anim_timer = 0;
+	p->anim_period = 0.15f;
+}
 
 void DrawPlayer(Player p)
 {
@@ -35,7 +44,7 @@ void DrawPlayer(Player p)
 }
 
 
-void UpdatePlayer(Player *p)
+void UpdatePlayer(Player *p, int screen_width)
 {
     float dt = GetFrameTime();
     bool moving = false;
@@ -53,8 +62,8 @@ void UpdatePlayer(Player *p)
     }
 
     // Limite écran
-    if (p->position.x < 0) p->position.x = 0;
-    if (p->position.x > 960) p->position.x = 960;
+    if (p->position.x < 15) p->position.x = 15;
+    if (p->position.x > screen_width - 15) p->position.x = screen_width - 15;
 }
 
 

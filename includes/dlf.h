@@ -9,10 +9,10 @@
 
 #define CONFIG_PATH    "assets/data/settings.cfg"
 
-
 //Player functions
+void InitPlayer(Player *p, int screen_width, int screen_height);
+void UpdatePlayer(Player *p, int screen_width);
 void DrawPlayer(Player p);
-void UpdatePlayer(Player *p);
 
 // Resources management
 void	LoadResources(t_res *res, int screen_width, int screen_height);

@@ -3,10 +3,7 @@
 
 #include "raylib.h"
 
-
-
-typedef enum { IDLE, WALK, RUN 
-} PlayerState;
+typedef enum { IDLE, WALK, RUN } PlayerState;
 
 typedef struct {
     Vector2 position;

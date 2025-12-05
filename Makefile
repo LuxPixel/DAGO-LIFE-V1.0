@@ -5,7 +5,7 @@ LIBS = -lraylib -lm -ldl -lpthread -lGL -lX11
 BUILD_DIR = ./build
 
 TARGET_DAGO = $(BUILD_DIR)/dago_life
-SRC_DAGO = scripts/data_management.c scripts/main.c scripts/mouse_func.c \
+SRC_DAGO = scripts/data_management.c scripts/main.c scripts/player.c scripts/mouse_func.c \
 			scripts/raylib_utils.c scripts/text_func.c scripts/settings_manager.c
 
 TARGET_SETTINGS = $(BUILD_DIR)/settings

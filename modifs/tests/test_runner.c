@@ -2,18 +2,28 @@
 
 int main(void)
 {
-	t_time time;
+	t_time	time;
+	t_sky 	sky;
+	t_sun	sun;
+
 	const int screenWidth = 800;
 	const int screenHeight = 600;
 
-	InitTime(&time); // Initialisation de time
+	InitTimeCycle(&time, &sky, &sun);
 	InitWindow(screenWidth, screenHeight, "TESTERS");
 
 	while (!WindowShouldClose())
 	{
 		// Appel des fonctions qui doivent être tésté
 		UpdateTime(&time);
-		printf("%d h : %d m : %d s\n", time.heures, time.minutes, time.secondes);
+		UpdateSky(&time, &sky);
+		printf("%d h : %d m : %d s\n", time.hours, time.minutes, time.secondes);
+		BeginDrawing();
+		ClearBackground(BLACK);
+		DrawSky(sky);
+		// DrawSun(&sun);
+		DrawTime(time);
+		EndDrawing();
 	}
 	CloseWindow();
 }

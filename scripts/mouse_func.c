@@ -11,7 +11,7 @@ void ChangeSelect(Vector2 mouse_pos, const Button buttons[], int btn_count, int 
 	}
 }
 
-// Verifie quand le bouton gauche du souris est préssé
+// Vérifie quand le bouton gauche du souris est préssé
 int	MousePressed(Vector2 mouse_pos, const Button buttons[], int btn_count)
 {
 	if (!IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) return (-1);

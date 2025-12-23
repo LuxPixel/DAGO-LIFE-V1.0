@@ -29,53 +29,16 @@ void DrawButton(Rectangle r, const char *text, bool survol, Theme theme) {
 }
 
 void DrawCursor(Rectangle bar, float value, Theme theme) {
-    DrawRectangleRounded(bar, 0.15f, 6, Fade(theme.panel, 0.8f));
+    DrawRectangleRounded(bar, 0.15f, 6, (Color){60, 60, 60, 230});
     DrawRectangleRounded((Rectangle){bar.x, bar.y, bar.width * value, bar.height},
-                         0.15f, 6, theme.accent);
+                         0.15f, 6, Fade(theme.accent, 0.80f));
     float px = bar.x + value * (bar.width - 16);
     DrawCircle(px + 8, bar.y + bar.height/2, bar.height/2 + 3, theme.accent);
 }
 
-const char *CheckKeyName(int key) {
-    const char *touch_name = GetKeyName(key);
-    if (touch_name == NULL) {
-        switch(key) {
-            case 263:
-                return ("LEFT");
-            case 262:
-                return ("RIGHT");
-                break;
-            case 265:
-                return ("UP");
-                break;
-            case 264:
-                return ("DOWN");
-                break;
-            case 32:
-                return ("SPACE");
-                break;
-            case 341:
-                return ("LEFT CTRL");
-                break;
-            case 345:
-                return ("RIGHT CTRL");
-                break;
-            case 340:
-                return ("LEFT SHIFT");
-                break;
-            case 344:
-                return ("RIGHT SHIFT");
-                break;
-            default:
-                return ("undefined");
-        }
-    }
-    else return (touch_name);
-}
-
 int main(void) {
     Theme theme;
-    const char *resolutions[3] = {"800x600", "1280x720", "1920x1080"};
+    const char *resolutions[3] = {"800x600", "1024x768", "1280x720"};
 
     InitWindow(1024, 600, "Dago Life - Paramètres");
 

@@ -9,7 +9,7 @@ SRC_DAGO = scripts/data_management.c scripts/main.c scripts/player.c scripts/mou
 			scripts/raylib_utils.c scripts/text_func.c scripts/settings_manager.c
 
 TARGET_SETTINGS = $(BUILD_DIR)/settings
-SRC_SETTINGS = scripts/settings_ui.c scripts/settings_manager.c \
+SRC_SETTINGS = scripts/settings_ui.c scripts/settings_manager.c scripts/key_management.c \
 
 all: $(TARGET_DAGO) $(TARGET_SETTINGS)
 

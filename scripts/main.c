@@ -4,8 +4,13 @@ int main(void)
 {
 	t_res		res;
 	Player		player;
-	const int	screen_width = 1024;
-	const int	screen_height = 768;
+	Settings	settings;
+
+	LoadSettings(&settings);
+
+	const int	resolutions[3][2] = { {800, 600}, {1024, 768}, {1280, 720}};
+	const int	screen_width = resolutions[settings.resolution_id][0];
+	const int	screen_height = resolutions[settings.resolution_id][1];
 
 	InitAudioDevice();
 	
@@ -54,6 +59,7 @@ int main(void)
 	{
 		float dt = GetFrameTime();
 		UpdateMusicStream(res.bg_music);
+		SetMusicVolume(res.bg_music, settings.volume);
 		mouse_pos = GetMousePosition();
 		switch (res.current_state)
 		{

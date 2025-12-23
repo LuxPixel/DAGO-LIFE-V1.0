@@ -15,4 +15,6 @@
 ### Milestone 2:
 
 - Ajout de modificateur de Paramètres
+- Lecture de données de sauvegarde (Resolution & volume)
+- Ajout du joueur ainsi que ses comportements dans le jeu 
 - Mis à jour de README.md

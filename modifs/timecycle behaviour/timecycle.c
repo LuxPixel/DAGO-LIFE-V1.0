@@ -2,7 +2,7 @@
  *	Test TimeCYCLE :/ (TEST N1) 
  */
 
-#include "test_utils.h"
+#include "timecycle.h"
 
 void sleep_sec(double sec)
 {

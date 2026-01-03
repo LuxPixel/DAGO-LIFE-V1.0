@@ -13,9 +13,9 @@ typedef struct s_objet{
 	struct s_objet	*next;
 } Objet;
 
-Objet	*new_objet(void);
-void	add_objet(Objet **objet);
-void	free_objet(Objet **objet);
-Objet	*last_objet(Objet *objet);
+Objet	*newItem(void);
+void	addItem(Objet **objet);
+void	freeItem(Objet **objet);
+Objet	*lastItem(Objet *objet);
 
 #endif

@@ -2,36 +2,36 @@
 
 int main(void)
 {
-    const int largeur = 1280;
-    const int hauteur = 720;
+    const int width = 1280;
+    const int height = 720;
 
-    InitWindow(largeur, hauteur, "Objets 64x64");
+    InitWindow(width, height, "Objets 64x64");
 
-    Image imgOeuf = GenImageColor(64, 64, YELLOW);
-    ImageDrawCircle(&imgOeuf, 32, 32, 25, WHITE);
-    ImageDrawCircle(&imgOeuf, 32, 32, 20, YELLOW);
+    Image eggs = GenImageColor(64, 64, YELLOW);
+    ImageDrawCircle(&eggs, 32, 32, 25, WHITE);
+    ImageDrawCircle(&eggs, 32, 32, 20, YELLOW);
 
-    Image imgRaisins = GenImageColor(64, 64, PURPLE);
+    Image grapes = GenImageColor(64, 64, PURPLE);
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 3; j++) {
-            ImageDrawCircle(&imgRaisins, 16 + i*16, 16 + j*16, 6, DARKPURPLE);
+            ImageDrawCircle(&grapes, 16 + i*16, 16 + j*16, 6, DARKPURPLE);
         }
     }
 
-    Texture2D textureOeuf = LoadTextureFromImage(imgOeuf);
-    Texture2D textureRaisins = LoadTextureFromImage(imgRaisins);
+    Texture2D texture_eggs = LoadTextureFromImage(eggs);
+    Texture2D texture_grapes = LoadTextureFromImage(grapes);
 
-    UnloadImage(imgOeuf);
-    UnloadImage(imgRaisins);
+    UnloadImage(eggs);
+    UnloadImage(grapes);
 
-    Rectangle positionObjets[] = {
+    Rectangle position_item[] = {
         {200, 200, 64, 64},
         {300, 200, 64, 64}
     };
 
     Texture2D textures[] = {
-        textureOeuf,
-        textureRaisins
+        texture_eggs,
+        texture_grapes
     };
 
     char* noms[] = {"Oeuf", "Raisins"};
@@ -48,11 +48,11 @@ int main(void)
 
         for (int i = 0; i < nombreObjets; i++)
         {
-            DrawRectangleRec(positionObjets[i], LIGHTGRAY);
-            DrawRectangleLinesEx(positionObjets[i], 2, GRAY);
-            DrawTexture(textures[i], positionObjets[i].x, positionObjets[i].y, WHITE);
-            DrawText(noms[i], positionObjets[i].x, positionObjets[i].y + 70, 22, DARKGRAY);
-            DrawText("64x64", positionObjets[i].x, positionObjets[i].y - 25, 16, BLUE);
+            DrawRectangleRec(position_item[i], LIGHTGRAY);
+            DrawRectangleLinesEx(position_item[i], 2, GRAY);
+            DrawTexture(textures[i], position_item[i].x, position_item[i].y, WHITE);
+            DrawText(noms[i], position_item[i].x, position_item[i].y + 70, 22, DARKGRAY);
+            DrawText("64x64", position_item[i].x, position_item[i].y - 25, 16, BLUE);
         }
 
         DrawText("Tous les objets sont en 64x64 pixels", 200, 350, 24, DARKGREEN);
@@ -60,8 +60,8 @@ int main(void)
         EndDrawing();
     }
 
-    UnloadTexture(textureOeuf);
-    UnloadTexture(textureRaisins);
+    UnloadTexture(texture_eggs);
+    UnloadTexture(texture_grapes);
 
     CloseWindow();
     return 0;

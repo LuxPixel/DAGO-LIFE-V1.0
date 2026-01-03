@@ -17,7 +17,7 @@ void	ft_putendl_fd(char *s, int fd)
 	write(fd, "\n", 1);
 }
 
-void	draw_inventory(Objet *objet, Objet *fond)
+void	drawInventory(Objet *objet, Objet *fond)
 {
 	int	x;
 	int	y;
@@ -50,7 +50,7 @@ void	draw_inventory(Objet *objet, Objet *fond)
 	}
 }
 
-void	fill_element(Objet *objet, char *path, int number, char *nom)
+void	fillElement(Objet *objet, char *path, int number, char *nom)
 {
 	objet->image = LoadTexture(path);
 	strcpy(objet->nom, nom);
@@ -71,24 +71,24 @@ int	main(void)
 	SetTargetFPS(60);
 	while (i < 10)
 	{
-		add_objet(&fond);
-		tmp = last_objet(fond);
-		fill_element(tmp, "inventory.png", 1, "inventory");
+		addItem(&fond);
+		tmp = lastItem(fond);
+		fillElement(tmp, "inventory.png", 1, "inventory");
 		i++;
 	}
-	add_objet(&objet);
-	fill_element(last_objet(objet), "image/Icon_01.png", 1, "icone_1");
-	add_objet(&objet);
-	fill_element(last_objet(objet), "image/Icon_02.png", 1, "icone_2");
-	add_objet(&objet);
-	fill_element(last_objet(objet), "image/Icon_03.png", 1, "icone_3");
-	add_objet(&objet);
-	fill_element(last_objet(objet), "image/Icon_04.png", 1, "icone_3");
+	addItem(&objet);
+	fillElement(lastItem(objet), "image/Icon_01.png", 1, "icone_1");
+	addItem(&objet);
+	fillElement(lastItem(objet), "image/Icon_02.png", 1, "icone_2");
+	addItem(&objet);
+	fillElement(lastItem(objet), "image/Icon_03.png", 1, "icone_3");
+	addItem(&objet);
+	fillElement(lastItem(objet), "image/Icon_04.png", 1, "icone_3");
 	while (!WindowShouldClose())
 	{
 		BeginDrawing();
 		ClearBackground(BLACK);
-			draw_inventory(objet, fond);
+			drawInventory(objet, fond);
 		EndDrawing();
 	}
 	CloseWindow();

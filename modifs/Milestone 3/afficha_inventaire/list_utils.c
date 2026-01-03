@@ -1,7 +1,7 @@
 #include "raylib.h"
 #include "inventaire.h"
 
-Objet	*new_objet(void)
+Objet	*newItem(void)
 {
 	Objet	*new;
 
@@ -12,22 +12,22 @@ Objet	*new_objet(void)
 	return (new);
 }
 
-void	add_objet(Objet **objet)
+void	addItem(Objet **objet)
 {
 	Objet	*tmp;
 
 	tmp = *objet;
 	if (tmp == NULL)
 	{
-		*objet = new_objet();
+		*objet = newItem();
 		return ;
 	}
 	while (tmp->next != NULL)
 		tmp = tmp->next;
-	tmp->next = new_objet();
+	tmp->next = newItem();
 }
 
-void	free_objet(Objet **objet)
+void	freeItem(Objet **objet)
 {
 	Objet	*tmp;
 
@@ -39,7 +39,7 @@ void	free_objet(Objet **objet)
 	}
 }
 
-Objet	*last_objet(Objet *objet)
+Objet	*lastItem(Objet *objet)
 {
 	while (objet->next != NULL)
 		objet = objet->next;

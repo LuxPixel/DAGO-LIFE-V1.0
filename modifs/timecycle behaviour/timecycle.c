@@ -4,13 +4,13 @@
 
 #include "timecycle.h"
 
-void sleep_sec(double sec)
-{
-	struct timespec ts;
-	ts.tv_sec = (time_t)sec;
-	ts.tv_nsec = (long)((sec - ts.tv_sec) * 1e9);
-	nanosleep(&ts, NULL);
-}
+// void sleep_sec(double sec)
+// {
+// 	struct timespec ts;
+// 	ts.tv_sec = (time_t)sec;
+// 	ts.tv_nsec = (long)((sec - ts.tv_sec) * 1e9);
+// 	nanosleep(&ts, NULL);
+// }
 
 void	InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun)
 {
@@ -33,17 +33,17 @@ void	InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun)
     sun->speed = 0.01f;
 }
 
-void	UpdateTime(t_time *time)
+void	UpdateTime(t_time *time, float dt)
 {
-	sleep_sec(1.0 / 6.0);
+	// sleep_sec(1.0 / 6.0);
 	time->secondes += 1;
 	if (time->secondes >= 60) {
 		if (time->minutes >= 59) {
-			if (time->hours >= 23) {
-				time->hours = 0;
-			}
 			time->hours += 1;
 			time->minutes = 0;
+			if (time->hours > 23) {
+				time->hours = 0;
+			}
 		}
 		time->minutes += 1;
 		time->secondes = 0;

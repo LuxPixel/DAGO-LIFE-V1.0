@@ -11,11 +11,12 @@ int main(void)
 
 	InitTimeCycle(&time, &sky, &sun);
 	InitWindow(screenWidth, screenHeight, "TESTERS");
-
+	SetTargetFPS(60);
 	while (!WindowShouldClose())
 	{
 		// Appel des fonctions qui doivent être tésté
-		UpdateTime(&time);
+		float dt = GetFrameTime();
+		UpdateTime(&time, dt);
 		UpdateSky(&time, &sky);
 		printf("%d h : %d m : %d s\n", time.hours, time.minutes, time.secondes);
 		BeginDrawing();

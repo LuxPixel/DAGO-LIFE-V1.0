@@ -5,6 +5,9 @@ int main(void)
 	t_res		res;
 	Player		player;
 	Settings	settings;
+	t_time		time;
+	t_sky		sky;
+	t_sun		sun;
 
 	LoadSettings(&settings);
 
@@ -14,6 +17,7 @@ int main(void)
 
 	InitAudioDevice();
 	
+	InitTimeCycle(&time, &sky, &sun);
 	InitWindow(screen_width, screen_height, "DAGO LIFE");
 
 	LoadResources(&res, screen_width, screen_height);
@@ -125,6 +129,8 @@ int main(void)
 				break;
 
 			case GAME_SCREEN:
+				UpdateTime(&time, dt);
+				UpdateSky(&time, &sky);
 				UpdatePlayer(&player, screen_width);
 				if (IsKeyPressed(KEY_Q)) {
 					life--;
@@ -228,8 +234,7 @@ int main(void)
 		}
 		else if (res.current_state == GAME_SCREEN)
 		{
-			DrawRectangle(10, 10, 350, 140, Fade(BLACK, 0.5f));
-
+			DrawSky(sky);
 			DrawPlayer(player);
 
 			DrawText("life : ", 20, 20, 24, RED);
@@ -245,6 +250,7 @@ int main(void)
 			DrawRectangle(140, 75, 84, 18, GREEN);
 
 			DrawText(TextFormat("Vola : %d Ar", money), 20, 110, 24, YELLOW);
+			DrawTime(time);
 		}
 		else if (res.current_state == GAME_OVER_MENU)
 		{

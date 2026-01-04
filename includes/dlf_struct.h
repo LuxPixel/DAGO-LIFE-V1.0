@@ -1,8 +1,6 @@
 #ifndef DLF_STRUCT_H
 #define DLF_STRUCT_H
 
-#include "raylib.h"
-
 typedef enum { IDLE, WALK, RUN } PlayerState;
 
 typedef struct {

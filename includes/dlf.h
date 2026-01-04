@@ -1,8 +1,10 @@
 #ifndef DLF_H
 #define DLF_H
 
+#include "raylib.h"
 #include "dlf_struct.h"
 #include "settings.h"
+#include "timecycle.h"
 #include <math.h>
 #include <stdio.h>
 #include <string.h>

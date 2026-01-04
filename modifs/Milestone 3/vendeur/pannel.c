@@ -11,13 +11,28 @@ typedef enum
 
 typedef struct pannel
 {
-	char			*choice;
+	char			*word;
 	Color			color;
 	Rectangle		rectangle;
 	state_pannel	state;
 	struct pannel	*next;
 
 }					pannel_dlf;
+
+pannel_dlf *create_list_pannel(char *word, Rectangle rectangle, Color color, state_pannel state)
+{
+	pannel_dlf *pannel;
+
+	pannel = malloc(sizeof(pannel_dlf));
+	if (!pannel)
+		return(NULL);
+	pannel->word = word;
+	pannel->rectangle = rectangle;
+	pannel->color = color;
+	pannel->state = state;
+	pannel->next = NULL;
+	return(pannel);
+}
 
 void close_pannel(pannel_dlf *pannel)
 {
@@ -34,67 +49,37 @@ void close_pannel(pannel_dlf *pannel)
 
 pannel_dlf	*create_pannel(void)
 {
-	pannel_dlf	*new;
-
-	Rectangle rectangle = {300, 75, 200, 80};
-	new = malloc(sizeof(pannel_dlf));
-	new->choice = malloc(sizeof(char) * 10);
-	char *choice = "acheter";
-	new->choice = choice;
-	new->color = BLUE;
-	new->state = BUY;
-	new->rectangle = rectangle;
-	new->next = malloc(sizeof(pannel_dlf));
-	choice = "vendre";
-	new->next->choice = choice;
-	new->next->color = BLUE;
-	new->next->state = SELL;
-	rectangle.y += 100;
-	new->next->rectangle =  rectangle;
-	new->next->next = malloc(sizeof(pannel_dlf));
-	choice = "discuter";
-	new->next->next->choice = choice;
-	new->next->next->color = BLUE;
-	new->next->next->state = TALK;
-	rectangle.y += 100;
-	new->next->next->rectangle = rectangle;
-	new->next->next->next = malloc(sizeof(pannel_dlf));
-	choice = "fermer";
-	new->next->next->next->choice = choice;
-	new->next->next->next->color = BLUE;
-	new->next->next->next->state = CLOSE;
-	rectangle.y += 100;
-	new->next->next->next->rectangle = rectangle;
-	new->next->next->next->next = NULL;
+	pannel_dlf *new = create_list_pannel("vendre", (Rectangle){300,75,200,80}, BLUE, BUY);
+	new->next = create_list_pannel("acheter", (Rectangle){300,175,200,80}, BLUE, SELL);
+	new->next->next = create_list_pannel("parler", (Rectangle){300,275,200,80}, BLUE, TALK);
+	new->next->next->next = create_list_pannel("sortir", (Rectangle){300,375,200,80}, BLUE, CLOSE);
 	return (new);
 }
 
 state_pannel	drawPannel(void)
 {
 	pannel_dlf	*pannel;
-	int			fontSize;
-
 	Vector2 mouse_point = {0.0f, 0.0f};
-	fontSize = 30;
+	Rectangle bg_pannel =  {100, 50, 600, 450};
+	int fontSize = 30;
+
 	pannel = create_pannel();
 	
-	Rectangle bg_pannel =  {100, 50, 600, 450};
 	DrawRectangleRec(bg_pannel, ORANGE);
 	for (pannel_dlf *current = pannel; current != NULL; current = current->next)
 	{
-
-		int text_lenght = MeasureText(current->choice, 30);
+		int text_lenght = MeasureText(current->word, 30);
 		int textX = current->rectangle.x + (current->rectangle.width / 2) - (text_lenght / 2);
 		int	textY = current->rectangle.y + (current->rectangle.height / 2) - (fontSize / 2);
 		DrawRectangleRec(current->rectangle, current->color);
-		DrawText(current->choice, textX, textY, fontSize, WHITE);
+		DrawText(current->word, textX, textY, fontSize, WHITE);
 		mouse_point = GetMousePosition();
 		if (CheckCollisionPointRec(mouse_point, current->rectangle))
 		{
 			Color on_hover = { 0, 50, 241, 255 };
 			current->color = on_hover;
 			DrawRectangleRec(current->rectangle, current->color);
-			DrawText(current->choice, textX, textY, fontSize, WHITE);
+			DrawText(current->word, textX, textY, fontSize, WHITE);
 			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT))
 			{
 				switch (current->state)

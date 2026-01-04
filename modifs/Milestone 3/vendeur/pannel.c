@@ -19,7 +19,7 @@ typedef struct pannel
 
 }					pannel_dlf;
 
-pannel_dlf *create_list_pannel(char *word, Rectangle rectangle, Color color, state_pannel state)
+pannel_dlf *newPannel(char *word, Rectangle rectangle, Color color, state_pannel state)
 {
 	pannel_dlf *pannel;
 
@@ -49,10 +49,10 @@ void close_pannel(pannel_dlf *pannel)
 
 pannel_dlf	*create_pannel(void)
 {
-	pannel_dlf *new = create_list_pannel("vendre", (Rectangle){300,75,200,80}, BLUE, BUY);
-	new->next = create_list_pannel("acheter", (Rectangle){300,175,200,80}, BLUE, SELL);
-	new->next->next = create_list_pannel("parler", (Rectangle){300,275,200,80}, BLUE, TALK);
-	new->next->next->next = create_list_pannel("sortir", (Rectangle){300,375,200,80}, BLUE, CLOSE);
+	pannel_dlf *new = newPannel("vendre", (Rectangle){300,75,200,80}, BLUE, SELL);
+	new->next = newPannel("acheter", (Rectangle){300,175,200,80}, BLUE, BUY);
+	new->next->next = newPannel("parler", (Rectangle){300,275,200,80}, BLUE, TALK);
+	new->next->next->next = newPannel("sortir", (Rectangle){300,375,200,80}, BLUE, CLOSE);
 	return (new);
 }
 

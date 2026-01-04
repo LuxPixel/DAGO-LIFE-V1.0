@@ -11,17 +11,31 @@ SRC_DAGO = scripts/data_management.c scripts/main.c scripts/player.c scripts/mou
 TARGET_SETTINGS = $(BUILD_DIR)/settings
 SRC_SETTINGS = scripts/settings_ui.c scripts/settings_manager.c scripts/key_management.c \
 
+# Générer la liste des fichiers objets pour chaque cible
+OBJ_DAGO = $(patsubst scripts/%.c,$(BUILD_DIR)/%.o,$(SRC_DAGO))
+OBJ_SETTINGS = $(patsubst scripts/%.c,$(BUILD_DIR)/%.o,$(SRC_SETTINGS))
+
 all: $(TARGET_DAGO) $(TARGET_SETTINGS)
 
-$(TARGET_DAGO): $(SRC_DAGO)
-	mkdir -p $(BUILD_DIR)
-	$(CC) $(CFLAGS) -o $@ $(SRC_DAGO) $(LIBS)
+# Règles de compilation des exécutables
+$(TARGET_DAGO): $(OBJ_DAGO)
+	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
 
-$(TARGET_SETTINGS): $(SRC_SETTINGS)
+$(TARGET_SETTINGS): $(OBJ_SETTINGS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
+
+# Règle générique pour compiler les .c en .o
+$(BUILD_DIR)/%.o: scripts/%.c | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Création du dossier build s'il n'existe pas
+$(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
-	$(CC) $(CFLAGS) -o $@ $(SRC_SETTINGS) $(LIBS)
 
 clean:
-	rm -f $(TARGET_DAGO) $(TARGET_SETTINGS)
+	rm -rf $(BUILD_DIR)/*.o
+
+fclean: clean
+	rm -rf $(BUILD_DIR)/*
 
 rebuild: clean all

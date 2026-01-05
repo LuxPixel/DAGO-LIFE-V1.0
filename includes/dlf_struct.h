@@ -57,6 +57,7 @@ typedef struct s_res {
 
 	// IMAGES
 	Texture2D lux_company_logo;
+	Texture2D raylib_logo;
 	Texture2D dago_life_image;
 	Texture2D game_over_image;
 

@@ -167,9 +167,7 @@ int main(void)
 		{
 			DrawTextureEx(res.lux_company_logo,
 						 (Vector2){ (screen_width - (res.lux_company_logo.width * 0.5f)) / 2, (screen_height - (res.lux_company_logo.height * 0.5f)) / 2 },
-						 0.0f,
-						 0.5f,
-						 Fade(WHITE, alpha));
+						 0.0f, 0.5f, Fade(WHITE, alpha));
 		}
 		else if (res.current_state == DAGO_TEXT_ANIMATION)
 		{
@@ -178,6 +176,10 @@ int main(void)
 			DrawTextEx(GetFontDefault(), res.text_to_show,
 					   (Vector2){ CenterTextPositionX(dago_text, 40, screen_width), screen_height / 2 - 20 },
 					   40, 2, WHITE);
+			DrawText("Made with", 10, screen_height - 30, 20, WHITE);
+			DrawTextureEx(res.raylib_logo,
+						 (Vector2){ MeasureText("Made with", 20) + 10, screen_height - res.raylib_logo.height},
+						 0.0f, 1.0f, WHITE);
 		}
 		else if (res.current_state == DAGO_TEXT_FADE)
 		{

@@ -42,7 +42,6 @@ int main(void)
 	float		dago_alpha = 1.0f;
 
 	float		scan_line_alpha = 0.5f;
-	float		flicker = 0.0f;
 	bool		text_visible = true;
 	const float	blink_speed = 0.5f;
 
@@ -160,21 +159,17 @@ int main(void)
 				break;
 		}
 
-		flicker = sin(GetTime() * 100.0f) * 0.05f;
-
 		BeginDrawing();
 
 		ClearBackground(BLACK);
 
 		if (res.current_state == FADE_IN || res.current_state == DISPLAY || res.current_state == FADE_OUT)
 		{
-			Color fade_color = Fade(WHITE, alpha + flicker);
-			DrawRectangleRec(res.rec_white, fade_color);
-			DrawRectangleRec(res.rec_red, Fade(RED, alpha));
-			DrawRectangleRec(res.rec_green, Fade(GREEN, alpha));
-			DrawTextEx(GetFontDefault(), "Lux - Company",
-					   (Vector2){ CenterTextPositionX("Lux - Company", 30, screen_width), res.rec_white.y + res.rec_white.height + 20 },
-					   30, 2, fade_color);
+			DrawTextureEx(res.lux_company_logo,
+						 (Vector2){ (screen_width - (res.lux_company_logo.width * 0.5f)) / 2, (screen_height - (res.lux_company_logo.height * 0.5f)) / 2 },
+						 0.0f,
+						 0.5f,
+						 Fade(WHITE, alpha));
 		}
 		else if (res.current_state == DAGO_TEXT_ANIMATION)
 		{

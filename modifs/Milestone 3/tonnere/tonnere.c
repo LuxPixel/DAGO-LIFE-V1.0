@@ -32,7 +32,7 @@ void    DrawLightning(int  posi, int  posj, int k)
         af_i = i + GetRandomValue(-20, 20);
         af_j = j + 20;
 
-        DrawLine(i, j, af_i, af_j, BLACK);
+        DrawLine(i, j, af_i, af_j, WHITE);
 
         i = af_i;
         j = af_j;
@@ -71,15 +71,9 @@ int     main(void){
         }
 
         BeginDrawing();
+        ClearBackground(BLACK);
 
-        if (is_flash){
-            ClearBackground(WHITE);
-            is_flash = false;
-        }
-        else{
-            ClearBackground(BLACK);
-        }
-
+        if (is_flash) is_flash = false;
         if (is_light)
         {
             DrawLightning(400, 0, 400);

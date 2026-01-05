@@ -15,7 +15,7 @@ void	InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun)
 
 	sky->value = 1.0f - fabsf((times->time - 12.0f) / 12.0f);
 
-	sun->radius = 500.0f;
+	sun->radius = (float)(GetScreenWidth() / 2); // 62.5 % de screen_width
     sun->center = (Vector2){ 800 / 2, 600 };
     sun->angle = 0.0f;
     sun->speed = 0.01f;
@@ -48,7 +48,7 @@ void UpdateSky(t_time *time, t_sky *sky)
 
 void	DrawTime(t_time time)
 {
-	DrawText(TextFormat("%0.2d:%0.2d", time.hours, time.minutes), 20, GetScreenHeight() - 30, 30, RAYWHITE);
+	DrawText(TextFormat("%0.2d:%0.2d", time.hours, time.minutes), 10, GetScreenHeight() - 30, 30, RAYWHITE);
 }
 
 void	DrawSky(t_sky sky)
@@ -61,7 +61,7 @@ void	DrawSky(t_sky sky)
 
 void	DrawSun(t_sun *sun)
 {
-	sun->angle += sun->speed;
+	sun->angle -= sun->speed;
 	if (sun->angle > PI) sun->angle = 0.0f;
 	Vector2 sun_pos = {
 		sun->center.x + sun->radius * cosf(sun->angle),

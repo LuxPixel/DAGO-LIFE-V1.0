@@ -235,6 +235,7 @@ int main(void)
 		else if (res.current_state == GAME_SCREEN)
 		{
 			DrawSky(sky);
+			DrawSun(&sun);
 			DrawPlayer(player);
 
 			DrawText("life : ", 20, 20, 24, RED);

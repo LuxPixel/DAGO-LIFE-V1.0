@@ -11,7 +11,7 @@ void	LoadResources(t_res *res, int screen_width, int screen_height)
 	res->rec_red = (Rectangle){flag_x + flag_width / 3, flag_y, flag_width * 2 / 3, flag_height / 2};
 	res->rec_green = (Rectangle){flag_x + flag_width / 3, flag_y + flag_height / 2, flag_width * 2 / 3, flag_height / 2};
 
-	res->text_to_show[20] = "";
+	memset(res->text_to_show, 0, sizeof(res->text_to_show));
 
 	res->current_state = FADE_IN;
 

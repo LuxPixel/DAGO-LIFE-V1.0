@@ -17,3 +17,10 @@
 - Lecture de données de sauvegarde (Resolution & volume)
 - Ajout du joueur ainsi que ses comportements dans le jeu
 - Mis à jour de README.md
+
+## Milestone 3
+
+- Mis à jour de README
+- Ajout de Cycle Jour et Nuit [40% done]
+- Ajout de logo au demarrage
+- Re-formate code

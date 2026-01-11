@@ -16,6 +16,6 @@
 
 - Après chaque modification, vous devez faire des tests unitaires pour vérifier les bugs ou erreurs éventuelles
 
-- Chaque modification doit être répertorié dans [HISTORY.md](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/prod/docs/HISTORY.md) en fonction de la Milestone
+- Chaque modification doit être répertorié dans [CHANGELOG.md](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/prod/docs/CHANGELOG.md) en fonction de la Milestone
 
 - Si vous souhaitez aussi effacé ou modifier des lignes, vous devriez expliquer la cause de ceci dans [HISTORY.md](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/prod/docs/HISTORY.md) section ÉXPLICATIONS

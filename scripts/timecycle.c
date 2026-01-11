@@ -15,7 +15,7 @@ void	InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun)
 
 	sky->value = 1.0f - fabsf((times->time - 12.0f) / 12.0f);
 
-	sun->radius = (float)(GetScreenWidth() / 2); // 62.5 % de screen_width
+	sun->radius = (float)(GetScreenWidth() / 2); // 62.5 % de screen_width  //TO DO: Refactor value to get float without cast
     sun->center = (Vector2){ 800 / 2, 600 };
     sun->angle = 0.0f;
     sun->speed = 0.01f;

@@ -3,6 +3,7 @@ CFLAGS = -Wall -std=c99 -O2
 LIBS = -lraylib -lm -ldl -lpthread -lGL -lX11
 
 BUILD_DIR = ./build
+OBJ_DIR = ./build/objs
 
 TARGET_DAGO = $(BUILD_DIR)/dago_life
 SRC_DAGO = scripts/data_management.c scripts/main.c scripts/player.c scripts/mouse_func.c \
@@ -13,8 +14,8 @@ TARGET_SETTINGS = $(BUILD_DIR)/settings
 SRC_SETTINGS = scripts/settings_ui.c scripts/settings_manager.c scripts/key_management.c \
 
 # Générer la liste des fichiers objets pour chaque cible
-OBJ_DAGO = $(patsubst scripts/%.c,$(BUILD_DIR)/%.o,$(SRC_DAGO))
-OBJ_SETTINGS = $(patsubst scripts/%.c,$(BUILD_DIR)/%.o,$(SRC_SETTINGS))
+OBJ_DAGO = $(patsubst scripts/%.c,$(OBJ_DIR)/%.o,$(SRC_DAGO))
+OBJ_SETTINGS = $(patsubst scripts/%.c,$(OBJ_DIR)/%.o,$(SRC_SETTINGS))
 
 all: $(TARGET_DAGO) $(TARGET_SETTINGS)
 
@@ -26,17 +27,20 @@ $(TARGET_SETTINGS): $(OBJ_SETTINGS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
 
 # Règle générique pour compiler les .c en .o
-$(BUILD_DIR)/%.o: scripts/%.c | $(BUILD_DIR)
+$(OBJ_DIR)/%.o: scripts/%.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # Création du dossier build s'il n'existe pas
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
+$(OBJ_DIR):
+	mkdir -p $(OBJ_DIR)
+
 clean:
-	rm -rf $(BUILD_DIR)/*.o
+	rm -rf $(OBJ_DIR)
 
 fclean: clean
-	rm -rf $(BUILD_DIR)/*
+	rm -rf $(BUILD_DIR)
 
 rebuild: clean all

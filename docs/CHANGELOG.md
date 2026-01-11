@@ -23,4 +23,4 @@
 - Mis à jour de README
 - Ajout de Cycle Jour et Nuit [40% done]
 - Ajout de logo au demarrage
-- Re-formate code
+- Mis à jour Makefile [Ajout de dossier objs/]

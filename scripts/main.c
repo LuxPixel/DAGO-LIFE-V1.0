@@ -17,9 +17,9 @@ int main(void)
 
 	InitAudioDevice();
 	
-	InitTimeCycle(&time, &sky, &sun);
 	InitWindow(screen_width, screen_height, "DAGO LIFE");
-
+	
+	InitTimeCycle(&time, &sky, &sun, screen_width, screen_height);
 	LoadResources(&res, screen_width, screen_height);
 	InitPlayer(&player, screen_width, screen_height);
 
@@ -222,8 +222,8 @@ int main(void)
 
 
 			if (text_visible) {
-				DrawText("Tsindrio ny <<ESPACE>> raha hanomboka",
-						 CenterTextPositionX("Tsindrio ny <<ESPACE>> raha hanomboka", 20, screen_width),
+				DrawText("Tsindrio ny <ESPACE> raha hanomboka",
+						 CenterTextPositionX("Tsindrio ny <ESPACE> raha hanomboka", 20, screen_width),
 						 screen_height - 60,
 						 20,
 						 WHITE);

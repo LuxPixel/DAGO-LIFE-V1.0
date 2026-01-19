@@ -30,7 +30,7 @@ typedef struct s_sun {
 
 // prototypes
 void    sleep_sec(double sec);
-void	InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun);
+void	InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun, int screen_width, int screen_height);
 void	UpdateTime(t_time *time, float dt);
 void    UpdateSky(t_time *time, t_sky *sky);
 void    DrawTime(t_time time);

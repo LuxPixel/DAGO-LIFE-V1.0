@@ -1,6 +1,6 @@
 #include "../includes/dlf.h"
 
-void	InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun)
+void	InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun, int screen_width, int screen_height)
 {
 	time(&times->nonformated_time);
 	times->elapsed_second = localtime(&times->nonformated_time);
@@ -11,12 +11,12 @@ void	InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun)
 	times->minutes = atoi(times->min);
 	times->hours = atoi(times->h);
 	times->time = times->hours + ((float)times->minutes / 60) + ((float)times->secondes / 3600);
-	printf("time : %0.2f\n", times->time);
+	// printf("time : %0.2f\n", times->time);
 
 	sky->value = 1.0f - fabsf((times->time - 12.0f) / 12.0f);
 
-	sun->radius = (float)(GetScreenWidth() / 2); // 62.5 % de screen_width  //TO DO: Refactor value to get float without cast
-    sun->center = (Vector2){ 800 / 2, 600 };
+	sun->radius = screen_width * 0.63;
+	sun->center = (Vector2){ screen_width / 2, screen_height };
     sun->angle = 0.0f;
     sun->speed = 0.01f;
 }
@@ -36,14 +36,14 @@ void	UpdateTime(t_time *time, float dt)
 		time->secondes = 0;
 	}
 	time->time = time->hours + ((float)time->minutes / 60) + ((float)time->secondes / 3600);
-	printf("time : %0.2f\n", time->time);
+	// printf("time : %0.2f\n", time->time);
 	if (time->time >= 24.0f) time->time = 0.0f;
 }
 
 void UpdateSky(t_time *time, t_sky *sky)
 {
 	sky->value = 1.0f - fabsf((time->time - 12.0f) / 12.0f);
-	printf("value : %0.2f\n", sky->value);
+	// printf("value : %0.2f\n", sky->value);
 }
 
 void	DrawTime(t_time time)

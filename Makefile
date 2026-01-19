@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -std=c99 -O2
+CFLAGS = -Wall -Wextra  -Werror -std=c99 -O2
 LIBS = -lraylib -lm -ldl -lpthread -lGL -lX11
 
 BUILD_DIR = ./build

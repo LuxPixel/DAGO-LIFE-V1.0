@@ -29,7 +29,7 @@ int		MousePressed(Vector2 mouse_pos, const Button buttons[], int btn_count);
 
 // Text functions
 int	CenterTextPositionX(const char *text, int font_size, int screen_width);
-int	CenterTextPositionY(const char *text, int font_size, int screen_height);
+int	CenterTextPositionY(int font_size, int screen_height);
 
 // Key functions
 const char *CheckKeyName(int key);

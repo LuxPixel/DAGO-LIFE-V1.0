@@ -6,6 +6,6 @@ int	CenterTextPositionX(const char *text, int font_size, int screen_width) {
 }
 
 // Centrer la position des textes suivant la position X
-int	CenterTextPositionY(const char *text, int font_size, int screen_height) {
+int	CenterTextPositionY(int font_size, int screen_height) {
 	return ((screen_height - (font_size / 2)));
 }

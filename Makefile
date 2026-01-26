@@ -8,7 +8,7 @@ OBJ_DIR = ./build/objs
 TARGET_DAGO = $(BUILD_DIR)/dago_life
 SRC_DAGO = scripts/data_management.c scripts/main.c scripts/player.c scripts/mouse_func.c \
 			scripts/raylib_utils.c scripts/text_func.c scripts/settings_manager.c \
-			scripts/timecycle.c
+			scripts/timecycle.c scripts/transition_behaviour.c
 
 TARGET_SETTINGS = $(BUILD_DIR)/settings
 SRC_SETTINGS = scripts/settings_ui.c scripts/settings_manager.c scripts/key_management.c \

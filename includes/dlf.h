@@ -34,4 +34,7 @@ int	CenterTextPositionY(int font_size, int screen_height);
 // Key functions
 const char *CheckKeyName(int key);
 
+// Transition functions
+float   GetAlphaFadeIn(float dt);
+
 #endif

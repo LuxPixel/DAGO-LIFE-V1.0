@@ -62,6 +62,7 @@ int main(void)
 		UpdateMusicStream(res.bg_music);
 		SetMusicVolume(res.bg_music, settings.volume);
 		mouse_pos = GetMousePosition();
+		printf("%0.02f\n", GetAlphaFadeIn(dt));
 		switch (res.current_state)
 		{
 		case FADE_IN:

@@ -8,8 +8,6 @@ int main(void)
 	t_time time;
 	t_sky sky;
 	t_sun sun;
-	t_cloud layer_near[CLOUDS_COUNT];
-	t_cloud layer_far[CLOUDS_COUNT];
 
 	LoadSettings(&settings);
 
@@ -24,8 +22,6 @@ int main(void)
 	InitTimeCycle(&time, &sky, &sun, screen_width, screen_height);
 	LoadResources(&res, screen_width, screen_height);
 	InitPlayer(&player, screen_width, screen_height);
-	InitClouds(layer_near, CLOUDS_COUNT, 0.1f, 0.3f, screen_width, screen_height);
-	InitClouds(layer_near, CLOUDS_COUNT, 0.3f, 0.6f, screen_width, screen_height);
 
 	PlayMusicStream(res.bg_music);
 
@@ -142,8 +138,6 @@ int main(void)
 			UpdateTime(&time, dt);
 			UpdateSky(&time, &sky);
 			UpdatePlayer(&player, screen_width);
-			UpdateClouds(layer_far, CLOUDS_COUNT, screen_width, screen_height);
-			UpdateClouds(layer_near, CLOUDS_COUNT, screen_width, screen_height);
 
 			if (IsKeyPressed(KEY_Q))
 			{
@@ -253,8 +247,6 @@ int main(void)
 		{
 			DrawSky(sky);
 			DrawSun(&sun);
-			DrawClouds(layer_far, CLOUDS_COUNT);
-			DrawClouds(layer_near, CLOUDS_COUNT);
 			DrawPlayer(player);
 
 			DrawText("life : ", 20, 20, 24, RED);

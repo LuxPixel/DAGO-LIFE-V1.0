@@ -1,74 +1,5 @@
 #include "../includes/dlf.h"
 
-// Initialize bubbles of a cloud
-static void InitBulles(t_cloud *cloud)
-{
-	for (int i = 0; i < BULLES_PER_CLOUDS; i++)
-	{
-		cloud->bulles[i].offset.x = GetRandomValue(-60, 60);
-		cloud->bulles[i].offset.y = GetRandomValue(-40, 40);
-		cloud->bulles[i].size = GetRandomValue(15, 50);
-		cloud->bulles[i].alpha = ((float)GetRandomValue(3, 7)) / 10.0f;
-	}
-}
-
-void	InitClouds(t_cloud *cloud, int nb, float min_speed, float max_speed, int  screen_width, int screen_height)
-{
-	for (int i = 0; i < nb; i++)
-	{
-		cloud[i].pos = (Vector2){GetRandomValue(0, screen_width), GetRandomValue(50,
-																	screen_height / 2)};
-		cloud[i].speedX = ((float)GetRandomValue((int)(min_speed * 100), (int)(max_speed * 100))) / 100.0f;
-		cloud[i].speedY = ((float)GetRandomValue(-1, 1)) / 50.0f;
-		InitBulles(&cloud[i]);
-	}
-}
-
-void	UpdateClouds(t_cloud *cloud, int nb, int screen_width, int screen_height)
-{
-	for (int i = 0; i < nb; i++)
-	{
-		cloud[i].pos.x += cloud[i].speedX;
-		cloud[i].pos.y += cloud[i].speedY;
-
-		// Bubble alpha breathing and slight Y offset variation
-		for (int j = 0; j < BULLES_PER_CLOUDS; j++)
-		{
-			cloud[i].bulles[j].alpha += ((float)GetRandomValue(-1, 1)) / 200.0f;
-
-			if (cloud[i].bulles[j].alpha < 0.2f)
-				cloud[i].bulles[j].alpha = 0.2f;
-			if (cloud[i].bulles[j].alpha > 0.7f)
-				cloud[i].bulles[j].alpha = 0.7f;
-
-			cloud[i].bulles[j].offset.y += ((float)GetRandomValue(-1, 1)) / 20.0f;
-		}
-
-		// Wrapping around screen edges
-		if (cloud[i].pos.x > screen_width + 60)
-			cloud[i].pos.x = -60;
-		if (cloud[i].pos.x < -60)
-			cloud[i].pos.x = screen_width + 60;
-		if (cloud[i].pos.y > screen_height / 2)
-			cloud[i].pos.y = screen_height / 2;
-		if (cloud[i].pos.y < 50)
-			cloud[i].pos.y = 50;
-	}
-}
-
-void	DrawClouds(t_cloud *cloud, int nb)
-{
-	for (int i = 0; i < nb; i++)
-	{
-		for (int j = 0; j < BULLES_PER_CLOUDS; j++)
-		{
-			Vector2 pos_bulle = {cloud[i].pos.x + cloud[i].bulles[j].offset.x,
-								 cloud[i].pos.y + cloud[i].bulles[j].offset.y};
-			DrawCircleV(pos_bulle, cloud[i].bulles[j].size, Fade(LIGHTGRAY, cloud[i].bulles[j].alpha));
-		}
-	}
-}
-
 void InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun, int screen_width, int screen_height)
 {
 	time(&times->nonformated_time);
@@ -80,7 +11,6 @@ void InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun, int screen_width, int 
 	times->minutes = atoi(times->min);
 	times->hours = atoi(times->h);
 	times->time = times->hours + ((float)times->minutes / 60) + ((float)times->secondes / 3600);
-	// printf("time : %0.2f\cloud", times->time);
 
 	sky->value = 1.0f - fabsf((times->time - 12.0f) / 12.0f);
 
@@ -108,7 +38,6 @@ void UpdateTime(t_time *time, float dt)
 		time->secondes = 0;
 	}
 	time->time = time->hours + ((float)time->minutes / 60) + ((float)time->secondes / 3600);
-	// printf("time : %0.2f\cloud", time->time);
 	if (time->time >= 24.0f)
 		time->time = 0.0f;
 }
@@ -116,7 +45,6 @@ void UpdateTime(t_time *time, float dt)
 void UpdateSky(t_time *time, t_sky *sky)
 {
 	sky->value = 1.0f - fabsf((time->time - 12.0f) / 12.0f);
-	// printf("value : %0.2f\cloud", sky->value);
 }
 
 void DrawTime(t_time time)

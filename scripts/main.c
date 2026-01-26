@@ -26,7 +26,6 @@ int main(void)
 	PlayMusicStream(res.bg_music);
 
 	int money = 1500;
-	int life = 3;
 
 	float alpha = 0.0f;
 	int display_timer = 0;
@@ -128,10 +127,7 @@ int main(void)
 		case READY_TO_START:
 			text_visible = ((int)(GetTime() / blink_speed) % 2) == 0;
 			if (IsKeyPressed(KEY_SPACE))
-			{
-				life = 3;
 				res.current_state = GAME_SCREEN;
-			}
 			break;
 
 		case GAME_SCREEN:
@@ -139,14 +135,8 @@ int main(void)
 			UpdateSky(&time, &sky);
 			UpdatePlayer(&player, screen_width);
 
-			if (IsKeyPressed(KEY_Q))
-			{
-				life--;
-				if (life <= 0)
-				{
-					res.current_state = GAME_OVER_MENU;
-				}
-			}
+			if (IsKeyPressed(KEY_Q)) // Juste pour passer en GAME OVER 
+				res.current_state = GAME_OVER_MENU;
 			break;
 
 		case GAME_OVER_MENU:
@@ -161,10 +151,7 @@ int main(void)
 			{
 				int choice = (clicked >= 0) ? clicked : selected_button;
 				if (choice == 0)
-				{
-					life = 3;
 					res.current_state = READY_TO_START;
-				}
 				else
 				{
 					CloseAudioDevice();
@@ -249,20 +236,9 @@ int main(void)
 			DrawSun(&sun);
 			DrawPlayer(player);
 
-			DrawText("life : ", 20, 20, 24, RED);
-
-			for (int i = 0; i < life; i++)
-			{
-				DrawCircle(90 + i * 35, 35, 12, RED);
-			}
-
-			DrawText("Énergie :", 20, 70, 24, GREEN);
-
-			DrawRectangle(140, 75, 120, 18, DARKGRAY);
-
-			DrawRectangle(140, 75, 84, 18, GREEN);
-
-			DrawText(TextFormat("Vola : %d Ar", money), 20, 110, 24, YELLOW);
+			DrawRectangleRounded((Rectangle){ 20, 10, 200, 20 }, 0.8f, 8, DARKGRAY); // 20, 10, 200, 20, DARKGRAY
+			DrawRectangleRounded((Rectangle){20, 10, 100, 20}, 0.8f, 8, GREEN);
+			DrawText(TextFormat("Vola : %d Ar", money), 20, 40, 20, YELLOW);
 			DrawTime(time);
 		}
 		else if (res.current_state == GAME_OVER_MENU)

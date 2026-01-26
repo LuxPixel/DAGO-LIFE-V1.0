@@ -25,7 +25,6 @@ typedef struct s_sun {
     float radius;
     Vector2 center;
     float angle;
-    float speed;
 } t_sun;
 
 // prototypes
@@ -35,6 +34,6 @@ void	UpdateTime(t_time *time, float dt);
 void    UpdateSky(t_time *time, t_sky *sky);
 void    DrawTime(t_time time);
 void    DrawSky(t_sky sky);
-void	DrawSun(t_sun *sun);
+void	DrawSun(t_sun *sun, t_time time);
 
 #endif

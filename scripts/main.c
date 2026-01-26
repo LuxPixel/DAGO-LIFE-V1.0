@@ -62,7 +62,6 @@ int main(void)
 		UpdateMusicStream(res.bg_music);
 		SetMusicVolume(res.bg_music, settings.volume);
 		mouse_pos = GetMousePosition();
-		printf("%0.02f\n", GetAlphaFadeIn(dt));
 		switch (res.current_state)
 		{
 		case FADE_IN:
@@ -234,7 +233,7 @@ int main(void)
 		else if (res.current_state == GAME_SCREEN)
 		{
 			DrawSky(sky);
-			DrawSun(&sun);
+			DrawSun(&sun, time);
 			DrawPlayer(player);
 
 			DrawRectangleRounded((Rectangle){ 20, 10, 200, 20 }, 0.8f, 8, DARKGRAY); // 20, 10, 200, 20, DARKGRAY

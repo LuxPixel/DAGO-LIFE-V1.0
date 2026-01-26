@@ -17,7 +17,6 @@ void InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun, int screen_width, int 
 	sun->radius = screen_width * 0.63;
 	sun->center = (Vector2){screen_width / 2, screen_height};
 	sun->angle = 0.0f;
-	sun->speed = 0.01f;
 }
 
 void UpdateTime(t_time *time, float dt)
@@ -60,11 +59,11 @@ void DrawSky(t_sky sky)
 	DrawRectangleGradientV(0, 0, GetScreenWidth(), GetScreenHeight(), sky_top, sky_bottom);
 }
 
-void DrawSun(t_sun *sun)
+void DrawSun(t_sun *sun, t_time time)
 {
-	sun->angle -= sun->speed;
-	if (sun->angle > PI)
-		sun->angle = 0.0f;
+	float h_angle = (time.time - 12.0f) * (PI / 12.0f);
+	sun->angle = fmodf(h_angle + 2.0f * PI, 2.0f * PI);
+
 	Vector2 sun_pos = {
 		sun->center.x + sun->radius * cosf(sun->angle),
 		sun->center.y - sun->radius * sinf(sun->angle)};

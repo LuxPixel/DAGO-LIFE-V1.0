@@ -2,11 +2,11 @@ name: Build and Release
 
 on:
   push:
-    branches: [ develop, prod ]
+    branches: [ prod ]
     tags:
       - 'v*'
   pull_request:
-    branches: [ develop, prod ]
+    branches: [ prod ]
 
 jobs:
   build-linux:

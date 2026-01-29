@@ -1,0 +1,79 @@
+name: Build and Release Dago Life
+
+on:
+  push:
+    branches: [ prod ]
+  pull_request:
+    branches: [ prod ]
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential git cmake
+        sudo apt-get install -y libasound2-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev
+    
+    - name: Clone and build Raylib (static)
+      run: |
+        git clone https://github.com/raysan5/raylib.git
+        cd raylib
+        mkdir build && cd build
+        cmake -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release ..
+        make
+        sudo make install
+    
+    - name: Build project
+      run: |
+        make clean || true
+        make
+    
+    - name: Verify build
+      run: |
+        if [ ! -f "build/dago_life" ]; then
+          echo "Error: Binary not found!"
+          exit 1
+        fi
+        echo "Build successful!"
+        ls -lh build/
+    
+    - name: Package release
+      run: |
+        mkdir -p release
+        cp build/dago_life release/
+        cp -r assets release/ || true
+        cp README.md release/ || true
+        cd release
+        tar -czf dago_life-linux-x64.tar.gz *
+        mv dago_life-linux-x64.tar.gz ../
+    
+    - name: Create test release
+      uses: softprops/action-gh-release@v1
+      with:
+        tag_name: test-${{ github.sha }}
+        name: "Test Build - ${{ github.ref_name }} (${{ github.sha }})"
+        body: |
+          🧪 **Test Release**
+          
+          Branch: `${{ github.ref_name }}`
+          Commit: `${{ github.sha }}`
+          
+          This is an automated test build. Download and extract the archive to run the game.
+          
+          ```bash
+          tar -xzf dago_life-linux-x64.tar.gz
+          cd release
+          ./dago_life
+          ```
+        files: |
+          dago_life-linux-x64.tar.gz
+        prerelease: true
+        draft: false
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

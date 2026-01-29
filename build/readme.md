@@ -1,1 +1,0 @@
-Contient les *fichiers compilés* ou executables.<br>

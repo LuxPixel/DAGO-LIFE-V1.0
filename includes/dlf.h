@@ -2,45 +2,19 @@
 #define DLF_H
 
 #include "raylib.h"
+#include "dlf_struct.h"
+#include "settings.h"
+#include "timecycle.h"
 #include <math.h>
+#include <stdio.h>
 #include <string.h>
 
-typedef struct Button {
-	Rectangle rect;
-	const char* text;
-} Button;
+#define CONFIG_PATH    "assets/data/settings.cfg"
 
-typedef enum {
-	FADE_IN,
-	DISPLAY,
-	FADE_OUT,
-	DAGO_TEXT_ANIMATION,
-	DAGO_TEXT_FADE,
-	LOADING_BAR,
-	READY_TO_START,
-	GAME_SCREEN,
-	GAME_OVER_MENU
-} LoadingState;
-
-typedef struct s_res {
-	// VARIABLES (bool, str, int, ...)
-	Rectangle rec_white;
-	Rectangle rec_red;
-	Rectangle rec_green;
-
-	char text_to_show[20];
-
-	// state
-	LoadingState	current_state;
-
-	// IMAGES
-	Texture2D dago_life_image;
-	Texture2D game_over_image;
-
-	// AUDIOS
-	Music bg_music;
-} t_res;
-
+//Player functions
+void InitPlayer(Player *p, int screen_width, int screen_height);
+void UpdatePlayer(Player *p, int screen_width);
+void DrawPlayer(Player p);
 
 // Resources management
 void	LoadResources(t_res *res, int screen_width, int screen_height);
@@ -55,5 +29,12 @@ int		MousePressed(Vector2 mouse_pos, const Button buttons[], int btn_count);
 
 // Text functions
 int	CenterTextPositionX(const char *text, int font_size, int screen_width);
+int	CenterTextPositionY(int font_size, int screen_height);
+
+// Key functions
+const char *CheckKeyName(int key);
+
+// Transition functions
+float   GetAlphaFadeIn(float dt);
 
 #endif

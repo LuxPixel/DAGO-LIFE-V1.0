@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-and-release:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-20.04
     
     steps:
     - name: Checkout code
@@ -22,7 +22,7 @@ jobs:
     
     - name: Clone and build Raylib (static)
       run: |
-        git clone https://github.com/raysan5/raylib.git
+        git clone --depth 1 https://github.com/raysan5/raylib.git
         cd raylib
         mkdir build && cd build
         cmake -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release ..

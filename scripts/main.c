@@ -20,7 +20,7 @@ int main(void)
 	InitWindow(screen_width, screen_height, "DAGO LIFE");
 
 	InitTimeCycle(&time, &sky, &sun, screen_width, screen_height);
-	LoadResources(&res, screen_width, screen_height);
+	LoadResources(&res);/*screen_width, screen_height*/
 	InitPlayer(&player, screen_width, screen_height);
 
 	PlayMusicStream(res.bg_music);
@@ -28,8 +28,7 @@ int main(void)
 	int money = 1500;
 
 	float alpha = 0.0f;
-	int display_timer = 0;
-	const int display_duration = 120;
+	float interval = 0;
 	float loading_progress = 0.0f;
 	const float loading_speed = 0.5f;
 
@@ -64,32 +63,10 @@ int main(void)
 		mouse_pos = GetMousePosition();
 		switch (res.current_state)
 		{
-		case FADE_IN:
-			alpha += 0.02f;
-			if (alpha >= 1.0f)
-			{
-				alpha = 1.0f;
-				res.current_state = DISPLAY;
-				display_timer = 0;
-			}
-			break;
-
-		case DISPLAY:
-			display_timer++;
-			if (display_timer >= display_duration)
-			{
-				res.current_state = FADE_OUT;
-			}
-			break;
-
-		case FADE_OUT:
-			alpha -= 0.02f;
-			if (alpha <= 0.0f)
-			{
-				alpha = 0.0f;
-				res.current_state = DAGO_TEXT_ANIMATION;
-				letter_counter = 0;
-			}
+		case LOGO_SCREEN:
+			alpha = AlphaFadingValue(0, 1, dt, 1);
+			if (IsInPassage(0.1f, alpha) == true) interval++;
+			if (interval >= 2) res.current_state = DAGO_TEXT_ANIMATION;
 			break;
 
 		case DAGO_TEXT_ANIMATION:
@@ -166,7 +143,7 @@ int main(void)
 
 		ClearBackground(BLACK);
 
-		if (res.current_state == FADE_IN || res.current_state == DISPLAY || res.current_state == FADE_OUT)
+		if (res.current_state == LOGO_SCREEN)
 		{
 			DrawTextureEx(res.lux_company_logo,
 						  (Vector2){(screen_width - (res.lux_company_logo.width * 0.5f)) / 2, (screen_height - (res.lux_company_logo.height * 0.5f)) / 2},

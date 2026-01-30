@@ -33,9 +33,7 @@ typedef struct Button {
 } Button;
 
 typedef enum {
-	FADE_IN,
-	DISPLAY,
-	FADE_OUT,
+	LOGO_SCREEN,
 	DAGO_TEXT_ANIMATION,
 	DAGO_TEXT_FADE,
 	LOADING_BAR,

@@ -17,7 +17,7 @@ void UpdatePlayer(Player *p, int screen_width);
 void DrawPlayer(Player p);
 
 // Resources management
-void	LoadResources(t_res *res, int screen_width, int screen_height);
+void	LoadResources(t_res *res); /*int screen_width, int screen_height*/
 void	UnloadResources(t_res *res);
 
 // Raylib functions
@@ -35,6 +35,7 @@ int	CenterTextPositionY(int font_size, int screen_height);
 const char *CheckKeyName(int key);
 
 // Transition functions
-float   GetAlphaFadeIn(float dt);
+bool	IsInPassage(float value, float var);
+float	AlphaFadingValue(float min, float max, float dt, float factor);
 
 #endif

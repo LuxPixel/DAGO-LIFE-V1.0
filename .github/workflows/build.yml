@@ -2,9 +2,9 @@ name: Build and Release Dago Life
 
 on:
   push:
-    branches: [ main, master, dev ]
+    branches: [ prod ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ prod ]
 
 jobs:
   build-and-release:

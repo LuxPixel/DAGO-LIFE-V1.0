@@ -1,12 +1,5 @@
 #include "../includes/dlf.h"
 
-bool	IsInPassage(float value, float var)
-{
-	if (var == value)
-		return (true);
-	return (false);
-}
-
 float	AlphaFadingValue(float min, float max, float dt, float factor)
 {
 	static float	time = -PI / 2;

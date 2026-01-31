@@ -8,9 +8,7 @@ on:
 
 jobs:
   build-and-release:
-    runs-on: ubuntu-latest
-    container:
-      image: debian:12
+    runs-on: ubuntu-22.04
     
     steps:
     - name: Checkout code
@@ -24,7 +22,7 @@ jobs:
     
     - name: Clone and build Raylib (static)
       run: |
-        git clone https://github.com/raysan5/raylib.git
+        git clone --depth 1 https://github.com/raysan5/raylib.git
         cd raylib
         mkdir build && cd build
         cmake -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release ..
@@ -55,125 +53,26 @@ jobs:
         tar -czf dago_life-linux-x64.tar.gz *
         mv dago_life-linux-x64.tar.gz ../
     
-    - name: Upload Linux artifact
-      uses: actions/upload-artifact@v3
-      with:
-        name: linux-build
-        path: dago_life-linux-x64.tar.gz
-
-  build-android:
-    runs-on: ubuntu-latest
-    
-    steps:
-    - name: Checkout code
-      uses: actions/checkout@v3
-    
-    - name: Setup JDK 17
-      uses: actions/setup-java@v3
-      with:
-        distribution: 'temurin'
-        java-version: '17'
-    
-    - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
-    
-    - name: Install Android NDK
-      run: |
-        sdkmanager --install "ndk;25.1.8937393"
-        sdkmanager --install "cmake;3.22.1"
-    
-    - name: Clone Raylib
-      run: |
-        git clone --depth 1 https://github.com/raysan5/raylib.git
-        cd raylib
-    
-    - name: Setup Raylib Android project
-      run: |
-        cd raylib/projects/Android
-        # Copier les fichiers source du projet
-        mkdir -p app/src/main/cpp/project_files
-        cp -r $GITHUB_WORKSPACE/scripts/* app/src/main/cpp/project_files/
-        cp -r $GITHUB_WORKSPACE/assets app/src/main/assets/ || echo "No assets folder"
-        
-    - name: Update Android project config
-      run: |
-        cd raylib/projects/Android
-        # Modifier le CMakeLists.txt pour inclure les fichiers du projet
-        cat >> app/src/main/cpp/CMakeLists.txt << 'EOF'
-        
-        # Add project source files
-        file(GLOB PROJECT_SOURCES "project_files/*.c")
-        target_sources(main PRIVATE ${PROJECT_SOURCES})
-        target_include_directories(main PRIVATE project_files)
-        EOF
-        
-        # Modifier AndroidManifest.xml pour le nom de l'app
-        sed -i 's/android:label="raylib"/android:label="Dago Life"/' app/src/main/AndroidManifest.xml
-        
-        # Configurer la version minimale Android (API 14 = Android 4.0)
-        sed -i 's/minSdkVersion [0-9]*/minSdkVersion 14/' app/build.gradle
-    
-    - name: Build APK
-      run: |
-        cd raylib/projects/Android
-        chmod +x gradlew
-        ./gradlew assembleDebug
-    
-    - name: Copy APK
-      run: |
-        cd raylib/projects/Android
-        cp app/build/outputs/apk/debug/app-debug.apk $GITHUB_WORKSPACE/dago_life.apk
-    
-    - name: Upload Android artifact
-      uses: actions/upload-artifact@v3
-      with:
-        name: android-build
-        path: dago_life.apk
-
-  create-release:
-    needs: [build-and-release, build-android]
-    runs-on: ubuntu-latest
-    
-    steps:
-    - name: Download Linux build
-      uses: actions/download-artifact@v3
-      with:
-        name: linux-build
-    
-    - name: Download Android build
-      uses: actions/download-artifact@v3
-      with:
-        name: android-build
-    
-    - name: Create combined release
+    - name: Create test release
       uses: softprops/action-gh-release@v1
       with:
         tag_name: test-${{ github.sha }}
         name: "Test Build - ${{ github.ref_name }} (${{ github.sha }})"
         body: |
-          🧪 **Test Release - Multi-Platform**
+          🧪 **Test Release**
           
           Branch: `${{ github.ref_name }}`
           Commit: `${{ github.sha }}`
           
-          ## 🐧 Linux
-          Download and extract the archive to run the game:
+          This is an automated test build. Download and extract the archive to run the game.
+          
           ```bash
           tar -xzf dago_life-linux-x64.tar.gz
           cd release
           ./dago_life
           ```
-          
-          ## 🤖 Android
-          - Min Android: 4.0+ (API 14)
-          - Download `dago_life.apk` to your device
-          - Enable "Unknown sources" in Settings
-          - Tap the APK to install
-          
-          ⚠️ Android APK is debug/unsigned version
         files: |
           dago_life-linux-x64.tar.gz
-          dago_life.apk
         prerelease: true
         draft: false
       env:

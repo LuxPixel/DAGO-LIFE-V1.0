@@ -61,7 +61,7 @@ void DrawSky(t_sky sky)
 
 void DrawSun(t_sun *sun, t_time time)
 {
-	float h_angle = (time.time - 12.0f) * (PI / 12.0f);
+	float h_angle = (time.time - 12.0f) * -(PI / 12.0f);
 	sun->angle = fmodf(h_angle + 2.0f * PI, 2.0f * PI);
 
 	Vector2 sun_pos = {

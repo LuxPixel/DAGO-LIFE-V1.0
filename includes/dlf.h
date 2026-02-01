@@ -35,6 +35,6 @@ int	CenterTextPositionY(int font_size, int screen_height);
 const char *CheckKeyName(int key);
 
 // Transition functions
-float	AlphaFadingValue(float min, float max, float dt, float factor);
+bool	AlphaFadingValue(float min, float max, float dt, float factor, float *alpha);
 
 #endif

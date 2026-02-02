@@ -1,16 +1,9 @@
 #include "../includes/dlf.h"
 
-bool	IsInPassage(float value, float var)
-{
-	if (var == value)
-		return (true);
-	return (false);
-}
-
-float	AlphaFadingValue(float min, float max, float dt, float factor)
+bool	AlphaFadingValue(float min, float max, float dt, float factor, float *alpha)
 {
 	static float	time = -PI / 2;
-	float		alpha;
+	static bool	passed_to_max = false;
 	float		oscillation;
 	float		normalized;
 
@@ -18,8 +11,14 @@ float	AlphaFadingValue(float min, float max, float dt, float factor)
 		dt = 0.02f;
 	time += factor * dt;
 	oscillation = sinf(time);
-	normalized = (oscillation + 1.0f) / 2.0f;
-	alpha = min + (max - min) * normalized;
-
-	return (alpha);
+	normalized = (oscillation + 1.0f) * 0.5f;
+	*alpha = min + (max - min) * normalized;
+	if (*alpha >= max - 0.01f || passed_to_max)
+		passed_to_max = true;
+	if (*alpha <= min + 0.01f && passed_to_max)
+	{
+		passed_to_max = false;
+		return (true);
+	}
+	return (false);
 }

@@ -28,7 +28,6 @@ int main(void)
 	int money = 1500;
 
 	float alpha = 0.0f;
-	float interval = 0;
 	float loading_progress = 0.0f;
 	const float loading_speed = 0.5f;
 
@@ -64,9 +63,8 @@ int main(void)
 		switch (res.current_state)
 		{
 		case LOGO_SCREEN:
-			alpha = AlphaFadingValue(0, 1, dt, 1);
-			if (IsInPassage(0.1f, alpha) == true) interval++;
-			if (interval >= 2) res.current_state = DAGO_TEXT_ANIMATION;
+			if (AlphaFadingValue(0, 1, dt, 1, &alpha))
+				res.current_state = DAGO_TEXT_ANIMATION;
 			break;
 
 		case DAGO_TEXT_ANIMATION:

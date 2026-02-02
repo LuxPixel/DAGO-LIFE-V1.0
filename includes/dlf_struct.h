@@ -34,10 +34,7 @@ typedef struct Button {
 
 typedef enum {
 	LOGO_SCREEN,
-	DAGO_TEXT_ANIMATION,
-	DAGO_TEXT_FADE,
-	LOADING_BAR,
-	READY_TO_START,
+	INTRO,
 	GAME_SCREEN,
 	GAME_OVER_MENU
 } LoadingState;

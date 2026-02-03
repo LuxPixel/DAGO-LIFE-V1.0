@@ -1,7 +1,7 @@
 #ifndef DLF_H
 #define DLF_H
 
-#include "/home/ljoelnom/bin/nvim/raylib.h"
+#include "raylib.h"
 #include "dlf_struct.h"
 #include "settings.h"
 #include "timecycle.h"

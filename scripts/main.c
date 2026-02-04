@@ -1,47 +1,42 @@
 #include "../includes/dlf.h"
 
-int main(void)
+int	main(void)
 {
-	t_res res;
-	Player player;
-	Settings settings;
-	t_time time;
-	t_sky sky;
-	t_sun sun;
+	t_res		res;
+	Player		player;
+	Settings	settings;
+	t_time		time;
+	t_sky		sky;
+	t_sun		sun;
+	const int	resolutions[3][2] = {{800, 600}, {1024, 768}, {1280, 720}};
+	const int	screen_width = resolutions[settings.resolution_id][0];
+	const int	screen_height = resolutions[settings.resolution_id][1];
+	int			money;
+	float		alpha;
+	float		scan_line_alpha;
+	Button		buttons[2] = {{(Rectangle){300, 400, 200, 50}, "Hilalao"},
+				{(Rectangle){300, 460, 200, 50}, "Hiala"}};
+	int			selected_button;
+	Vector2		mouse_pos;
+	float		dt;
+	int			clicked;
+	int			choice;
 
 	LoadSettings(&settings);
-
-	const int resolutions[3][2] = {{800, 600}, {1024, 768}, {1280, 720}};
-	const int screen_width = resolutions[settings.resolution_id][0];
-	const int screen_height = resolutions[settings.resolution_id][1];
-
 	InitAudioDevice();
-
 	InitWindow(screen_width, screen_height, "DAGO LIFE");
-
 	InitTimeCycle(&time, &sky, &sun, screen_width, screen_height);
-	LoadResources(&res);/*screen_width, screen_height*/
+	LoadResources(&res); /*screen_width, screen_height*/
 	InitPlayer(&player, screen_width, screen_height);
-
 	PlayMusicStream(res.bg_music);
-
-	int money = 1500;
-
-	float alpha = 0.0f;
-
-	float scan_line_alpha = 0.5f;
-
-	Button buttons[2] = {
-		{(Rectangle){300, 400, 200, 50}, "Hilalao"},
-		{(Rectangle){300, 460, 200, 50}, "Hiala"}};
-	int selected_button = 0;
-	Vector2 mouse_pos = {0};
-
+	money = 1500;
+	alpha = 0.0f;
+	scan_line_alpha = 0.5f;
+	selected_button = 0;
 	SetTargetFPS(60);
-
 	while (!WindowShouldClose())
 	{
-		float dt = GetFrameTime();
+		dt = GetFrameTime();
 		UpdateMusicStream(res.bg_music);
 		SetMusicVolume(res.bg_music, settings.volume);
 		mouse_pos = GetMousePosition();
@@ -50,93 +45,97 @@ int main(void)
 		case LOGO_SCREEN:
 			if (AlphaFadingValue(0, 1, dt, 1, &alpha))
 				res.current_state = INTRO;
-			break;
+			res.current_substate = PLAYER_WALK;
+			break ;
 		case INTRO:
-			if (IsKeyPressed(KEY_SPACE)) // Skipped for this moment
-				res.current_state = GAME_SCREEN;
-			break;
-
+			switch (res.current_substate)
+			{
+			case PLAYER_WALK:
+				if (IsKeyPressed(KEY_SPACE))
+					res.current_substate = GAME_NAME_ZOOM;
+				break ;
+			case GAME_NAME_ZOOM:
+				if (IsKeyPressed(KEY_SPACE))
+					res.current_substate = GAME_READY_TO_START;
+				break ;
+			case GAME_READY_TO_START:
+				if (IsKeyPressed(KEY_SPACE))
+					res.current_state = GAME_SCREEN;
+				break ;
+			}
+			break ;
 		case GAME_SCREEN:
 			UpdateTime(&time, dt);
 			UpdateSky(&time, &sky);
 			UpdatePlayer(&player, screen_width);
-
-			if (IsKeyPressed(KEY_Q)) // Juste pour passer en GAME OVER 
+			if (IsKeyPressed(KEY_Q)) // Juste pour passer en GAME OVER
 				res.current_state = GAME_OVER_MENU;
-			break;
-
+			break ;
 		case GAME_OVER_MENU:
 			ChangeSelect(mouse_pos, buttons, 2, &selected_button);
 			if (IsKeyPressed(KEY_DOWN))
 				selected_button = (selected_button + 1) % 2;
 			if (IsKeyPressed(KEY_UP))
 				selected_button = (selected_button + 1 + 2) % 2;
-
-			int clicked = MousePressed(mouse_pos, buttons, 2);
+			clicked = MousePressed(mouse_pos, buttons, 2);
 			if (IsKeyPressed(KEY_ENTER) || clicked >= 0)
 			{
-				int choice = (clicked >= 0) ? clicked : selected_button;
+				choice = (clicked >= 0) ? clicked : selected_button;
 				if (choice == 0)
 					res.current_state = GAME_SCREEN;
 				else
 				{
 					CloseAudioDevice();
 					CloseWindow();
-					return 0;
+					return (0);
 				}
 			}
-			break;
+			break ;
 		}
-
 		BeginDrawing();
-
 		ClearBackground(BLACK);
-
 		if (res.current_state == LOGO_SCREEN)
 		{
-			DrawTextureEx(res.lux_company_logo,
-						  (Vector2){(screen_width - (res.lux_company_logo.width * 0.5f)) / 2, (screen_height - (res.lux_company_logo.height * 0.5f)) / 2},
-						  0.0f, 0.5f, Fade(WHITE, alpha));
+			DrawTextureEx(res.lux_company_logo, (Vector2){(screen_width
+					- (res.lux_company_logo.width * 0.5f)) / 2, (screen_height
+					- (res.lux_company_logo.height * 0.5f)) / 2}, 0.0f, 0.5f,
+				Fade(WHITE, alpha));
 		}
 		else if (res.current_state == GAME_SCREEN)
 		{
 			DrawSky(sky);
 			DrawSun(&sun, time);
 			DrawPlayer(player);
-
-			DrawRectangleRounded((Rectangle){ 20, 10, 200, 20 }, 0.8f, 8, DARKGRAY); // 20, 10, 200, 20, DARKGRAY
+			DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8,
+									DARKGRAY); // 20, 10, 200, 20, DARKGRAY
 			DrawRectangleRounded((Rectangle){20, 10, 100, 20}, 0.8f, 8, GREEN);
 			DrawText(TextFormat("Vola : %d Ar", money), 20, 40, 20, YELLOW);
 			DrawTime(time);
 		}
 		else if (res.current_state == GAME_OVER_MENU)
 		{
-			DrawTexture(res.game_over_image, 0, 0, WHITE); // Affiche image game over
-
+			DrawTexture(res.game_over_image, 0, 0, WHITE);
+			// Affiche image game over
 			for (int i = 0; i < 2; i++)
 			{
-
-				DrawRectangleRounded(buttons[i].rect, 0.60, 12, (i == selected_button) ? (Color){80, 80, 80, 255} : (Color){130, 130, 130, 255});
-
+				DrawRectangleRounded(buttons[i].rect, 0.60, 12,
+					(i == selected_button) ? (Color){80, 80, 80,
+					255} : (Color){130, 130, 130, 255});
 				if (i == selected_button)
-
-					DrawRectangleRoundedLinesEx(buttons[i].rect, 0.60, 12, 5, GOLD);
-
-				DrawText(buttons[i].text, buttons[i].rect.x + 40, buttons[i].rect.y + 15, 20, WHITE);
+					DrawRectangleRoundedLinesEx(buttons[i].rect, 0.60, 12, 5,
+						GOLD);
+				DrawText(buttons[i].text, buttons[i].rect.x + 40,
+					buttons[i].rect.y + 15, 20, WHITE);
 			}
 		}
-
 		for (int i = 0; i < screen_height; i += 2)
 		{
 			DrawLine(0, i, screen_width, i, Fade(BLACK, scan_line_alpha));
 		}
-
 		EndDrawing();
 	}
-
 	UnloadResources(&res);
 	CloseAudioDevice();
 	CloseWindow();
-
-	return 0;
+	return (0);
 }

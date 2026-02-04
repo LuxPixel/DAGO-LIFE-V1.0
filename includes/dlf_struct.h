@@ -38,6 +38,7 @@ typedef struct s_res {
 	char text_to_show[20];
 
 	GameState	current_state;
+	IntroState	current_substate;
 
 	Texture2D lux_company_logo;
 	Texture2D raylib_logo;

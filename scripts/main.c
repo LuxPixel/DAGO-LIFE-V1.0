@@ -9,8 +9,6 @@ int	main(void)
 	t_sky		sky;
 	t_sun		sun;
 	const int	resolutions[3][2] = {{800, 600}, {1024, 768}, {1280, 720}};
-	const int	screen_width = resolutions[settings.resolution_id][0];
-	const int	screen_height = resolutions[settings.resolution_id][1];
 	int			money;
 	float		alpha;
 	float		scan_line_alpha;
@@ -23,6 +21,9 @@ int	main(void)
 	int			choice;
 
 	LoadSettings(&settings);
+	
+	const int	screen_width = resolutions[settings.resolution_id][0];
+	const int	screen_height = resolutions[settings.resolution_id][1];
 	InitAudioDevice();
 	InitWindow(screen_width, screen_height, "DAGO LIFE");
 	InitTimeCycle(&time, &sky, &sun, screen_width, screen_height);

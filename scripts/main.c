@@ -34,6 +34,8 @@ int	main(void)
 	alpha = 0.0f;
 	scan_line_alpha = 0.5f;
 	selected_button = 0;
+	int player_x = screen_width + 10;
+	int text_size = 0;
 	SetTargetFPS(60);
 	while (!WindowShouldClose())
 	{
@@ -52,11 +54,16 @@ int	main(void)
 			switch (res.current_substate)
 			{
 			case PLAYER_WALK:
-				if (IsKeyPressed(KEY_SPACE))
+				if (player_x >= screen_width / 2)
+					player_x -= 10 * dt;
+				else
 					res.current_substate = GAME_NAME_ZOOM;
 				break ;
 			case GAME_NAME_ZOOM:
-				if (IsKeyPressed(KEY_SPACE))
+				printf("%d\n", text_size);
+				if (text_size < 100)
+					text_size += 1;
+				else
 					res.current_substate = GAME_READY_TO_START;
 				break ;
 			case GAME_READY_TO_START:
@@ -101,6 +108,11 @@ int	main(void)
 					- (res.lux_company_logo.width * 0.5f)) / 2, (screen_height
 					- (res.lux_company_logo.height * 0.5f)) / 2}, 0.0f, 0.5f,
 				Fade(WHITE, alpha));
+		}
+		else if (res.current_state == INTRO)
+		{
+			DrawRectangle(player_x - 40, screen_height - 80 - 15, 30, 80, RED);
+			DrawText("DAGO LIFE", CenterTextPositionX("DAGO LIFE", text_size, screen_width), CenterTextPositionY(text_size, screen_height) / 2, text_size, YELLOW);
 		}
 		else if (res.current_state == GAME_SCREEN)
 		{

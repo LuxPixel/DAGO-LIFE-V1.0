@@ -110,9 +110,11 @@ int	main(void)
 		}
 		else if (res.current_state == INTRO)
 		{
-			DrawRectangle(player_x - 40, screen_height - 80 - 15, 30, 80, RED);
-			if (text_size > 0)
+			DrawRectangle(player_x - 15, screen_height - 100 - 40, 30, 80, RED);
+			if (res.current_substate >= GAME_NAME_ZOOM)
 				DrawText("DAGO LIFE", CenterTextPositionX("DAGO LIFE", text_size, screen_width), CenterTextPositionY(text_size, screen_height) / 2, text_size, YELLOW);
+			if (res.current_substate == GAME_READY_TO_START && (int)(GetTime() * 2) % 2 == 0)
+				DrawText("Tsindrio ny <ESPACE> raha hanomboka", CenterTextPositionX("Tsindrio ny <ESPACE> raha hanomboka", 20, screen_width), screen_height - 20, 20, WHITE);
 		}
 		else if (res.current_state == GAME_SCREEN)
 		{

@@ -27,7 +27,7 @@ int	main(void)
 	InitAudioDevice();
 	InitWindow(screen_width, screen_height, "DAGO LIFE");
 	InitTimeCycle(&time, &sky, &sun, screen_width, screen_height);
-	LoadResources(&res); /*screen_width, screen_height*/
+	LoadResources(&res);
 	InitPlayer(&player, screen_width, screen_height);
 	PlayMusicStream(res.bg_music);
 	money = 1500;
@@ -74,6 +74,7 @@ int	main(void)
 		case GAME_SCREEN:
 			UpdateTime(&time, dt);
 			UpdateSky(&time, &sky);
+			UpdateSun(&sun, time, screen_width, screen_height);
 			UpdatePlayer(&player, screen_width);
 			if (IsKeyPressed(KEY_Q)) // Juste pour passer en GAME OVER
 				res.current_state = GAME_OVER_MENU;
@@ -119,7 +120,7 @@ int	main(void)
 		else if (res.current_state == GAME_SCREEN)
 		{
 			DrawSky(sky);
-			DrawSun(&sun, time);
+			DrawSun(sun);
 			DrawPlayer(player);
 			DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8,
 									DARKGRAY); // 20, 10, 200, 20, DARKGRAY

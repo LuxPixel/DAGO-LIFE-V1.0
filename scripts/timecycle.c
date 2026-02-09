@@ -61,18 +61,21 @@ void DrawSky(t_sky sky)
 	DrawRectangleGradientV(0, 0, GetScreenWidth(), GetScreenHeight(), sky_top, sky_bottom);
 }
 
-void DrawSun(t_sun *sun, t_time time)
+void	UpdateSun(t_sun *sun, t_time time, int screen_width, int screen_height)
 {
-	float a = atanf((GetScreenHeight() / 2) / (GetScreenWidth() / 2));
-	float angle_start = -PI + a;
-	float angle_end = -(2 * PI) - a;
+    float a = atanf((screen_height / 2) / (screen_width / 2));
+    float angle_start = -PI + a;
+    float angle_end = -(2 * PI) - a;
 
-	float t = time.time / 24.0f;
-	sun->angle = angle_start + t * (angle_end - angle_start);
+    float t = time.time / 24.0f;
+    sun->angle = angle_start + t * (angle_end - angle_start);
+}
 
-	Vector2 sun_pos = {
-		sun->center.x + sun->radius * cosf(sun->angle),
-		sun->center.y - sun->radius * sinf(sun->angle)};
+void DrawSun(t_sun sun)
+{
+    Vector2 sun_pos = {
+        sun.center.x + sun.radius * cosf(sun.angle),
+        sun.center.y - sun.radius * sinf(sun.angle)};
 
 	DrawCircleV(sun_pos, 30, YELLOW);
 }

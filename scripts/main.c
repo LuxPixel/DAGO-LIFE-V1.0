@@ -61,7 +61,7 @@ int	main(void)
 				break ;
 			case GAME_NAME_ZOOM:
 				if (text_size < 100)
-					text_size += 1;
+					text_size += 100 * dt;
 				else
 					res.current_substate = GAME_READY_TO_START;
 				break ;

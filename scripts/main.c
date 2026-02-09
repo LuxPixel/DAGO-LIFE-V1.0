@@ -46,7 +46,7 @@ int	main(void)
 		switch (res.current_state)
 		{
 		case LOGO_SCREEN:
-			if (AlphaFadingValue(0, 1, dt, 1, &alpha))
+			if (AlphaFadingValue(0, 1, dt, 2, &alpha))
 				res.current_state = INTRO;
 			res.current_substate = PLAYER_WALK;
 			break ;

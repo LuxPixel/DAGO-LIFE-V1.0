@@ -25,11 +25,26 @@ int	main(void)
 
 	LoadSettings(&settings);
 
-	const int	screen_width = resolutions[settings.resolution_id][0];
-	const int	screen_height = resolutions[settings.resolution_id][1];
+	int	screen_width = resolutions[settings.resolution_id][0];
+	int	screen_height = resolutions[settings.resolution_id][1];
 
 	InitAudioDevice();
-	InitWindow(screen_width, screen_height, "DAGO LIFE");
+	if (settings.is_fullscreen) {
+		SetConfigFlags(FLAG_WINDOW_HIDDEN);
+		InitWindow(screen_width, screen_height, "DAGO LIFE");
+
+		int monitor = GetCurrentMonitor();
+		screen_width = GetMonitorWidth(monitor);
+		screen_height = GetMonitorHeight(monitor);
+		
+		CloseWindow();
+
+		InitWindow(screen_width, screen_height, "DAGO LIFE");
+		ToggleFullscreen();
+	}
+	else {
+		InitWindow(screen_width, screen_height, "DAGO LIFE");
+	}
 	InitTimeCycle(&time, &sky, &sun, screen_width, screen_height);
 	LoadResources(&res);
 	LoadData(&data);

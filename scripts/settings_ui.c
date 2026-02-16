@@ -110,7 +110,8 @@ int main(void) {
         DrawButton(left_arrow, "<", left_survol, theme);
         DrawRectangleRounded(resolution_rec, 0.08f, 4, Fade((Color){0,0,0,120}, 0.3f));
         DrawTextEx(theme.font, resolutions[settings.resolution_id],
-                   (Vector2){resolution_rec.x + 70, resolution_rec.y + 4}, 22, 1, theme.text);
+                   (Vector2){(resolution_rec.x + resolution_rec.width / 2) - MeasureTextEx(theme.font, resolutions[settings.resolution_id], 22, 1).x / 2,
+                    resolution_rec.y + 4}, 22, 1, settings.is_fullscreen ? GRAY : theme.text);
         DrawButton(right_arrow, ">", right_survol, theme);
 
 

@@ -37,6 +37,7 @@ void DrawCursor(Rectangle bar, float value, Theme theme) {
 }
 
 int main(void) {
+    SetTraceLogLevel(LOG_WARNING);	
     Theme theme;
     const char *resolutions[3] = {"800x600", "1024x768", "1280x720"};
 

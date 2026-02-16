@@ -2,18 +2,21 @@
 
 int	main(void)
 {
+    SetTraceLogLevel(LOG_WARNING);
+	const int	resolutions[3][2] = {{800, 600}, {1024, 768}, {1280, 720}};
+	Button		buttons[2] = {{(Rectangle){300, 400, 200, 50}, "Hilalao"},
+				{(Rectangle){300, 460, 200, 50}, "Hiala"}};
+
 	t_res		res;
 	Player		player;
 	Settings	settings;
 	t_time		time;
 	t_sky		sky;
 	t_sun		sun;
-	const int	resolutions[3][2] = {{800, 600}, {1024, 768}, {1280, 720}};
+	float		cover_scale;
 	int			money;
 	float		alpha;
 	float		scan_line_alpha;
-	Button		buttons[2] = {{(Rectangle){300, 400, 200, 50}, "Hilalao"},
-				{(Rectangle){300, 460, 200, 50}, "Hiala"}};
 	int			selected_button;
 	Vector2		mouse_pos;
 	float		dt;
@@ -27,15 +30,15 @@ int	main(void)
 	InitAudioDevice();
 	InitWindow(screen_width, screen_height, "DAGO LIFE");
 	InitTimeCycle(&time, &sky, &sun, screen_width, screen_height);
-	LoadResources(&res); /*screen_width, screen_height*/
+	LoadResources(&res);
 	InitPlayer(&player, screen_width, screen_height);
 	PlayMusicStream(res.bg_music);
+	cover_scale = 0.0f;
 	money = 1500;
 	alpha = 0.0f;
 	scan_line_alpha = 0.5f;
 	selected_button = 0;
-	int player_x = screen_width + 10;
-	int text_size = 0;
+	float player_x = -30;
 	SetTargetFPS(60);
 	while (!WindowShouldClose())
 	{
@@ -54,14 +57,14 @@ int	main(void)
 			switch (res.current_substate)
 			{
 			case PLAYER_WALK:
-				if (player_x >= screen_width / 2)
-					player_x -= 10 * dt;
+				if (player_x <= screen_width * 0.5)
+					player_x += 100 * dt;
 				else
 					res.current_substate = GAME_NAME_ZOOM;
 				break ;
 			case GAME_NAME_ZOOM:
-				if (text_size < 100)
-					text_size += 100 * dt;
+				if (cover_scale <= 0.5)
+					cover_scale += 0.5 * dt;
 				else
 					res.current_substate = GAME_READY_TO_START;
 				break ;
@@ -110,9 +113,12 @@ int	main(void)
 		}
 		else if (res.current_state == INTRO)
 		{
-			DrawRectangle(player_x - 15, screen_height - 100 - 40, 30, 80, RED);
-			if (res.current_substate >= GAME_NAME_ZOOM)
-				DrawText("DAGO LIFE", CenterTextPositionX("DAGO LIFE", text_size, screen_width), CenterTextPositionY(text_size, screen_height) / 2, text_size, YELLOW);
+			if (res.current_substate >= GAME_NAME_ZOOM) {
+				DrawTextureEx(res.cover_image, (Vector2) {(screen_width
+						- (res.cover_image.width * cover_scale)) / 2, (screen_height
+						- (res.cover_image.height * cover_scale)) / 2}, 0.0f, cover_scale, WHITE);
+			}
+			DrawRectangle(player_x, screen_height - 100 - 40, 30, 80, RED);
 			if (res.current_substate == GAME_READY_TO_START && (int)(GetTime() * 2) % 2 == 0)
 				DrawText("Tsindrio ny <ESPACE> raha hanomboka", CenterTextPositionX("Tsindrio ny <ESPACE> raha hanomboka", 20, screen_width), screen_height - 20, 20, WHITE);
 		}
@@ -130,7 +136,6 @@ int	main(void)
 		else if (res.current_state == GAME_OVER_MENU)
 		{
 			DrawTexture(res.game_over_image, 0, 0, WHITE);
-			// Affiche image game over
 			for (int i = 0; i < 2; i++)
 			{
 				DrawRectangleRounded(buttons[i].rect, 0.60, 12,

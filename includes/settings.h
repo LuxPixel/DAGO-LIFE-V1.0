@@ -15,10 +15,11 @@ typedef struct {
 } Theme;
 
 typedef struct {
-    float volume;
-    int resolution_id;
-    int left_touch;
-    int right_touch;
+    int     resolution_id;
+    bool    is_fullscreen;
+    float   volume;
+    int     left_touch;
+    int     right_touch;
 } Settings;
 
 void LoadSettings(Settings *settings);

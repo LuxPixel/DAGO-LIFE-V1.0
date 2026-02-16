@@ -1,6 +1,6 @@
 #include "../includes/dlf.h"
 
-Settings settings = {0.75f, 1, KEY_A, KEY_D};
+// Settings settings = {0.75f, 1, KEY_A, KEY_D};
 
 void InitTheme(Theme *theme) {
     theme->bg = (Color){20, 20, 20, 255};
@@ -29,17 +29,19 @@ void DrawButton(Rectangle r, const char *text, bool survol, Theme theme) {
 }
 
 void DrawCursor(Rectangle bar, float value, Theme theme) {
-    DrawRectangleRounded(bar, 0.15f, 6, (Color){60, 60, 60, 230});
+    DrawRectangleRounded(bar, 1.0f, 6, (Color){60, 60, 60, 230});
     DrawRectangleRounded((Rectangle){bar.x, bar.y, bar.width * value, bar.height},
-                         0.15f, 6, Fade(theme.accent, 0.80f));
+                         1.0f, 6, Fade(theme.accent, 0.80f));
     float px = bar.x + value * (bar.width - 16);
     DrawCircle(px + 8, bar.y + bar.height/2, bar.height/2 + 3, theme.accent);
 }
 
 int main(void) {
     SetTraceLogLevel(LOG_WARNING);	
-    Theme theme;
-    const char *resolutions[3] = {"800x600", "1024x768", "1280x720"};
+    
+    Theme       theme;
+    Settings    settings;
+    const char  *resolutions[3] = {"800x600", "1024x768", "1280x720"};
 
     InitWindow(1024, 600, "Dago Life - Paramètres");
 
@@ -50,8 +52,9 @@ int main(void) {
     bool is_redefining_right = false;
     bool running = true;
 
-    SetTargetFPS(60);
+    SetExitKey(KEY_NULL);
 
+    SetTargetFPS(60);
     while (!WindowShouldClose() && running) {
         const int width = GetScreenWidth();
         const int height = GetScreenHeight();
@@ -72,17 +75,17 @@ int main(void) {
             if (right_survol) settings.resolution_id = (settings.resolution_id + 1) % 3;
         }
 
-        Rectangle bar_volume = {panel.x + 220, panel.y + 150, panel.width*0.45f, 20};
+        Rectangle bar_volume = {panel.x + 220, panel.y + 220, panel.width*0.45f, 20};
 
-                if (IsMouseButtonDown(MOUSE_LEFT_BUTTON) && CheckCollisionPointRec(mouse_pos, bar_volume)) {
+        if (IsMouseButtonDown(MOUSE_LEFT_BUTTON) && CheckCollisionPointRec(mouse_pos, bar_volume)) {
             float t = (mouse_pos.x - bar_volume.x) / bar_volume.width;
             if (t < 0) t = 0;
             if (t > 1) t = 1;
             settings.volume = t;
         }
 
-        Rectangle left_touch_rec = {panel.x + 260, panel.y + 216, 200, 34};
-        Rectangle right_touch_rec = {panel.x + 260, panel.y + 290, 200, 34};
+        Rectangle left_touch_rec = {panel.x + 260, panel.y + 286, 200, 34};
+        Rectangle right_touch_rec = {panel.x + 260, panel.y + 336, 200, 34};
 
         Rectangle apply_button = {panel.x + panel.width - 320, panel.y + panel.height - 80, 140, 50};
         Rectangle quit_button  = {panel.x + panel.width - 160, panel.y + panel.height - 80, 140, 50};
@@ -110,13 +113,34 @@ int main(void) {
                    (Vector2){resolution_rec.x + 70, resolution_rec.y + 4}, 22, 1, theme.text);
         DrawButton(right_arrow, ">", right_survol, theme);
 
+
+        // Fullscreen or windowed
+        DrawTextEx(theme.font, "MODE :", (Vector2){panel.x + 40, panel.y + 150}, 22, 1, theme.text);
+
+        DrawRectangle(panel.x + 220, panel.y + 150, 22, 22, WHITE);
+        DrawTextEx(theme.font, "FULLSCREEN", (Vector2) {panel.x + 250, panel.y + 150}, 22, 1, WHITE);        
+        
+        DrawRectangle(panel.x + 405, panel.y + 150, 22, 22, WHITE);
+        DrawTextEx(theme.font, "WINDOWED", (Vector2) {panel.x + 435, panel.y + 150}, 22, 1, WHITE);
+
+        if (settings.is_fullscreen)
+            DrawRectangle(panel.x + 224, panel.y + 154, 14, 14, GRAY);
+        else
+            DrawRectangle(panel.x + 409, panel.y + 154, 14, 14, GRAY);
+
+        if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)
+            && CheckCollisionPointRec(mouse_pos, (Rectangle) {panel.x + 220, panel.y + 150, 22, 22})) settings.is_fullscreen = true;
+        if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)
+            && CheckCollisionPointRec(mouse_pos, (Rectangle) {panel.x + 405, panel.y + 150, 22, 22})) settings.is_fullscreen = false;
+        
+        
         // Volume
-        DrawTextEx(theme.font, TextFormat("Volume : %d%%", (int)(settings.volume*100)),
-                   (Vector2){panel.x + 40, panel.y + 150}, 22, 1, theme.text);
+        DrawTextEx(theme.font, TextFormat("Volume : %d%%", (int)(settings.volume * 100)),
+                   (Vector2){panel.x + 40, panel.y + 220}, 22, 1, theme.text);
         DrawCursor(bar_volume, settings.volume, theme);
 
         // Touche gauche
-        DrawTextEx(theme.font, "Touche 'Gauche' :", (Vector2){panel.x + 40, panel.y + 220}, 22, 1, theme.text);
+        DrawTextEx(theme.font, "Touche 'Gauche' :", (Vector2){panel.x + 40, panel.y + 290}, 22, 1, theme.text);
         DrawRectangleRounded(left_touch_rec, 0.08f, 4, Fade(theme.button, is_redefining_left ? 1.0f : 0.6f));
         DrawTextEx(theme.font, CheckKeyName(settings.left_touch), (Vector2){left_touch_rec.x + 10, left_touch_rec.y + 4}, 22, 1, theme.text);
 
@@ -128,7 +152,7 @@ int main(void) {
         }
 
         // Touche droite
-        DrawTextEx(theme.font, "Touche 'Droite' :", (Vector2){panel.x + 40, panel.y + 290}, 22, 1, theme.text);
+        DrawTextEx(theme.font, "Touche 'Droite' :", (Vector2){panel.x + 40, panel.y + 340}, 22, 1, theme.text);
         DrawRectangleRounded(right_touch_rec, 0.08f, 4, Fade(theme.button, is_redefining_right ? 1.0f : 0.6f));
         DrawTextEx(theme.font, CheckKeyName(settings.right_touch), (Vector2){right_touch_rec.x + 10, right_touch_rec.y + 4}, 22, 1, theme.text);
 

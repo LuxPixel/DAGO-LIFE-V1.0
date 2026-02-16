@@ -1,21 +1,34 @@
 #include "../includes/dlf.h"
 
 void LoadSettings(Settings *settings) {
-    FILE *f = fopen(CONFIG_PATH, "r");
-    if (!f) return;
-    if (fscanf(f, "volume=%f\nresolution_id=%d\nleft_touch=%d\nright_touch=%d\n",
-            &settings->volume, &settings->resolution_id, &settings->left_touch, &settings->right_touch) != 4) {
-        fprintf(stderr, "Warning: Could not read all settings\n");
+    FILE *file = fopen(CONFIG_PATH, "rb");
+    if (!file) {
+        settings->resolution_id = 0;
+        settings->volume = 1;
+        settings->left_touch = KEY_LEFT;
+        settings->right_touch = KEY_RIGHT;
+
+        SaveSettings(settings);
+        return;
     }
-    fclose(f);
+
+    fread(&settings->resolution_id, sizeof(int), 1, file);
+    fread(&settings->volume, sizeof(float), 1, file);
+    fread(&settings->left_touch, sizeof(int), 1, file);
+    fread(&settings->right_touch, sizeof(int), 1, file);
+    
+    fclose(file);
 }
 
 void SaveSettings(Settings *settings) {
-    FILE *f = fopen(CONFIG_PATH, "w");
-    if (!f) return;
-    if (fprintf(f, "volume=%.3f\nresolution_id=%d\nleft_touch=%d\nright_touch=%d\n",
-            settings->volume, settings->resolution_id, settings->left_touch, settings->right_touch)) {
-        fprintf(stderr, "Warning: Could not save all settings\n");
-    };
-    fclose(f);
+    FILE *file = fopen(CONFIG_PATH, "wb");
+    if (!file)
+        return;
+
+    fwrite(&settings->resolution_id, sizeof(int), 1, file);
+    fwrite(&settings->volume, sizeof(float), 1, file);
+    fwrite(&settings->left_touch, sizeof(int), 1, file);
+    fwrite(&settings->right_touch, sizeof(int), 1, file);
+
+    fclose(file);
 }

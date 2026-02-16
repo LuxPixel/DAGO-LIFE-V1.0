@@ -13,8 +13,8 @@ int	main(void)
 	t_time		time;
 	t_sky		sky;
 	t_sun		sun;
+	t_data		data;
 	float		cover_scale;
-	int			money;
 	float		alpha;
 	float		scan_line_alpha;
 	int			selected_button;
@@ -24,21 +24,24 @@ int	main(void)
 	int			choice;
 
 	LoadSettings(&settings);
-	
+
 	const int	screen_width = resolutions[settings.resolution_id][0];
 	const int	screen_height = resolutions[settings.resolution_id][1];
+
 	InitAudioDevice();
 	InitWindow(screen_width, screen_height, "DAGO LIFE");
 	InitTimeCycle(&time, &sky, &sun, screen_width, screen_height);
 	LoadResources(&res);
+	LoadData(&data);
 	InitPlayer(&player, screen_width, screen_height);
+
 	PlayMusicStream(res.bg_music);
 	cover_scale = 0.0f;
-	money = 1500;
 	alpha = 0.0f;
 	scan_line_alpha = 0.5f;
 	selected_button = 0;
-	float player_x = -30;
+	float player_x = 0;
+
 	SetTargetFPS(60);
 	while (!WindowShouldClose())
 	{
@@ -131,7 +134,7 @@ int	main(void)
 			DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8,
 									DARKGRAY); // 20, 10, 200, 20, DARKGRAY
 			DrawRectangleRounded((Rectangle){20, 10, 100, 20}, 0.8f, 8, GREEN);
-			DrawText(TextFormat("Vola : %d Ar", money), 20, 40, 20, YELLOW);
+			DrawText(TextFormat("Vola : %d Ar", data.money), 20, 40, 20, YELLOW);
 			DrawTime(time);
 		}
 		else if (res.current_state == GAME_OVER_MENU)

@@ -1,5 +1,34 @@
 #include "../includes/dlf.h"
 
+void	LoadData(t_data *data)
+{
+	FILE *file = fopen(DATA_PATH, "rb");
+	if (!file) {
+		data->life = 100;
+		data->money = 1500;
+
+		SaveData(data);
+		return;
+	}
+
+	fread(&data->life, sizeof(int), 1, file);
+	fread(&data->money, sizeof(int), 1, file);
+
+	fclose(file);
+}
+
+void SaveData(t_data *data)
+{
+	FILE *file = fopen(DATA_PATH, "wb");
+	if (!file)
+		return;
+	
+	fwrite(&data->life, sizeof(int), 1, file);
+	fwrite(&data->money, sizeof(int), 1, file);
+
+	fclose(file);
+}
+
 void	LoadResources(t_res *res) /*int screen_width, int screen_height*/
 {
 	memset(res->text_to_show, 0, sizeof(res->text_to_show));

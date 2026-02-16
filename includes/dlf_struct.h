@@ -1,22 +1,6 @@
 #ifndef DLF_STRUCT_H
 #define DLF_STRUCT_H
 
-typedef enum { IDLE, WALK, RUN } PlayerState;
-
-typedef struct {
-    Vector2 position;
-    PlayerState state;
-    float speed;
-    int direction;     
-    float anim_timer;   
-    float anim_period;  
-} Player;
-
-typedef struct Button {
-	Rectangle rect;
-	const char* text;
-} Button;
-
 typedef enum {
 	LOGO_SCREEN,
 	INTRO,
@@ -47,5 +31,27 @@ typedef struct s_res {
 
 	Music bg_music;
 } t_res;
+
+typedef struct	s_data {
+	int life;
+	int money;
+} t_data;
+
+typedef enum { IDLE, WALK, RUN } PlayerState;
+
+typedef struct {
+    Vector2 position;
+    PlayerState state;
+    float speed;
+    int direction;     
+    float anim_timer;   
+    float anim_period;  
+} Player;
+
+typedef struct Button {
+	Rectangle rect;
+	const char* text;
+} Button;
+
 
 #endif

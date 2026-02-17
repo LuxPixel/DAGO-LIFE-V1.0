@@ -1,6 +1,12 @@
 #ifndef DLF_STRUCT_H
 #define DLF_STRUCT_H
 
+typedef struct s_resolution {
+	int width;
+	int height;
+	const char *name;
+} t_resolution;
+
 typedef enum {
 	LOGO_SCREEN,
 	INTRO,
@@ -15,10 +21,6 @@ typedef enum {
 } IntroState;
 
 typedef struct s_res {
-	Rectangle rec_white;
-	Rectangle rec_red;
-	Rectangle rec_green;
-
 	char text_to_show[20];
 
 	GameState	current_state;
@@ -28,6 +30,8 @@ typedef struct s_res {
 	Texture2D raylib_logo;
 	Texture2D cover_image;
 	Texture2D game_over_image;
+
+	Texture2D road;
 
 	Music bg_music;
 } t_res;

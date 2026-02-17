@@ -3,7 +3,6 @@
 int	main(void)
 {
     SetTraceLogLevel(LOG_WARNING);
-	const int	resolutions[3][2] = {{800, 600}, {1024, 768}, {1280, 720}};
 	Button		buttons[2] = {{(Rectangle){300, 400, 200, 50}, "Hilalao"},
 				{(Rectangle){300, 460, 200, 50}, "Hiala"}};
 
@@ -25,8 +24,8 @@ int	main(void)
 
 	LoadSettings(&settings);
 
-	int	screen_width = resolutions[settings.resolution_id][0];
-	int	screen_height = resolutions[settings.resolution_id][1];
+	int	screen_width = resolutions[settings.resolution_id].width;
+	int	screen_height = resolutions[settings.resolution_id].height;
 
 	InitAudioDevice();
 	if (settings.is_fullscreen) {
@@ -145,6 +144,7 @@ int	main(void)
 		{
 			DrawSky(sky);
 			DrawSun(sun);
+			DrawTextureEx(res.road, (Vector2) { 0, screen_height - res.road.height }, 0, 1.0f, WHITE);
 			DrawPlayer(player);
 			DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8,
 									DARKGRAY); // 20, 10, 200, 20, DARKGRAY

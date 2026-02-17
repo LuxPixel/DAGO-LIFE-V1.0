@@ -1,7 +1,7 @@
 #ifndef SETTINGS_H
 # define SETTINGS_H
 
-#define FONT_PATH "assets/fonts/Hack-Bold.ttf"
+#define SETTINGS_FONT_PATH "assets/fonts/Hack-Bold.ttf"
 
 typedef struct {
     Color bg;

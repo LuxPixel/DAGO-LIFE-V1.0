@@ -10,9 +10,9 @@ void InitTheme(Theme *theme) {
     theme->text = RAYWHITE;
     theme->accent = (Color){0, 200, 100, 255};
     theme->shadow = (Color){0,0,0,80};
-    theme->font = LoadFontEx(FONT_PATH, 32, 0, 0);
+    theme->font = LoadFontEx(SETTINGS_FONT_PATH, 32, 0, 0);
     if (theme->font.baseSize == 0) {
-        TraceLog(LOG_WARNING, "Police non trouvée : %s", FONT_PATH);
+        TraceLog(LOG_WARNING, "Police non trouvée : %s", SETTINGS_FONT_PATH);
         theme->font = GetFontDefault();
     }
 }

@@ -14,7 +14,7 @@ void InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun, int screen_width, int 
 
 	sky->value = 1.0f - fabsf((times->time - 12.0f) / 12.0f);
 
-	sun->radius = screen_width * 0.70;
+	sun->radius = (screen_width * 0.70f) > (screen_height * 0.90f) ? screen_height * 0.90f : screen_width * 0.70f;
 	sun->center = (Vector2){screen_width / 2, screen_height};
 	sun->angle = 0.0f;
 }

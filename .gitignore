@@ -1,3 +1,4 @@
 .vscode/
 build/
-./assets/data/settings.cfg
+*.cfg
+assets/data/settings.cfg

@@ -48,9 +48,10 @@ void UpdateSky(t_time *time, t_sky *sky)
 
 void DrawTime(t_time time)
 {
-	DrawRectangleRec((Rectangle) {0, GetScreenHeight() - 40, MeasureText("00:00", 30) + 10, 40}, GRAY);
-	DrawRectangleLinesEx((Rectangle) {0, GetScreenHeight() - 40, MeasureText("00:00", 30) + 10, 40}, 5.0, BLACK);
-	DrawText(TextFormat("%0.2d:%0.2d", time.hours, time.minutes), 10, GetScreenHeight() - 30, 30, RAYWHITE);
+	int	text_measure = MeasureText("44:44", 30) + 20;
+	DrawRectangleRec((Rectangle) {0, GetScreenHeight() - 40, text_measure, 40}, GRAY);
+	DrawRectangleLinesEx((Rectangle) {0, GetScreenHeight() - 40, text_measure, 40}, 5.0, BLACK);
+	DrawText(TextFormat("%0.2d:%0.2d", time.hours, time.minutes), (text_measure / 2) - (MeasureText(TextFormat("%0.2d:%0.2d", time.hours, time.minutes), 30) / 2), GetScreenHeight() - 30, 30, RAYWHITE);
 }
 
 void DrawSky(t_sky sky)

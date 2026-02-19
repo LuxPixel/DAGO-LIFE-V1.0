@@ -1,11 +1,11 @@
 #ifndef DLF_STRUCT_H
 #define DLF_STRUCT_H
 
-typedef struct s_resolution {
-	int width;
-	int height;
-	const char *name;
-} t_resolution;
+// typedef struct s_resolution {
+// 	int width;
+// 	int height;
+// 	const char *name;
+// } t_resolution;
 
 typedef enum {
 	LOGO_SCREEN,

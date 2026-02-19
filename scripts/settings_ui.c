@@ -39,6 +39,7 @@ int main(void) {
     
     Theme       theme;
     Settings    settings;
+    const char  *resolutions[3] = {"800x600", "1024x768", "1280x720"};
 
     InitWindow(1024, 600, "Dago Life - Paramètres");
 
@@ -106,9 +107,12 @@ int main(void) {
 
         DrawButton(left_arrow, "<", left_survol, theme);
         DrawRectangleRounded(resolution_rec, 0.08f, 4, Fade((Color){0,0,0,120}, 0.3f));
-        DrawTextEx(theme.font, resolutions[settings.resolution_id].name,
-                   (Vector2){(resolution_rec.x + resolution_rec.width / 2) - MeasureTextEx(theme.font, resolutions[settings.resolution_id].name, 22, 1).x / 2,
+        DrawTextEx(theme.font, resolutions[settings.resolution_id],
+                   (Vector2){(resolution_rec.x + resolution_rec.width / 2) - MeasureTextEx(theme.font, resolutions[settings.resolution_id], 22, 1).x / 2,
                     resolution_rec.y + 4}, 22, 1, settings.is_fullscreen ? GRAY : theme.text);
+        // DrawTextEx(theme.font, resolutions[settings.resolution_id].name,
+        //            (Vector2){(resolution_rec.x + resolution_rec.width / 2) - MeasureTextEx(theme.font, resolutions[settings.resolution_id].name, 22, 1).x / 2,
+        //             resolution_rec.y + 4}, 22, 1, settings.is_fullscreen ? GRAY : theme.text);
         DrawButton(right_arrow, ">", right_survol, theme);
 
 

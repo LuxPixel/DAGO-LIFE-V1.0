@@ -1,7 +1,7 @@
 #ifndef SETTINGS_H
 # define SETTINGS_H
 
-#define FONT_PATH "assets/fonts/Hack-Bold.ttf"
+#define SETTINGS_FONT_PATH "assets/fonts/Hack-Bold.ttf"
 
 typedef struct {
     Color bg;
@@ -15,10 +15,11 @@ typedef struct {
 } Theme;
 
 typedef struct {
-    float volume;
-    int resolution_id;
-    int left_touch;
-    int right_touch;
+    int     resolution_id;
+    bool    is_fullscreen;
+    float   volume;
+    int     left_touch;
+    int     right_touch;
 } Settings;
 
 void LoadSettings(Settings *settings);

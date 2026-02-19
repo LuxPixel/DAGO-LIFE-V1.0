@@ -23,6 +23,9 @@
 
 ## Milestone 3
 
+- [STABLE] Ajout du script d'audit de norme (check_norm.sh)
+- [STABLE] Automatisation de l'exportation (make dist)
+- [STABLE] Ajout de la cible de lancement (make run)
 - Mis à jour de README
 - Ajout de Cycle Jour et Nuit [40% done]
 - Ajout de logo au demarrage

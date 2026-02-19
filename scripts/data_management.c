@@ -17,8 +17,10 @@ void	LoadData(t_data *data)
 		return;
 	}
 
-	fread(&data->life, sizeof(int), 1, file);
-	fread(&data->money, sizeof(int), 1, file);
+	size_t ret;
+	ret = fread(&data->life, sizeof(int), 1, file);
+	ret = fread(&data->money, sizeof(int), 1, file);
+	(void)ret;
 
 	fclose(file);
 }
@@ -29,8 +31,10 @@ void SaveData(t_data *data)
 	if (!file)
 		return;
 	
-	fwrite(&data->life, sizeof(int), 1, file);
-	fwrite(&data->money, sizeof(int), 1, file);
+	size_t ret;
+	ret = fwrite(&data->life, sizeof(int), 1, file);
+	ret = fwrite(&data->money, sizeof(int), 1, file);
+	(void)ret;
 
 	fclose(file);
 }

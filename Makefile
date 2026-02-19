@@ -12,6 +12,7 @@ SRC_DAGO = scripts/data_management.c scripts/main.c scripts/player.c scripts/mou
 
 TARGET_SETTINGS = $(BUILD_DIR)/settings
 SRC_SETTINGS = scripts/settings_ui.c scripts/settings_manager.c scripts/key_management.c \
+			   scripts/data_management.c scripts/raylib_utils.c
 
 # Générer la liste des fichiers objets pour chaque cible
 OBJ_DAGO = $(patsubst scripts/%.c,$(OBJ_DIR)/%.o,$(SRC_DAGO))
@@ -44,3 +45,26 @@ fclean: clean
 	rm -rf $(BUILD_DIR)
 
 rebuild: clean all
+
+# Démarrer le jeu 
+run: $(TARGET_DAGO)
+	$(TARGET_DAGO)
+
+# Vérifier la norme (Check coding norms)
+norm:
+	bash scripts/check_norm.sh
+
+# Créer un package de release (Create release package)
+dist: all
+	@echo "Création de l'archive de distribution..."
+	@mkdir -p release
+	@cp $(TARGET_DAGO) release/
+	@cp $(TARGET_SETTINGS) release/
+	@cp -r assets release/
+	@cp docs/NORM.md release/
+	@cp README.md release/
+	@tar -czf dago_life_dist.tar.gz release/
+	@rm -rf release
+	@echo "Archive créée : dago_life_dist.tar.gz"
+
+package: dist

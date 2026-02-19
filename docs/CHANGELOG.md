@@ -15,7 +15,7 @@
 
 - Correction des erreurs de liaison (linker) en déplaçant les données globales vers data_management.c
 - Correction du bug du cycle temporel (minute 0 manquante)
-- Correction du "plug" de transition d'état (téléportation du joueur)
+- Correction du "plug" de transition d'état
 - Intégration des touches personnalisées pour le mouvement du joueur
 - Assainissement des headers pour une meilleure gestion des dépendances
 - Ajout du joueur ainsi que ses comportements dans le jeu

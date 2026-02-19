@@ -13,8 +13,11 @@
 
 ##  Milestone 2
 
-- Ajout de modificateur de Paramètres
-- Lecture de données de sauvegarde (Resolution & volume)
+- Correction des erreurs de liaison (linker) en déplaçant les données globales vers data_management.c
+- Correction du bug du cycle temporel (minute 0 manquante)
+- Correction du "plug" de transition d'état (téléportation du joueur)
+- Intégration des touches personnalisées pour le mouvement du joueur
+- Assainissement des headers pour une meilleure gestion des dépendances
 - Ajout du joueur ainsi que ses comportements dans le jeu
 - Mis à jour de README.md
 

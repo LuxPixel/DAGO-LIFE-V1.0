@@ -1,6 +1,8 @@
 #ifndef DLF_STRUCT_H
 #define DLF_STRUCT_H
 
+#include "raylib.h"
+
 typedef struct s_resolution {
 	int width;
 	int height;

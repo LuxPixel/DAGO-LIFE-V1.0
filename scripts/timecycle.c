@@ -33,7 +33,10 @@ void UpdateTime(t_time *time, float dt)
 				time->hours = 0;
 			}
 		}
-		time->minutes += 1;
+		else
+		{
+			time->minutes += 1;
+		}
 		time->secondes = 0;
 	}
 	time->time = time->hours + ((float)time->minutes / 60) + ((float)time->secondes / 3600);

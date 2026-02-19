@@ -68,7 +68,6 @@ int	main(void)
 		case LOGO_SCREEN:
 			if (AlphaFadingValue(0, 1, dt, 2, &alpha))
 				res.current_state = INTRO;
-			res.current_substate = PLAYER_WALK;
 			break ;
 		case INTRO:
 			switch (res.current_substate)
@@ -87,7 +86,10 @@ int	main(void)
 				break ;
 			case GAME_READY_TO_START:
 				if (IsKeyPressed(KEY_SPACE))
+				{
 					res.current_state = GAME_SCREEN;
+					player.position.x = player_x; // Synchronisation (Plug position)
+				}
 				break ;
 			}
 			break ;
@@ -95,7 +97,7 @@ int	main(void)
 			UpdateTime(&time, dt);
 			UpdateSky(&time, &sky);
 			UpdateSun(&sun, time, screen_width, screen_height);
-			UpdatePlayer(&player, screen_width);
+			UpdatePlayer(&player, screen_width, settings);
 			if (IsKeyPressed(KEY_Q)) // Juste pour passer en GAME OVER
 				res.current_state = GAME_OVER_MENU;
 			break ;

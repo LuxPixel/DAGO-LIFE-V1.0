@@ -19,13 +19,14 @@ void DrawPlayer(Player p)
 }
 
 
-void UpdatePlayer(Player *p, int screen_width)
+void UpdatePlayer(Player *p, int screen_width, Settings settings)
 {
     float dt = GetFrameTime();
     bool moving = false;
 
-    if (IsKeyDown(KEY_RIGHT)) { p->position.x += p->speed * dt; p->direction = 1; moving = true; }
-    if (IsKeyDown(KEY_LEFT))  { p->position.x -= p->speed * dt; p->direction = -1; moving = true; }
+    // Utilisation des touches personnalisées (Using custom keys)
+    if (IsKeyDown(settings.right_touch)) { p->position.x += p->speed * dt; p->direction = 1; moving = true; }
+    if (IsKeyDown(settings.left_touch))  { p->position.x -= p->speed * dt; p->direction = -1; moving = true; }
 
     // Etat
     if (moving) {

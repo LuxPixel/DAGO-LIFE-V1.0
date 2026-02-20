@@ -41,7 +41,7 @@ void SaveData(t_data *data)
 
 void	LoadResources(t_res *res)
 {
-	memset(res->text_to_show, 0, sizeof(res->text_to_show));
+	memset(res, 0, sizeof(t_res));
 
 	res->current_state = LOGO_SCREEN;
 
@@ -52,7 +52,8 @@ void	LoadResources(t_res *res)
 
 	res->road = LoadTextureFromFile("assets/images/road.png");
 	
-	res->bg_music = LoadMusicStream("assets/music/story.mp3");
+	if (res->audio_initialized)
+		res->bg_music = LoadMusicStream("assets/music/story.mp3");
 }
 
 void	UnloadResources(t_res *res)
@@ -64,5 +65,6 @@ void	UnloadResources(t_res *res)
 
 	UnloadTexture(res->road);
 
-	UnloadMusicStream(res->bg_music);
+	if (res->audio_initialized)
+		UnloadMusicStream(res->bg_music);
 }

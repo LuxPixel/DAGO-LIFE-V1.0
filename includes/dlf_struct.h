@@ -36,6 +36,7 @@ typedef struct s_res {
 	Texture2D road;
 
 	Music bg_music;
+	bool audio_initialized;
 } t_res;
 
 typedef struct	s_data {

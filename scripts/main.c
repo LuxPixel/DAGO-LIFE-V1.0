@@ -28,6 +28,11 @@ int	main(void)
 	int	screen_height = resolutions[settings.resolution_id].height;
 
 	InitAudioDevice();
+	res.audio_initialized = IsAudioDeviceReady();
+	if (!res.audio_initialized) {
+		TraceLog(LOG_WARNING, "AUDIO: Device initialization failed. Running without audio.");
+	}
+
 	if (settings.is_fullscreen) {
 		SetConfigFlags(FLAG_WINDOW_HIDDEN);
 		InitWindow(screen_width, screen_height, "DAGO LIFE");
@@ -49,7 +54,8 @@ int	main(void)
 	LoadData(&data);
 	InitPlayer(&player, screen_width, screen_height);
 
-	PlayMusicStream(res.bg_music);
+	if (res.audio_initialized)
+		PlayMusicStream(res.bg_music);
 	cover_scale = 0.0f;
 	alpha = 0.0f;
 	scan_line_alpha = 0.5f;
@@ -60,8 +66,10 @@ int	main(void)
 	while (!WindowShouldClose())
 	{
 		dt = GetFrameTime();
-		UpdateMusicStream(res.bg_music);
-		SetMusicVolume(res.bg_music, settings.volume);
+		if (res.audio_initialized) {
+			UpdateMusicStream(res.bg_music);
+			SetMusicVolume(res.bg_music, settings.volume);
+		}
 		mouse_pos = GetMousePosition();
 		switch (res.current_state)
 		{
@@ -176,7 +184,8 @@ int	main(void)
 		EndDrawing();
 	}
 	UnloadResources(&res);
-	CloseAudioDevice();
+	if (res.audio_initialized)
+		CloseAudioDevice();
 	CloseWindow();
 	return (0);
 }

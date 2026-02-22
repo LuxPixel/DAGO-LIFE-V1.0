@@ -1,11 +1,13 @@
 #ifndef DLF_STRUCT_H
 #define DLF_STRUCT_H
 
-// typedef struct s_resolution {
-// 	int width;
-// 	int height;
-// 	const char *name;
-// } t_resolution;
+#include "raylib.h"
+
+typedef struct s_resolution {
+	int width;
+	int height;
+	const char *name;
+} t_resolution;
 
 typedef enum {
 	LOGO_SCREEN,
@@ -34,6 +36,7 @@ typedef struct s_res {
 	Texture2D road;
 
 	Music bg_music;
+	bool audio_initialized;
 } t_res;
 
 typedef struct	s_data {

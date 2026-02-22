@@ -13,11 +13,13 @@ void LoadSettings(Settings *settings) {
         return;
     }
 
-    fread(&settings->resolution_id, sizeof(int), 1, file);
-    fread(&settings->is_fullscreen, sizeof(bool), 1, file);
-    fread(&settings->volume, sizeof(float), 1, file);
-    fread(&settings->left_touch, sizeof(int), 1, file);
-    fread(&settings->right_touch, sizeof(int), 1, file);
+    size_t ret;
+    ret = fread(&settings->resolution_id, sizeof(int), 1, file);
+    ret = fread(&settings->is_fullscreen, sizeof(bool), 1, file);
+    ret = fread(&settings->volume, sizeof(float), 1, file);
+    ret = fread(&settings->left_touch, sizeof(int), 1, file);
+    ret = fread(&settings->right_touch, sizeof(int), 1, file);
+    (void)ret;
     
     fclose(file);
 }
@@ -27,11 +29,13 @@ void SaveSettings(Settings *settings) {
     if (!file)
         return;
 
-    fwrite(&settings->resolution_id, sizeof(int), 1, file);
-    fwrite(&settings->is_fullscreen, sizeof(bool), 1, file);
-    fwrite(&settings->volume, sizeof(float), 1, file);
-    fwrite(&settings->left_touch, sizeof(int), 1, file);
-    fwrite(&settings->right_touch, sizeof(int), 1, file);
+    size_t ret;
+    ret = fwrite(&settings->resolution_id, sizeof(int), 1, file);
+    ret = fwrite(&settings->is_fullscreen, sizeof(bool), 1, file);
+    ret = fwrite(&settings->volume, sizeof(float), 1, file);
+    ret = fwrite(&settings->left_touch, sizeof(int), 1, file);
+    ret = fwrite(&settings->right_touch, sizeof(int), 1, file);
+    (void)ret;
 
     fclose(file);
 }

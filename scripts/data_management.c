@@ -51,9 +51,12 @@ void	LoadResources(t_res *res)
 	res->game_over_image = LoadTextureFromFile("assets/images/game_over.jpg");
 
 	res->road = LoadTextureFromFile("assets/images/road.png");
-	
+
+	res->audio_initialized = IsAudioDeviceReady();
 	if (res->audio_initialized)
 		res->bg_music = LoadMusicStream("assets/music/story.mp3");
+	else
+		TraceLog(LOG_WARNING, "AUDIO: Device initialization failed. Running without audio.");
 }
 
 void	UnloadResources(t_res *res)

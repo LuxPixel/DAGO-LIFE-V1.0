@@ -31,11 +31,7 @@ int	main(void)
 	// int	screen_height = resolutions[settings.resolution_id].height;
 
 	InitAudioDevice();
-	res.audio_initialized = IsAudioDeviceReady();
-	if (!res.audio_initialized) {
-		TraceLog(LOG_WARNING, "AUDIO: Device initialization failed. Running without audio.");
-	}
-
+	
 	if (settings.is_fullscreen) {
 		SetConfigFlags(FLAG_WINDOW_HIDDEN);
 		InitWindow(screen_width, screen_height, "DAGO LIFE");

@@ -30,3 +30,5 @@
 - Ajout de Cycle Jour et Nuit [40% done]
 - Ajout de logo au demarrage
 - Mis à jour Makefile [Ajout de dossier objs/]
+- [BUILD] Ajout de l'argument linker rpath ($ORIGIN/lib) pour demander au lanceur Linux de charger les librairies dans le dossier de l'exécutable.
+- [BUILD] Modification de la commande `make dist` pour rechercher la librairie libraylib.so du système et l'inclure dans un sous-dossier lib/ au sein de l'archive tar.gz.

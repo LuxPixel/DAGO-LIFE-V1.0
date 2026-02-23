@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra  -Werror -std=c99 -O2
-LIBS = -lraylib -lm -ldl -lpthread -lGL -lX11
+LIBS = -lraylib -lm -ldl -lpthread -lGL -lX11 -Wl,-rpath='$$ORIGIN/lib'
 
 BUILD_DIR = ./build
 OBJ_DIR = ./build/objs
@@ -57,9 +57,16 @@ norm:
 # Créer un package de release (Create release package)
 dist: all
 	@echo "Création de l'archive de distribution..."
-	@mkdir -p release
+	@mkdir -p release/lib
 	@cp $(TARGET_DAGO) release/
 	@cp $(TARGET_SETTINGS) release/
+	@RAYLIB_PATH=$$(ldd $(TARGET_DAGO) | grep libraylib.so | awk '{print $$3}'); \
+	if [ -n "$$RAYLIB_PATH" ] && [ -f "$$RAYLIB_PATH" ]; then \
+		echo "Copie de $$RAYLIB_PATH vers release/lib/"; \
+		cp "$$RAYLIB_PATH" release/lib/; \
+	else \
+		echo "Avertissement: impossible de trouver libraylib.so. Veuillez vérifier votre installation."; \
+	fi
 	@cp -r assets release/
 	@cp docs/NORM.md release/
 	@cp README.md release/

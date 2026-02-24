@@ -53,8 +53,13 @@ void	LoadResources(t_res *res)
 	res->road = LoadTextureFromFile("assets/images/road.png");
 
 	res->audio_initialized = IsAudioDeviceReady();
+	const char *playlist[] = {
+		"assets/music/music_1.mp3",
+		"assets/music/music_2.mp3",
+		"assets/music/music_3.mp3"
+	};
 	if (res->audio_initialized)
-		res->bg_music = LoadMusicStream("assets/music/music_1.mp3");
+		res->music_manager = InitAudioManager(playlist, 3);
 	else
 		TraceLog(LOG_WARNING, "AUDIO: Device initialization failed. Running without audio.");
 }
@@ -69,5 +74,5 @@ void	UnloadResources(t_res *res)
 	UnloadTexture(res->road);
 
 	if (res->audio_initialized)
-		UnloadMusicStream(res->bg_music);
+		UnloadAllAudios(res->music_manager);
 }

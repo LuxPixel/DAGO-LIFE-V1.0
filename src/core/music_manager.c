@@ -15,3 +15,10 @@ t_music_manager *InitAudioManager(const char **files, int nb_files)
 
     return music_manager;
 }
+
+void    UnloadAllAudios(t_music_manager *music_manager)
+{
+    for (int i = 0; i < music_manager->musics_count; i++) {
+        UnloadMusicStream(music_manager->musics[i]);
+    }
+}

@@ -29,6 +29,10 @@ void	UnloadResources(t_res *res);
 void	LoadData(t_data *data);
 void    SaveData(t_data *data);
 
+// Audio Management
+t_music_manager *InitAudioManager(const char **files, int nb_files);
+void    UnloadAllAudios(t_music_manager *music_manager);
+
 // Raylib functions
 Texture2D	LoadTextureFromFile(const char *path);
 

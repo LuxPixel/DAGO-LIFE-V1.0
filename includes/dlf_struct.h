@@ -22,6 +22,17 @@ typedef enum {
 	GAME_READY_TO_START,
 } IntroState;
 
+typedef struct	s_music_manager {
+	Music	*musics;
+	int		musics_count;
+	int		current_id;
+	float	volume;
+	bool	is_playing;
+	bool	in_transition;
+	float	transition_time;
+	float	transition_duration;
+} t_music_manager;
+
 typedef struct s_res {
 	char text_to_show[20];
 
@@ -33,10 +44,10 @@ typedef struct s_res {
 	Texture2D cover_image;
 	Texture2D game_over_image;
 
-	Texture2D road;
+	Texture2D		road;
 
-	Music bg_music;
-	bool audio_initialized;
+	bool			audio_initialized;
+	t_music_manager	*music_manager;
 } t_res;
 
 typedef struct	s_data {
@@ -59,16 +70,5 @@ typedef struct Button {
 	Rectangle rect;
 	const char* text;
 } Button;
-
-typedef struct	s_music_manager {
-	Music	*musics;
-	int		musics_count;
-	int		current_id;
-	float	volume;
-	bool	is_playing;
-	bool	in_transition;
-	float	transition_time;
-	float	transition_duration;
-} t_music_manager;
 
 #endif

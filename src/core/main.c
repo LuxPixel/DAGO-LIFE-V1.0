@@ -34,7 +34,7 @@ int	main(void)
 	
 	if (settings.is_fullscreen) {
 		SetConfigFlags(FLAG_WINDOW_HIDDEN);
-		InitWindow(screen_width, screen_height, "DAGO LIFE");
+		InitWindow(screen_width, screen_height, GAME_TITLE);
 
 		int monitor = GetCurrentMonitor();
 		screen_width = GetMonitorWidth(monitor);
@@ -42,11 +42,11 @@ int	main(void)
 		
 		CloseWindow();
 
-		InitWindow(screen_width, screen_height, "DAGO LIFE");
+		InitWindow(screen_width, screen_height, GAME_TITLE);
 		ToggleFullscreen();
 	}
 	else {
-		InitWindow(screen_width, screen_height, "DAGO LIFE");
+		InitWindow(screen_width, screen_height, GAME_TITLE);
 	}
 	InitTimeCycle(&time, &sky, &sun, screen_width, screen_height);
 	LoadResources(&res);

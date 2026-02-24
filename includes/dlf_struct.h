@@ -60,5 +60,15 @@ typedef struct Button {
 	const char* text;
 } Button;
 
+typedef struct	s_music_manager {
+	Music	*musics;
+	int		musics_count;
+	int		current_id;
+	float	volume;
+	bool	is_playing;
+	bool	in_transition;
+	float	transition_time;
+	float	transition_duration;
+} t_music_manager;
 
 #endif

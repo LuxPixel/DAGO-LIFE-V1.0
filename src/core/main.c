@@ -5,7 +5,6 @@ int	main(void)
     SetTraceLogLevel(LOG_WARNING);
 	Button		buttons[2] = {{(Rectangle){300, 400, 200, 50}, "Hilalao"},
 				{(Rectangle){300, 460, 200, 50}, "Hiala"}};
-	const int       resolutions[3][2] = {{800, 600}, {1024, 768}, {1280, 720}};
 
 	t_res		res;
 	Player		player;
@@ -25,10 +24,8 @@ int	main(void)
 
 	LoadSettings(&settings);
 
-	int     screen_width = resolutions[settings.resolution_id][0];
-	int     screen_height = resolutions[settings.resolution_id][1];
-	// int	screen_width = resolutions[settings.resolution_id].width;
-	// int	screen_height = resolutions[settings.resolution_id].height;
+	int	screen_width = resolutions[settings.resolution_id].width;
+	int	screen_height = resolutions[settings.resolution_id].height;
 
 	InitAudioDevice();
 	
@@ -46,7 +43,7 @@ int	main(void)
 		ToggleFullscreen();
 	}
 	else {
-		InitWindow(screen_width, screen_height, GAME_TITLE);
+		InitWindow(screen_width, screen_height, "DAGO LIFE");
 	}
 	InitTimeCycle(&time, &sky, &sun, screen_width, screen_height);
 	LoadResources(&res);

@@ -54,7 +54,7 @@ void	LoadResources(t_res *res)
 
 	res->audio_initialized = IsAudioDeviceReady();
 	if (res->audio_initialized)
-		res->bg_music = LoadMusicStream("assets/music/story.mp3");
+		res->bg_music = LoadMusicStream("assets/music/music_1.mp3");
 	else
 		TraceLog(LOG_WARNING, "AUDIO: Device initialization failed. Running without audio.");
 }

@@ -18,6 +18,7 @@ EXCLUDES = {
 }
 
 def camel_to_snake(name):
+    # re.sub = trouve ou le nouveau mot commence
     s1 = re.sub('(.)([A-Z][a-z]+)', r'\1_\2', name)
     return re.sub('([a-z0-9])([A-Z])', r'\1_\2', s1).lower()
 
@@ -30,28 +31,26 @@ def fix_file(filepath):
 
     original_content = content
 
-    # 1. Fix variables (camelCase to snake_case) 
+    # Corriger les variables (camelCase vers snake_case) 
     words = set(re.findall(r'\b[a-z]+[A-Z][a-zA-Z0-9]*\b', content))
     for word in words:
         if word not in EXCLUDES and word != "main":
             snake_word = camel_to_snake(word)
-            # Use negative lookbehind/lookahead to only replace exact words
+            # regex pour remplacer le mot exact
             content = re.sub(r'\b' + re.escape(word) + r'\b', snake_word, content)
-            print(f"[{filepath}] Renamed variable: {word} -> {snake_word}")
+            print(f"[{filepath}] Variable renommée : {word} -> {snake_word}")
 
-    # 2. Fix functions (snake_case or lowercase to PascalCase)
+    # Corriger les fonctions (snake_case ou minuscules vers PascalCase)
     lines = content.split('\n')
     for i, line in enumerate(lines):
-        # Match function declarations specifically at the start of a line
         match = re.match(r'^([a-z][a-z0-9_]*)\(', line)
         if match:
             func_name = match.group(1)
             if func_name != "main":
                 pascal_name = snake_to_pascal(func_name)
-                # replace in the whole file because this function is called elsewhere!
+                # remplacer la ou la fonction a ete utiliser
                 content = re.sub(r'\b' + re.escape(func_name) + r'\b', pascal_name, content)
-                print(f"[{filepath}] Renamed function: {func_name} -> {pascal_name}")
-                # We update lines in memory just to avoid messing up the loop
+                print(f"[{filepath}] Fonction renommée : {func_name} -> {pascal_name}")
                 lines = content.split('\n')
 
     if content != original_content:
@@ -61,7 +60,7 @@ def fix_file(filepath):
     return False
 
 def main():
-    dirs_to_check = ['scripts', 'includes']
+    dirs_to_check = ['src', 'includes']
     fixed_any = False
 
     for d in dirs_to_check:

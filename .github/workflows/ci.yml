@@ -2,9 +2,9 @@ name: CI Build and Norm Check
 
 on:
   push:
-    branches: [ "main", "prod" ]
+    branches: [ "main" ]
   pull_request:
-    branches: [ "main", "prod" ]
+    branches: [ "main" ]
 
 jobs:
   build:
@@ -13,7 +13,7 @@ jobs:
     steps:
     - uses: actions/checkout@v3
       with:
-        fetch-depth: 0 # Nécessaire pour que check_norm puisse utiliser git diff
+        fetch-depth: 0 
 
     - name: Install Dependencies
       run: |

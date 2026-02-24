@@ -155,9 +155,8 @@ int	main(void)
 			DrawSun(sun);
 			DrawTextureEx(res.road, (Vector2) { 0, screen_height - res.road.height }, 0, 1.0f, WHITE);
 			DrawPlayer(player);
-			DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8,
-									DARKGRAY); // 20, 10, 200, 20, DARKGRAY
-			DrawRectangleRounded((Rectangle){20, 10, 100, 20}, 0.8f, 8, GREEN);
+			DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8, DARKGRAY);
+			DrawRectangleRounded((Rectangle){20, 10, data.life * 2, 20}, 0.8f, 8, GREEN);
 			DrawText(TextFormat("Vola : %d Ar", data.money), 20, 40, 20, YELLOW);
 			DrawTime(time);
 		}

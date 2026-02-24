@@ -1,4 +1,4 @@
-#include "../includes/dlf.h"
+#include "../../includes/dlf.h"
 
 // change la selection à partir du souris
 void ChangeSelect(Vector2 mouse_pos, const Button buttons[], int btn_count, int *selected_button)

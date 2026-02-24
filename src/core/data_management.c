@@ -1,4 +1,4 @@
-#include "../includes/dlf.h"
+#include "../../includes/dlf.h"
 
 const t_resolution resolutions[3] = {
     {800, 600, "800x600"},

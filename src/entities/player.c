@@ -1,4 +1,4 @@
-#include "../includes/dlf.h"
+#include "../../includes/dlf.h"
 
 void InitPlayer(Player *p, int screen_width, int screen_height)
 {

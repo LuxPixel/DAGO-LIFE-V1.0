@@ -14,8 +14,8 @@ echo -e "${YELLOW}Vérification de la Norme...${NC}"
 # Vérification des noms de variables (snake_case)
 check_variables() {
     echo -e "\n${YELLOW}[1/3] Vérification des variables (snake_case)...${NC}"
-    VIOLATIONS=$(grep -rnE "\b[a-z]+[A-Z][a-zA-Z0-9]*\b" scripts/ includes/ | \
-        grep -vE "Texture2D|Vector2|Color|KeyboardKey|MouseButton|Music|Sound|Image|Rectangle|Font|GameState|IntroState|PlayerState|Player|Settings|Theme|Button|t_resolution|t_res|t_data|t_time|t_sky|t_sun|CheckKeyName|InitPlayer|UpdatePlayer|DrawPlayer|LoadResources|UnloadResources|LoadData|SaveData|LoadTextureFromFile|ChangeSelect|MousePressed|CenterTextPositionX|CenterTextPositionY|AlphaFadingValue|InitTimeCycle|UpdateTime|UpdateSky|UpdateSun|DrawTime|DrawSky|DrawSun|InitTheme|DrawButton|DrawCursor|LoadSettings|SaveSettings")
+    VIOLATIONS=$(find src/ includes/ -type f \( -name "*.c" -o -name "*.h" \) -exec grep -HnE "\b[a-z]+[A-Z][a-zA-Z0-9]*\b" {} + | \
+        grep -vE "Texture2D|Vector2|Color|KeyboardKey|MouseButton|Music|Sound|Image|Rectangle|Font|GameState|IntroState|PlayerState|Player|Settings|Theme|Button|t_resolution|t_res|t_data|t_time|t_sky|t_sun|CheckKeyName|InitPlayer|UpdatePlayer|DrawPlayer|LoadResources|UnloadResources|LoadData|SaveData|LoadTextureFromFile|ChangeSelect|MousePressed|CenterTextPositionX|CenterTextPositionY|AlphaFadingValue|InitTimeCycle|UpdateTime|UpdateSky|UpdateSun|DrawTime|DrawSky|DrawSun|InitTheme|DrawButton|DrawCursor|LoadSettings|SaveSettings|baseSize")
     
     if [ -n "$VIOLATIONS" ]; then
         echo -e "${RED}Violations détectées (Variables devant être en snake_case):${NC}"
@@ -29,7 +29,7 @@ check_variables() {
 #  Vérification des noms de fonctions
 check_functions() {
     echo -e "\n${YELLOW}[2/3] Vérification des fonctions (PascalCase)...${NC}"
-    VIOLATIONS=$(grep -rnE "^[a-z][a-z0-9_]+\(" scripts/ | grep -v "main(")
+    VIOLATIONS=$(find src/ includes/ -type f \( -name "*.c" -o -name "*.h" \) -exec grep -HnE "^[a-z][a-z0-9_]+\(" {} + | grep -v "main(")
     
     if [ -n "$VIOLATIONS" ]; then
         echo -e "${RED}Violations détectées (Fonctions devant être en PascalCase):${NC}"
@@ -63,7 +63,6 @@ check_variables
 check_functions
 check_changelog
 
-echo -e "\n-----------------------------------"
 if [ $ERRORS -eq 0 ]; then
     echo -e "${GREEN}Audit terminé : Norme respectée !${NC}"
     exit 0

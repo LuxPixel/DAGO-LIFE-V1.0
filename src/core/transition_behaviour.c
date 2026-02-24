@@ -1,4 +1,4 @@
-#include "../includes/dlf.h"
+#include "../../includes/dlf.h"
 
 bool	AlphaFadingValue(float min, float max, float dt, float factor, float *alpha)
 {

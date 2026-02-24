@@ -1,0 +1,37 @@
+name: CI Build and Norm Check
+
+on:
+  push:
+    branches: [ "main", "prod" ]
+  pull_request:
+    branches: [ "main", "prod" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+      with:
+        fetch-depth: 0 # Nécessaire pour que check_norm puisse utiliser git diff
+
+    - name: Install Dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential git
+        # Note: If Raylib is needed at compile time globally instead of being bundled, 
+        # install it here or via a setup action if compilation fails.
+        sudo apt-get install -y libasound2-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev libwayland-dev libxkbcommon-dev
+
+    - name: Clone and install Raylib (if not fetched by header)
+      run: |
+        git clone https://github.com/raysan5/raylib.git raylib
+        cd raylib/src
+        make PLATFORM=PLATFORM_DESKTOP
+        sudo make install PLATFORM=PLATFORM_DESKTOP
+
+    - name: Build Project
+      run: make
+
+    - name: Check Norm Compliance
+      run: make norm

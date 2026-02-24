@@ -1,4 +1,4 @@
-#include "../includes/dlf.h"
+#include "../../includes/dlf.h"
 
 void InitTheme(Theme *theme) {
     theme->bg = (Color){20, 20, 20, 255};
@@ -21,9 +21,9 @@ void DrawButton(Rectangle r, const char *text, bool survol, Theme theme) {
     DrawRectangleRounded(r, 0.15f, 6, c);
 
     Vector2 text_size = MeasureTextEx(theme.font, text, 22, 1);
-    float posX = r.x + (r.width - text_size.x) / 2.0f;
-    float posY = r.y + (r.height - text_size.y) / 2.0f + 1.0f;
-    DrawTextEx(theme.font, text, (Vector2){posX, posY}, 22, 1, theme.text);
+    float pos_x = r.x + (r.width - text_size.x) / 2.0f;
+    float pos_y = r.y + (r.height - text_size.y) / 2.0f + 1.0f;
+    DrawTextEx(theme.font, text, (Vector2){pos_x, pos_y}, 22, 1, theme.text);
 }
 
 void DrawCursor(Rectangle bar, float value, Theme theme) {

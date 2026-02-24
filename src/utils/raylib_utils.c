@@ -1,4 +1,4 @@
-#include "../includes/dlf.h"
+#include "../../includes/dlf.h"
 
 // Chargement des images dans le VRAM
 Texture2D	LoadTextureFromFile(const char *path) {

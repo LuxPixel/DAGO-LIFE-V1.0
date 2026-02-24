@@ -32,3 +32,5 @@
 - Mis à jour Makefile [Ajout de dossier objs/]
 - [BUILD] Ajout de l'argument linker rpath ($ORIGIN/lib) pour demander au lanceur Linux de charger les librairies dans le dossier de l'exécutable.
 - [BUILD] Modification de la commande `make dist` pour rechercher la librairie libraylib.so du système et l'inclure dans un sous-dossier lib/ au sein de l'archive tar.gz.
+- [STABLE] Correction des variables (snake_case) et mise a jour de check_norm.sh.
+- [NEW] Ajout de commande (make fix-norm) pour auto-correction.

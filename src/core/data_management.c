@@ -54,9 +54,9 @@ void	LoadResources(t_res *res)
 
 	res->audio_initialized = IsAudioDeviceReady();
 	const char *playlist[] = {
+		"assets/music/music_0.mp3",
 		"assets/music/music_1.mp3",
-		"assets/music/music_2.mp3",
-		"assets/music/music_3.mp3"
+		"assets/music/music_2.mp3"
 	};
 	if (res->audio_initialized)
 		res->music_manager = InitAudioManager(playlist, 3);

@@ -69,6 +69,8 @@ int	main(void)
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
 		}
 		mouse_pos = GetMousePosition();
+		if (IsKeyPressed(KEY_N))
+			NextMusic(res.music_manager);
 		switch (res.current_state)
 		{
 		case LOGO_SCREEN:

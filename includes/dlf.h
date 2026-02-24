@@ -30,7 +30,7 @@ void	LoadData(t_data *data);
 void    SaveData(t_data *data);
 
 // Audio Management
-t_music_manager *InitAudioManager(const char **files, int nb_files, t_settings settings);
+t_music_manager *InitAudioManager(const char **files, int nb_files);
 void    NextMusic(t_music_manager *music_manager);
 void    UnloadAllAudios(t_music_manager *music_manager);
 

@@ -1,6 +1,6 @@
 #include "../../includes/dlf.h"
 
-void InitTheme(Theme *theme) {
+void InitTheme(t_themes *theme) {
     theme->bg = (Color){20, 20, 20, 255};
     theme->panel = (Color){40, 40, 40, 230};
     theme->button = (Color){200, 0, 0, 255};
@@ -15,7 +15,7 @@ void InitTheme(Theme *theme) {
     }
 }
 
-void DrawButton(Rectangle r, const char *text, bool survol, Theme theme) {
+void DrawButton(Rectangle r, const char *text, bool survol, t_themes theme) {
     Color c = survol ? theme.button_hover : theme.button;
     DrawRectangleRounded((Rectangle){r.x + 3, r.y + 3, r.width, r.height}, 0.15f, 6, theme.shadow);
     DrawRectangleRounded(r, 0.15f, 6, c);
@@ -26,7 +26,7 @@ void DrawButton(Rectangle r, const char *text, bool survol, Theme theme) {
     DrawTextEx(theme.font, text, (Vector2){pos_x, pos_y}, 22, 1, theme.text);
 }
 
-void DrawCursor(Rectangle bar, float value, Theme theme) {
+void DrawCursor(Rectangle bar, float value, t_themes theme) {
     DrawRectangleRounded(bar, 1.0f, 6, (Color){60, 60, 60, 230});
     DrawRectangleRounded((Rectangle){bar.x, bar.y, bar.width * value, bar.height},
                          1.0f, 6, Fade(theme.accent, 0.80f));
@@ -37,8 +37,8 @@ void DrawCursor(Rectangle bar, float value, Theme theme) {
 int main(void) {
     SetTraceLogLevel(LOG_WARNING);	
     
-    Theme       theme;
-    Settings    settings;
+    t_themes       theme;
+    t_settings    settings;
 
     InitWindow(1024, 600, "Dago Life - Paramètres");
 

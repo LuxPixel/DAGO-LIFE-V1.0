@@ -1,6 +1,6 @@
 #include "../../includes/dlf.h"
 
-void LoadSettings(Settings *settings) {
+void LoadSettings(t_settings *settings) {
     FILE *file = fopen(CONFIG_PATH, "rb");
     if (!file) {
         settings->resolution_id = 0;
@@ -24,7 +24,7 @@ void LoadSettings(Settings *settings) {
     fclose(file);
 }
 
-void SaveSettings(Settings *settings) {
+void SaveSettings(t_settings *settings) {
     FILE *file = fopen(CONFIG_PATH, "wb");
     if (!file)
         return;

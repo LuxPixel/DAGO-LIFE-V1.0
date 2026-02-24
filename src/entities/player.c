@@ -19,7 +19,7 @@ void DrawPlayer(Player p)
 }
 
 
-void UpdatePlayer(Player *p, int screen_width, Settings settings)
+void UpdatePlayer(Player *p, int screen_width, t_settings settings)
 {
     float dt = GetFrameTime();
     bool moving = false;

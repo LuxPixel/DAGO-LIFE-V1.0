@@ -3,7 +3,7 @@
 
 #define SETTINGS_FONT_PATH "assets/fonts/Hack-Bold.ttf"
 
-typedef struct {
+typedef struct s_themes {
     Color bg;
     Color panel;
     Color button;
@@ -12,18 +12,18 @@ typedef struct {
     Color accent;
     Color shadow;
     Font  font;
-} Theme;
+} t_themes;
 
-typedef struct {
+typedef struct s_settings {
     int     resolution_id;
     bool    is_fullscreen;
     float   volume;
     int     left_touch;
     int     right_touch;
-} Settings;
+} t_settings;
 
-void LoadSettings(Settings *settings);
-void SaveSettings(Settings *settings);
+void LoadSettings(t_settings *settings);
+void SaveSettings(t_settings *settings);
 
 #endif // !SETTINGS_H
 

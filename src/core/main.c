@@ -8,7 +8,7 @@ int	main(void)
 
 	t_res		res;
 	Player		player;
-	Settings	settings;
+	t_settings	settings;
 	t_time		time;
 	t_sky		sky;
 	t_sun		sun;
@@ -51,7 +51,10 @@ int	main(void)
 	InitPlayer(&player, screen_width, screen_height);
 
 	if (res.audio_initialized)
+	{
 		PlayMusicStream(res.music_manager->musics[res.music_manager->current_id]);
+		res.music_manager->is_playing = true;
+	}
 	cover_scale = 0.0f;
 	alpha = 0.0f;
 	scan_line_alpha = 0.5f;
@@ -64,7 +67,6 @@ int	main(void)
 		dt = GetFrameTime();
 		if (res.audio_initialized) {
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
-			SetMusicVolume(res.music_manager->musics[res.music_manager->current_id], settings.volume);
 		}
 		mouse_pos = GetMousePosition();
 		switch (res.current_state)

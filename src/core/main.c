@@ -69,8 +69,6 @@ int	main(void)
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
 		}
 		mouse_pos = GetMousePosition();
-		if (IsKeyPressed(KEY_N))
-			NextMusic(res.music_manager);
 		switch (res.current_state)
 		{
 		case LOGO_SCREEN:
@@ -87,6 +85,7 @@ int	main(void)
 					res.current_substate = GAME_NAME_ZOOM;
 				break ;
 			case GAME_NAME_ZOOM:
+				NextMusic(res.music_manager);
 				if (cover_scale <= 0.5)
 					cover_scale += 0.5 * dt;
 				else

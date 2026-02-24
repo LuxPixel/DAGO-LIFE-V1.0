@@ -1,4 +1,4 @@
-#include "../includes/dlf.h"
+#include "../../includes/dlf.h"
 
 void InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun, int screen_width, int screen_height)
 {

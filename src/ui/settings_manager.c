@@ -1,4 +1,4 @@
-#include "../includes/dlf.h"
+#include "../../includes/dlf.h"
 
 void LoadSettings(Settings *settings) {
     FILE *file = fopen(CONFIG_PATH, "rb");

@@ -80,7 +80,7 @@ int	main(void)
 			{
 			case PLAYER_WALK:
 				if (player_x <= screen_width * 0.5)
-					player_x += 100 * dt;
+					player_x += ((screen_width * 0.5) / 5) * dt;
 				else
 					res.current_substate = GAME_NAME_ZOOM;
 				break ;

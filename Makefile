@@ -2,8 +2,8 @@ CC = gcc
 CFLAGS = -Wall -Wextra  -Werror -std=c99 -O2
 LIBS = -lraylib -lm -ldl -lpthread -lGL -lX11 -Wl,-rpath='$$ORIGIN/lib'
 
-BUILD_DIR = ./build
-OBJ_DIR = ./build/objs
+BUILD_DIR = .
+OBJ_DIR = ./objs
 
 TARGET_DAGO = $(BUILD_DIR)/dago_life
 SRC_DAGO = src/core/data_management.c src/core/main.c src/entities/player.c src/ui/mouse_func.c \
@@ -33,10 +33,6 @@ $(OBJ_DIR)/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-# Création du dossier build s'il n'existe pas
-$(BUILD_DIR):
-	mkdir -p $(BUILD_DIR)
-
 $(OBJ_DIR):
 	mkdir -p $(OBJ_DIR)
 
@@ -44,7 +40,8 @@ clean:
 	rm -rf $(OBJ_DIR)
 
 fclean: clean
-	rm -rf $(BUILD_DIR)
+	rm -f $(TARGET_DAGO)
+	rm -f $(TARGET_SETTINGS)
 
 rebuild: clean all
 

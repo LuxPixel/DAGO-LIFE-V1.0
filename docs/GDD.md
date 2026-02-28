@@ -58,9 +58,7 @@ Hany ka tsy maintsy nitady asa hafa indray [Petit boulot].
       - images/
       - music/
       - sounds/
-    - build/
-      - *dago_life*
-      - *dago_life.exe*
+    - objs/
     - docs/
       - *dago_life.png*
       - *example.png*

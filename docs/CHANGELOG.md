@@ -1,9 +1,5 @@
 # |>HISTORIQUE DE MODIFICATIONS DAGO LIFE V1.0
 
-## À FAIRE ET AMÉLIORER (liste modifiable)
-
-- Cycle Jour et Nuit
-
 ## Milestone 1
 
 - Ajout des bases du jeu

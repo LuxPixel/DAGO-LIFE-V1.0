@@ -13,6 +13,11 @@ int	main(void)
 	t_sky		sky;
 	t_sun		sun;
 	t_data		data;
+	t_weather	weather;
+	t_inventory	inventory;
+	t_minimap	minimap;
+	t_mission_list	missions;
+	t_shop_panel	shop;
 	float		cover_scale;
 	float		alpha;
 	float		scan_line_alpha;
@@ -49,6 +54,19 @@ int	main(void)
 	LoadResources(&res);
 	LoadData(&data);
 	InitPlayer(&player, screen_width, screen_height);
+
+	/* Init new modules */
+	InitWeather(&weather);
+	InitInventory(&inventory, 10);
+	InitInventoryUI(&inventory);
+	InitMinimap(&minimap, screen_width, screen_height);
+	InitMissions(&missions);
+	InitShopPanel(&shop);
+
+	/* Add some default items to inventory */
+	AddInvItem(&inventory, NewInvItem(1, "Vary", 500, 2));
+	AddInvItem(&inventory, NewInvItem(2, "Hena", 700, 1));
+	AddInvItem(&inventory, NewInvItem(4, "Legume", 400, 1));
 
 	if (res.audio_initialized)
 	{
@@ -95,7 +113,7 @@ int	main(void)
 				if (IsKeyPressed(KEY_SPACE))
 				{
 					res.current_state = GAME_SCREEN;
-					player.position.x = player_x; // Synchronisation (Plug position)
+					player.position.x = player_x;
 				}
 				break ;
 			}
@@ -105,7 +123,26 @@ int	main(void)
 			UpdateSky(&time, &sky);
 			UpdateSun(&sun, time, screen_width, screen_height);
 			UpdatePlayer(&player, screen_width, settings);
-			if (IsKeyPressed(KEY_Q)) // Juste pour passer en GAME OVER
+
+			/* Update new modules */
+			UpdateWeather(&weather, dt);
+			UpdateInventoryUI(&inventory);
+			UpdateMinimap(&minimap, player.position.x,
+				screen_width, screen_height);
+			UpdateShopPanel(&shop);
+			CheckMissionProgress(&missions, &inventory, &data.money);
+
+			/* Toggle weather effects with keys */
+			if (IsKeyPressed(KEY_F1))
+				weather.fog_active = !weather.fog_active;
+			if (IsKeyPressed(KEY_F2))
+				weather.rain_active = !weather.rain_active;
+			if (IsKeyPressed(KEY_F3))
+				weather.thunder_active = !weather.thunder_active;
+			if (IsKeyPressed(KEY_F4))
+				weather.smoke_active = !weather.smoke_active;
+
+			if (IsKeyPressed(KEY_Q))
 				res.current_state = GAME_OVER_MENU;
 			break ;
 		case GAME_OVER_MENU:
@@ -122,7 +159,15 @@ int	main(void)
 					res.current_state = GAME_SCREEN;
 				else
 				{
-					CloseAudioDevice();
+					/* Cleanup new modules */
+					FreeShopPanel(&shop);
+					FreeInventory(&inventory);
+					UnloadInventoryUI(&inventory);
+					UnloadMinimap(&minimap);
+					UnloadWeather(&weather);
+					UnloadResources(&res);
+					if (res.audio_initialized)
+						CloseAudioDevice();
 					CloseWindow();
 					return (0);
 				}
@@ -155,10 +200,26 @@ int	main(void)
 			DrawSun(sun);
 			DrawTextureEx(res.road, (Vector2) { 0, screen_height - res.road.height }, 0, 1.0f, WHITE);
 			DrawPlayer(player);
-			DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8, DARKGRAY);
-			DrawRectangleRounded((Rectangle){20, 10, data.life * 2, 20}, 0.8f, 8, GREEN);
+
+			/* Draw weather effects */
+			DrawWeather(&weather);
+
+			/* HUD */
+			DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8,
+								DARKGRAY);
+			DrawRectangleRounded((Rectangle){20, 10, 100, 20}, 0.8f, 8, GREEN);
 			DrawText(TextFormat("Vola : %d Ar", data.money), 20, 40, 20, YELLOW);
 			DrawTime(time);
+
+			/* Draw new UI modules */
+			DrawMinimap(&minimap, screen_width, screen_height);
+			DrawInventoryUI(&inventory);
+			DrawMissionStatus(&missions);
+			DrawShopPanel(&shop);
+
+			/* Help text */
+			DrawText("[I]nventaire [J]ournalMission [M]inimap [E]Boutique",
+				10, screen_height - 18, 11, (Color){200, 200, 200, 150});
 		}
 		else if (res.current_state == GAME_OVER_MENU)
 		{
@@ -181,6 +242,13 @@ int	main(void)
 		}
 		EndDrawing();
 	}
+
+	/* Cleanup */
+	FreeShopPanel(&shop);
+	FreeInventory(&inventory);
+	UnloadInventoryUI(&inventory);
+	UnloadMinimap(&minimap);
+	UnloadWeather(&weather);
 	UnloadResources(&res);
 	if (res.audio_initialized)
 		CloseAudioDevice();

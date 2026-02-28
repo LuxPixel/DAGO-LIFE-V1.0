@@ -44,4 +44,44 @@ const char *CheckKeyName(int key);
 // Transition functions
 bool	AlphaFadingValue(float min, float max, float dt, float factor, float *alpha);
 
+// Weather functions
+void	InitWeather(t_weather *w);
+void	UpdateWeather(t_weather *w, float dt);
+void	DrawWeather(t_weather *w);
+void	UnloadWeather(t_weather *w);
+
+// Inventory functions (logic)
+void	InitInventory(t_inventory *inv, int capacity);
+t_inv_item	*NewInvItem(int id, const char *nom, int prix, int qty);
+void	AddInvItem(t_inventory *inv, t_inv_item *item);
+bool	BuyItem(t_inventory *inv, int *money, int id,
+			const char *nom, int prix, int qty);
+bool	SellItem(t_inventory *inv, int *money, int id, int qty);
+void	FreeInventory(t_inventory *inv);
+
+// Inventory UI functions
+void	InitInventoryUI(t_inventory *inv);
+void	UpdateInventoryUI(t_inventory *inv);
+void	DrawInventoryUI(t_inventory *inv);
+void	UnloadInventoryUI(t_inventory *inv);
+
+// Minimap functions
+void	InitMinimap(t_minimap *mm, int screen_w, int screen_h);
+void	UpdateMinimap(t_minimap *mm, float player_x,
+			int screen_w, int screen_h);
+void	DrawMinimap(t_minimap *mm, int screen_w, int screen_h);
+void	UnloadMinimap(t_minimap *mm);
+
+// Secondary mission functions
+void	InitMissions(t_mission_list *ml);
+void	CheckMissionProgress(t_mission_list *ml, t_inventory *inv,
+			int *money);
+void	DrawMissionStatus(t_mission_list *ml);
+
+// Shop panel functions
+void	InitShopPanel(t_shop_panel *sp);
+t_panel_state	UpdateShopPanel(t_shop_panel *sp);
+void	DrawShopPanel(t_shop_panel *sp);
+void	FreeShopPanel(t_shop_panel *sp);
+
 #endif

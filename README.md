@@ -21,3 +21,10 @@ make
 ```
 
 ![Cover photo](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/prod/docs/dago_life.png)
+
+
+I → Inventaire | 
+J → Missions | 
+M → Minimap | 
+E → Boutique
+F1-F4 → Toggle brouillard/pluie/tonnerre/fumée

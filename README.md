@@ -16,8 +16,8 @@ Developpement avec le _langage C_ et le framework _Raylib 5.5_
 
 ```bash
 make
-./build/dago_life # run Dago Life
-./build/settings # run settings
+./dago_life # run Dago Life
+./settings # run settings
 ```
 
 ![Cover photo](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/prod/docs/dago_life.png)

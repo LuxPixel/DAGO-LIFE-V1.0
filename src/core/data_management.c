@@ -46,9 +46,9 @@ void	LoadResources(t_res *res)
 	res->current_state = LOGO_SCREEN;
 
 	res->raylib_logo = LoadTextureFromFile("assets/images/raylib_logo.png");
-	res->lux_company_logo = LoadTextureFromFile("assets/images/lux_company_logo.jpg");
+	res->lux_company_logo = LoadTextureFromFile("assets/images/lux_company_logo.png");
 	res->cover_image = LoadTextureFromFile("assets/images/dago_life_cover.png");
-	res->game_over_image = LoadTextureFromFile("assets/images/game_over.jpg");
+	res->game_over_image = LoadTextureFromFile("assets/images/game_over.png");
 
 	res->road = LoadTextureFromFile("assets/images/road.png");
 

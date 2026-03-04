@@ -22,6 +22,12 @@ typedef enum {
 	GAME_READY_TO_START,
 } IntroState;
 
+typedef enum {
+	IDLE,
+	WALK,
+	RUN 
+} PlayerState;
+
 typedef struct	s_music_manager {
 	Music	*musics;
 	int		musics_count;
@@ -54,8 +60,6 @@ typedef struct	s_data {
 	int life;
 	int money;
 } t_data;
-
-typedef enum { IDLE, WALK, RUN } PlayerState;
 
 typedef struct s_player {
     Vector2 position;

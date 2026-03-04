@@ -18,10 +18,10 @@
 
 extern const t_resolution resolutions[3];
 
-//Player functions
-void InitPlayer(Player *p, int screen_width, int screen_height);
-void UpdatePlayer(Player *p, int screen_width, t_settings settings);
-void DrawPlayer(Player p);
+//t_player functions
+void InitPlayer(t_player *p, int screen_width, int screen_height);
+void UpdatePlayer(t_player *p, int screen_width, t_settings settings);
+void DrawPlayer(t_player p);
 
 // Resources management
 void	LoadResources(t_res *res);
@@ -38,8 +38,8 @@ void    UnloadAllAudios(t_music_manager *music_manager);
 Texture2D	LoadTextureFromFile(const char *path);
 
 // Mouse functions
-void	ChangeSelect(Vector2 mouse_pos, const Button buttons[], int btn_count, int *selected_button);
-int		MousePressed(Vector2 mouse_pos, const Button buttons[], int btn_count);
+void	ChangeSelect(Vector2 mouse_pos, const t_button buttons[], int btn_count, int *selected_button);
+int		MousePressed(Vector2 mouse_pos, const t_button buttons[], int btn_count);
 
 // Text functions
 int	CenterTextPositionX(const char *text, int font_size, int screen_width);

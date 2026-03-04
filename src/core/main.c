@@ -3,11 +3,11 @@
 int	main(void)
 {
     SetTraceLogLevel(LOG_WARNING);
-	Button		buttons[2] = {{(Rectangle){300, 400, 200, 50}, "Hilalao"},
+	t_button		buttons[2] = {{(Rectangle){300, 400, 200, 50}, "Hilalao"},
 				{(Rectangle){300, 460, 200, 50}, "Hiala"}};
 
 	t_res		res;
-	Player		player;
+	t_player		player;
 	t_settings	settings;
 	t_time		time;
 	t_sky		sky;

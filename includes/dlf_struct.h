@@ -57,19 +57,19 @@ typedef struct	s_data {
 
 typedef enum { IDLE, WALK, RUN } PlayerState;
 
-typedef struct {
+typedef struct s_player {
     Vector2 position;
     PlayerState state;
     float speed;
     int direction;     
     float anim_timer;   
     float anim_period;  
-} Player;
+} t_player;
 
-typedef struct Button {
+typedef struct s_button {
 	Rectangle rect;
 	const char* text;
-} Button;
+} t_button;
 
 //weather
 

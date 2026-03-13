@@ -1,5 +1,14 @@
 #include "../../includes/dlf.h"
 
+static void	DrawRoad(Texture2D road, int screen_height, int screen_width)
+{
+	int			height = screen_height * 0.4f;
+	Rectangle	src = {0, 0, road.width, road.height};
+	Rectangle	dst = {0, screen_height - height, screen_width, height};
+
+	DrawTexturePro(road, src, dst, (Vector2){0, 0}, 0, WHITE);
+}
+
 int	main(void)
 {
     SetTraceLogLevel(LOG_WARNING);
@@ -198,7 +207,8 @@ int	main(void)
 		{
 			DrawSky(sky);
 			DrawSun(sun);
-			DrawTextureEx(res.road, (Vector2) { 0, screen_height - res.road.height }, 0, 1.0f, WHITE);
+			//DrawTextureEx(res.road, (Vector2) { 0, screen_height - res.road.height }, 0, 1.0f, WHITE);
+			DrawRoad(res.road, screen_height, screen_width);
 			DrawPlayer(player);
 
 			/* Draw weather effects */

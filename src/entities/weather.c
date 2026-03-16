@@ -1,22 +1,6 @@
 #include "../../includes/dlf.h"
 
 // FOG 
-
-static void	InitFogBulles(t_cloud *n)
-{
-	int	i;
-
-	i = 0;
-	while (i < FOG_BULLES_PER_CLOUD)
-	{
-		n->bulles[i].offset.x = GetRandomValue(-60, 60);
-		n->bulles[i].offset.y = GetRandomValue(-40, 40);
-		n->bulles[i].size = GetRandomValue(15, 50);
-		n->bulles[i].alpha = ((float)GetRandomValue(3, 7)) / 10.0f;
-		i++;
-	}
-}
-
 static void	InitFogLayer(t_cloud *n, int nb, float v_min, float v_max)
 {
 	int	i;
@@ -29,11 +13,11 @@ static void	InitFogLayer(t_cloud *n, int nb, float v_min, float v_max)
 	while (i < nb)
 	{
 		n[i].pos = (Vector2){GetRandomValue(0, w),
-			GetRandomValue(50, h / 2)};
+			GetRandomValue(0, h * 0.4f)};
+		n[i].size = (float)GetRandomValue(20, 70);
 		n[i].speed_x = ((float)GetRandomValue((int)(v_min * 100),
 					(int)(v_max * 100))) / 100.0f;
 		n[i].speed_y = ((float)GetRandomValue(-1, 1)) / 50.0f;
-		InitFogBulles(&n[i]);
 		i++;
 	}
 }
@@ -41,7 +25,6 @@ static void	InitFogLayer(t_cloud *n, int nb, float v_min, float v_max)
 static void	UpdateFogLayer(t_cloud *n, int nb)
 {
 	int	i;
-	int	j;
 	int	w;
 	int	h;
 
@@ -52,23 +35,12 @@ static void	UpdateFogLayer(t_cloud *n, int nb)
 	{
 		n[i].pos.x += n[i].speed_x;
 		n[i].pos.y += n[i].speed_y;
-		j = 0;
-		while (j < FOG_BULLES_PER_CLOUD)
-		{
-			n[i].bulles[j].alpha += ((float)GetRandomValue(-1, 1))
-				/ 200.0f;
-			if (n[i].bulles[j].alpha < 0.2f)
-				n[i].bulles[j].alpha = 0.2f;
-			if (n[i].bulles[j].alpha > 0.7f)
-				n[i].bulles[j].alpha = 0.7f;
-			n[i].bulles[j].offset.y += ((float)GetRandomValue(-1, 1))
-				/ 20.0f;
-			j++;
-		}
+		
 		if (n[i].pos.x > w + 60)
 			n[i].pos.x = -60;
 		if (n[i].pos.x < -60)
 			n[i].pos.x = w + 60;
+		
 		if (n[i].pos.y > h / 2)
 			n[i].pos.y = h / 2;
 		if (n[i].pos.y < 50)
@@ -77,25 +49,32 @@ static void	UpdateFogLayer(t_cloud *n, int nb)
 	}
 }
 
+static void DrawCloud(Vector2 position, float size)
+{
+	Color lightGray = (Color){240, 240, 240, 255};
+	Color white = WHITE;
+	Color darkWhite = (Color){220, 220, 220, 255};
+
+	// Base du nuage (parties plus sombres en bas)
+	DrawCircleV((Vector2){position.x, position.y + size*0.1f}, size, darkWhite);
+	DrawCircleV((Vector2){position.x + size*0.8f, position.y - size*0.1f}, size*0.8f, darkWhite);
+	DrawCircleV((Vector2){position.x + size*1.5f, position.y + size*0.1f}, size*0.9f, darkWhite);
+	
+	// Parties supérieurs (plus claires)
+	DrawCircleV((Vector2){position.x - size*0.3f, position.y - size*0.2f}, size*0.7f, lightGray);
+	DrawCircleV((Vector2){position.x + size*0.5f, position.y - size*0.3f}, size*0.8f, white);
+	DrawCircleV((Vector2){position.x + size*1.3f, position.y - size*0.2f}, size*0.7f, lightGray);
+	DrawCircleV((Vector2){position.x + size*1.8f, position.y}, size*0.6f, lightGray);
+}
+
 static void	DrawFogLayer(t_cloud *n, int nb)
 {
 	int		i;
-	int		j;
-	Vector2	pos_bulle;
 
 	i = 0;
 	while (i < nb)
 	{
-		j = 0;
-		while (j < FOG_BULLES_PER_CLOUD)
-		{
-			pos_bulle = (Vector2){
-				n[i].pos.x + n[i].bulles[j].offset.x,
-				n[i].pos.y + n[i].bulles[j].offset.y};
-			DrawCircleV(pos_bulle, n[i].bulles[j].size,
-				Fade(LIGHTGRAY, n[i].bulles[j].alpha));
-			j++;
-		}
+		DrawCloud(n[i].pos, n[i].size);
 		i++;
 	}
 }
@@ -288,8 +267,7 @@ void	InitWeather(t_weather *w)
 	w->thunder_active = true;
 	w->smoke_origin = (Vector2){GetScreenWidth() * 0.8f,
 		GetScreenHeight() * 0.65f};
-	InitFogLayer(w->fog_near, FOG_CLOUDS_COUNT, 0.1f, 0.3f);
-	InitFogLayer(w->fog_far, FOG_CLOUDS_COUNT, 0.3f, 0.6f);
+	InitFogLayer(w->fog, FOG_CLOUDS_COUNT, 0.1f, 0.3f);
 	InitRain(w);
 	w->thunder_timer = 0;
 	w->thunder_sound_loaded = false;
@@ -304,8 +282,7 @@ void	UpdateWeather(t_weather *w, float dt)
 {
 	if (w->fog_active)
 	{
-		UpdateFogLayer(w->fog_far, FOG_CLOUDS_COUNT);
-		UpdateFogLayer(w->fog_near, FOG_CLOUDS_COUNT);
+		UpdateFogLayer(w->fog, FOG_CLOUDS_COUNT);
 	}
 	if (w->smoke_active)
 		UpdateSmoke(w, dt);
@@ -321,8 +298,7 @@ void	DrawWeather(t_weather *w)
 		DrawRain(w);
 	if (w->fog_active)
 	{
-		DrawFogLayer(w->fog_far, FOG_CLOUDS_COUNT);
-		DrawFogLayer(w->fog_near, FOG_CLOUDS_COUNT);
+		DrawFogLayer(w->fog, FOG_CLOUDS_COUNT);
 	}
 	if (w->smoke_active)
 		DrawSmoke(w);

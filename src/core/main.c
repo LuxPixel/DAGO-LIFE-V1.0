@@ -1,4 +1,5 @@
 #include "../../includes/dlf.h"
+#include <raylib.h>
 
 static void	DrawRoad(Texture2D road, int screen_height, int screen_width)
 {
@@ -66,6 +67,7 @@ int	main(void)
 
 	/* Init new modules */
 	InitWeather(&weather);
+	PlayMusicStream(weather.rain_sound);
 	InitInventory(&inventory, 10);
 	InitInventoryUI(&inventory);
 	InitMinimap(&minimap, screen_width, screen_height);
@@ -95,6 +97,7 @@ int	main(void)
 		if (res.audio_initialized) {
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
 		}
+		SetMusicVolume(res.music_manager->musics[res.music_manager->current_id], 0.3);
 		mouse_pos = GetMousePosition();
 		switch (res.current_state)
 		{

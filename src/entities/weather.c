@@ -159,6 +159,7 @@ static void	InitRain(t_weather *w)
 	sw = GetScreenWidth();
 	sh = GetScreenHeight();
 	i = 0;
+	w->rain_sound = LoadMusicStream("assets/sounds/rain.mp3");
 	while (i < MAX_RAIN_DROPS)
 	{
 		w->rain[i].pos.x = GetRandomValue(0, sw);
@@ -188,6 +189,8 @@ static void	UpdateRain(t_weather *w, float dt)
 		}
 		i++;
 	}
+	if (FileExists("assets/sounds/rain.mp3"))
+		UpdateMusicStream(w->rain_sound);
 }
 
 static void	DrawRain(t_weather *w)

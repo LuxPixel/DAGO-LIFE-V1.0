@@ -2,7 +2,7 @@
 
 static void	DrawRoad(Texture2D road, int screen_height, int screen_width)
 {
-	int			height = screen_height * 0.36f;
+	int			height = screen_height * 0.25f;
 	Rectangle	src = {0, 0, road.width, road.height};
 	Rectangle	dst = {0, screen_height - height, screen_width, height};
 

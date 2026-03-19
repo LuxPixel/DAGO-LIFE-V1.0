@@ -1,4 +1,5 @@
 #include "../../includes/dlf.h"
+#include <raylib.h>
 
 // FOG 
 static void	InitFogLayer(t_cloud *n, int nb, float v_min, float v_max)
@@ -221,7 +222,7 @@ static void	DrawLightning(int posi, int posj, int k)
 	{
 		af_i = i + GetRandomValue(-20, 20);
 		af_j = j + 20;
-		DrawLine(i, j, af_i, af_j, WHITE);
+		DrawLineEx((Vector2){i, j}, (Vector2) {af_i, af_j}, 3, WHITE);
 		i = af_i;
 		j = af_j;
 		x += 20;
@@ -271,9 +272,9 @@ void	InitWeather(t_weather *w)
 	InitRain(w);
 	w->thunder_timer = 0;
 	w->thunder_sound_loaded = false;
-	if (FileExists("assets/sounds/thunder.wav"))
+	if (FileExists("assets/sounds/thunder.mp3"))
 	{
-		w->thunder_sound = LoadSound("assets/sounds/thunder.wav");
+		w->thunder_sound = LoadSound("assets/sounds/thunder.mp3");
 		w->thunder_sound_loaded = true;
 	}
 }

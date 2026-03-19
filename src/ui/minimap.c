@@ -19,10 +19,9 @@ void	UpdateMinimap(t_minimap *mm, float player_x,
 	float	map_width;
 	float	ratio;
 
-	if (IsKeyPressed(KEY_M))
-		mm->active = !mm->active;
-	if (!mm->active)
-		return ;
+	if (IsKeyPressed(KEY_M)) mm->active = !mm->active;
+	if (!mm->active) return ;
+
 	map_width = screen_w - 200;
 	half_w = (float)screen_w / 2.0f;
 	ratio = player_x / (float)screen_w;
@@ -45,12 +44,12 @@ void	DrawMinimap(t_minimap *mm, int screen_w, int screen_h)
 
 	if (!mm->active)
 		return ;
-	bar_y = screen_h - 50;
+	bar_y = screen_h * 0.95;
 	DrawRectangle(90, bar_y - 15, screen_w - 180, 30,
 		(Color){0, 0, 0, 100});
 	DrawRectangleLinesEx((Rectangle){90, bar_y - 15,
 		screen_w - 180, 30}, 1, (Color){100, 100, 100, 150});
-	DrawLine(screen_w / 2, screen_h - 75,
+	DrawLine(screen_w / 2, bar_y - 25,
 		screen_w / 2, screen_h - 25, GREEN);
 	DrawLine(100, bar_y, screen_w - 100, bar_y, RED);
 	if (mm->loc_tex.id > 0)

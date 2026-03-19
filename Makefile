@@ -1,6 +1,11 @@
 CC = gcc
-CFLAGS = -Wall -Wextra  -Werror -std=c99 -O2
+CFLAGS = -Wall -Wextra  -Werror -std=c99 -O2 
 LIBS = -lraylib -lm -ldl -lpthread -lGL -lX11 -Wl,-rpath='$$ORIGIN/lib'
+
+# Pour le distribution
+DISTCFLAGS = -I/usr/local/include -O2
+LDFLAGS = -L/usr/local/lib
+DISTLIBS = -l:libraylib.a -lX11 -lXrandr -lXinerama -lXcursor -lXi -lGL -lm -lpthread -ldl -lrt -lasound
 
 BUILD_DIR = .
 OBJ_DIR = ./objs
@@ -60,18 +65,15 @@ fix-norm:
 	bash scripts/auto_fix_norm.sh
 
 # Créer un package de release (Create release package)
-dist: all
+dist: $(SRC_DAGO) $(SRC_SETTINGS)
 	@echo "Création de l'archive de distribution..."
-	@mkdir -p release/lib
+	@echo "Compilation en mode statique..."
+	$(CC) $(DISTCFLAGS) -o $(TARGET_DAGO) $(SRC_DAGO) $(LDFLAGS) $(DISTLIBS)
+	$(CC) $(DISTCFLAGS) -o $(TARGET_SETTINGS) $(SRC_SETTINGS) $(LDFLAGS) $(DISTLIBS)
+	@echo "Compilation réussi"
+	@mkdir release/
 	@cp $(TARGET_DAGO) release/
 	@cp $(TARGET_SETTINGS) release/
-	@RAYLIB_PATH=$$(ldd $(TARGET_DAGO) | grep libraylib.so | awk '{print $$3}'); \
-	if [ -n "$$RAYLIB_PATH" ] && [ -f "$$RAYLIB_PATH" ]; then \
-		echo "Copie de $$RAYLIB_PATH vers release/lib/"; \
-		cp "$$RAYLIB_PATH" release/lib/; \
-	else \
-		echo "Avertissement: impossible de trouver libraylib.so. Veuillez vérifier votre installation."; \
-	fi
 	@cp -r assets release/
 	@cp docs/NORM.md release/
 	@cp README.md release/

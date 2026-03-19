@@ -51,10 +51,24 @@ void UpdateSky(t_time *time, t_sky *sky)
 
 void DrawTime(t_time time)
 {
-	int	text_measure = MeasureText("44:44", 30) + 20;
-	DrawRectangleRec((Rectangle) {0, GetScreenHeight() - 40, text_measure, 40}, GRAY);
-	DrawRectangleLinesEx((Rectangle) {0, GetScreenHeight() - 40, text_measure, 40}, 5.0, BLACK);
-	DrawText(TextFormat("%0.2d:%0.2d", time.hours, time.minutes), (text_measure / 2) - (MeasureText(TextFormat("%0.2d:%0.2d", time.hours, time.minutes), 30) / 2), GetScreenHeight() - 30, 30, RAYWHITE);
+    	const int fontSize = 30;
+        const char *timeText = TextFormat("%02d:%02d", time.hours, time.minutes);
+	int textWidth = MeasureText(timeText, fontSize);
+	int padding = 10;
+	int boxWidth = textWidth + 2 * padding;
+	int boxHeight = fontSize + 10;
+			    
+	int posX = 10; // Marge à gauche
+	int posY = GetScreenHeight() - boxHeight - 10; // Marge en bas				   //
+	
+	// Rectangle de fond légèrement transparent pour meilleure lisibilité
+	DrawRectangleRec((Rectangle){posX, posY, boxWidth, boxHeight}, (Color){0, 0, 0, 150});
+	
+	// Bordure du rectangle
+        DrawRectangleLinesEx((Rectangle){posX, posY, boxWidth, boxHeight}, 2.0f, RAYWHITE);
+			
+	// Texte centré dans le rectangle
+	DrawText(timeText, posX + (boxWidth - textWidth)/2, posY + 5, fontSize, RAYWHITE);
 }
 
 void DrawSky(t_sky sky)

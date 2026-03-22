@@ -50,7 +50,7 @@ void	LoadResources(t_res *res)
 	res->cover_image = LoadTextureFromFile("assets/images/dago_life_cover.png");
 	res->game_over_image = LoadTextureFromFile("assets/images/game_over.png");
 
-	res->road = LoadTextureFromFile("assets/images/road.png");
+	res->road = LoadTextureFromFile("assets/images/road_00.png");
 
 	res->audio_initialized = IsAudioDeviceReady();
 	const char *playlist[] = {

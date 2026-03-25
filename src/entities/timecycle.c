@@ -46,6 +46,7 @@ void UpdateTime(t_time *time, float dt)
 
 void UpdateSky(t_time *time, t_sky *sky)
 {
+	time->time = 12.0f;
 	sky->value = 1.0f - fabsf((time->time - 12.0f) / 12.0f);
 }
 
@@ -91,9 +92,12 @@ void	UpdateSun(t_sun *sun, t_time time, int screen_width, int screen_height)
 
 void DrawSun(t_sun sun)
 {
-    Vector2 sun_pos = {
-        sun.center.x + sun.radius * cosf(sun.angle),
-        sun.center.y - sun.radius * sinf(sun.angle)};
+    	Vector2 sun_pos = {
+        	sun.center.x + sun.radius * cosf(sun.angle),
+        	sun.center.y - sun.radius * sinf(sun.angle)
+	};
 
+	DrawCircleV(sun_pos, 35, (Color){255, 200, 0, 100});
+	DrawCircleV(sun_pos, 32, (Color){255, 200, 0, 150});
 	DrawCircleV(sun_pos, 30, YELLOW);
 }

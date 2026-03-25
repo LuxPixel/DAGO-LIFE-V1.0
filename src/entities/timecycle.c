@@ -73,8 +73,25 @@ void DrawTime(t_time time)
 
 void DrawSky(t_sky sky)
 {
-	Color sky_top = ColorFromHSV(209, 1, sky.value); //  hue:0...360 // S/V: 0...1
-	Color sky_bottom = ColorFromHSV(205, 0.6, sky.value);
+	Color sky_top, sky_down;
+
+	if (time < 6.0f) // NIGHT TO DAWN
+	{
+		sky_top = ColorFromHSV(220, 0.4f, 0.1f + 0.15f * (time / 6.0f));
+		sky_bottom = ColorFromHSV(230, 0.5f, 0.5f + 0.25f * (time / 6.0f));
+	}
+	else if (time <= 18.0f) // DAYTIME
+	{
+		float day_factor = (time - 6.0f) / 12.0f;
+		sky_top = ColorFromHSV(210, 0.6f, 0.6f + 0.3f * sinf(day_factor * PI));
+		sky_bottom = ColorFromHSV(205, 0.5f, 0.7f + 0.2f * sinf(day_factor * PI));
+	}
+	else // DUSK TO NIGHT
+	{
+		float dusk_factor = (time - 18.0f) / 6.0f;
+		sky_top = ColorFromHSV(10, 0.8f, 0.3f + 0.4f * (1.0f - dusk_factor));   // warm orange to dark
+		sky_bottom = ColorFromHSV(20, 0.9f, 0.2f + 0.5f * (1.0f - dusk_factor));
+	}
 
 	DrawRectangleGradientV(0, 0, GetScreenWidth(), GetScreenHeight(), sky_top, sky_bottom);
 }

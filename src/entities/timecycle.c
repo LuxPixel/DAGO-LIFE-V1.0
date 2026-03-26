@@ -1,6 +1,6 @@
 #include "../../includes/dlf.h"
 
-void InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun, int screen_width, int screen_height)
+void InitTimeCycle(t_time *times, /*t_sky *sky,*/ t_sun *sun, int screen_width, int screen_height)
 {
 	time(&times->nonformated_time);
 	times->elapsed_second = localtime(&times->nonformated_time);
@@ -12,7 +12,7 @@ void InitTimeCycle(t_time *times, t_sky *sky, t_sun *sun, int screen_width, int 
 	times->hours = atoi(times->h);
 	times->time = times->hours + ((float)times->minutes / 60) + ((float)times->secondes / 3600);
 
-	sky->value = 1.0f - fabsf((times->time - 12.0f) / 12.0f);
+	//sky->value = 1.0f - fabsf((times->time - 12.0f) / 12.0f);
 
 	sun->radius = (screen_width * 0.70f) > (screen_height * 0.90f) ? screen_height * 0.90f : screen_width * 0.70f;
 	sun->center = (Vector2){screen_width / 2, screen_height};
@@ -43,11 +43,11 @@ void UpdateTime(t_time *time, float dt)
 	if (time->time >= 24.0f)
 		time->time = 0.0f;
 }
-
+/*
 void UpdateSky(t_time *time, t_sky *sky)
 {
 	sky->value = 1.0f - fabsf((time->time - 12.0f) / 12.0f);
-}
+}*/
 
 void DrawTime(t_time time)
 {
@@ -71,24 +71,24 @@ void DrawTime(t_time time)
 	DrawText(timeText, posX + (boxWidth - textWidth)/2, posY + 5, fontSize, RAYWHITE);
 }
 
-void DrawSky(t_sky sky)
+void DrawSky(t_time time/*, t_sky sky*/)
 {
-	Color sky_top, sky_down;
+	Color sky_top, sky_bottom;
 
-	if (time < 6.0f) // NIGHT TO DAWN
+	if (time.time < 6.0f) // NIGHT TO DAWN
 	{
-		sky_top = ColorFromHSV(220, 0.4f, 0.1f + 0.15f * (time / 6.0f));
-		sky_bottom = ColorFromHSV(230, 0.5f, 0.5f + 0.25f * (time / 6.0f));
+		sky_top = ColorFromHSV(220, 0.4f, 0.1f + 0.15f * (time.time / 6.0f));
+		sky_bottom = ColorFromHSV(230, 0.5f, 0.5f + 0.25f * (time.time / 6.0f));
 	}
-	else if (time <= 18.0f) // DAYTIME
+	else if (time.time <= 18.0f) // DAYTIME
 	{
-		float day_factor = (time - 6.0f) / 12.0f;
+		float day_factor = (time.time - 6.0f) / 12.0f;
 		sky_top = ColorFromHSV(210, 0.6f, 0.6f + 0.3f * sinf(day_factor * PI));
 		sky_bottom = ColorFromHSV(205, 0.5f, 0.7f + 0.2f * sinf(day_factor * PI));
 	}
 	else // DUSK TO NIGHT
 	{
-		float dusk_factor = (time - 18.0f) / 6.0f;
+		float dusk_factor = (time.time - 18.0f) / 6.0f;
 		sky_top = ColorFromHSV(10, 0.8f, 0.3f + 0.4f * (1.0f - dusk_factor));   // warm orange to dark
 		sky_bottom = ColorFromHSV(20, 0.9f, 0.2f + 0.5f * (1.0f - dusk_factor));
 	}

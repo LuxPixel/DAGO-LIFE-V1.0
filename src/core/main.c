@@ -19,7 +19,7 @@ int	main(void)
 	t_player		player;
 	t_settings	settings;
 	t_time		time;
-	t_sky		sky;
+	//t_sky		sky;
 	t_sun		sun;
 	t_data		data;
 	t_weather	weather;
@@ -59,7 +59,7 @@ int	main(void)
 	else {
 		InitWindow(screen_width, screen_height, "DAGO LIFE");
 	}
-	InitTimeCycle(&time, &sky, &sun, screen_width, screen_height);
+	InitTimeCycle(&time/*, &sky*/, &sun, screen_width, screen_height);
 	LoadResources(&res);
 	LoadData(&data);
 	InitPlayer(&player, screen_width, screen_height);
@@ -129,7 +129,7 @@ int	main(void)
 			break ;
 		case GAME_SCREEN:
 			UpdateTime(&time, dt);
-			UpdateSky(&time, &sky);
+			//UpdateSky(&time, &sky);
 			UpdateSun(&sun, time, screen_width, screen_height);
 			UpdatePlayer(&player, screen_width, settings);
 
@@ -205,9 +205,8 @@ int	main(void)
 		}
 		else if (res.current_state == GAME_SCREEN)
 		{
-			DrawSky(sky);
+			DrawSky(time/*, sky*/);
 			DrawSun(sun);
-			//DrawTextureEx(res.road, (Vector2) { 0, screen_height - res.road.height }, 0, 1.0f, WHITE);
 			DrawRoad(res.road, screen_height, screen_width);
 			DrawPlayer(player);
 

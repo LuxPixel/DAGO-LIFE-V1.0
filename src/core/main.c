@@ -1,5 +1,6 @@
 #include "../../includes/dlf.h"
 #include <raylib.h>
+#include <stdio.h>
 
 static void	DrawRoad(Texture2D road, int screen_height, int screen_width)
 {
@@ -37,6 +38,7 @@ int	main(void)
 	int			clicked;
 	int			choice;
 
+
 	LoadSettings(&settings);
 
 	int	screen_width = resolutions[settings.resolution_id].width;
@@ -67,7 +69,6 @@ int	main(void)
 
 	/* Init new modules */
 	InitWeather(&weather);
-	PlayMusicStream(weather.rain_sound);
 	InitInventory(&inventory, 10);
 	InitInventoryUI(&inventory);
 	InitMinimap(&minimap, screen_width, screen_height);

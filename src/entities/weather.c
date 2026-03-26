@@ -1,5 +1,6 @@
 #include "../../includes/dlf.h"
 #include <raylib.h>
+#include <stdio.h>
 
 // FOG 
 static void	InitFogLayer(t_cloud *n, int nb, float v_min, float v_max)
@@ -159,7 +160,7 @@ static void	InitRain(t_weather *w)
 	sw = GetScreenWidth();
 	sh = GetScreenHeight();
 	i = 0;
-	w->rain_sound = LoadMusicStream("assets/sounds/rain.mp3");
+	w->rain_sound = LoadSound("assets/sounds/rain.mp3");
 	while (i < MAX_RAIN_DROPS)
 	{
 		w->rain[i].pos.x = GetRandomValue(0, sw);
@@ -172,13 +173,19 @@ static void	InitRain(t_weather *w)
 
 static void	UpdateRain(t_weather *w, float dt)
 {
-	int	i;
-	int	sw;
-	int	sh;
+	int				i;
+	int				sw;
+	int				sh;
+	static int		frame = -1;
+	//double	time_since_begin;
 
+	i = 0;
 	sw = GetScreenWidth();
 	sh = GetScreenHeight();
-	i = 0;
+	if (frame == -1)
+		frame = w->rain_sound.frameCount;
+	//time_since_begin = GetTime();
+	printf("%d\n", w->rain_sound.frameCount);
 	while (i < MAX_RAIN_DROPS)
 	{
 		w->rain[i].pos.y += w->rain[i].speed * dt;
@@ -189,8 +196,13 @@ static void	UpdateRain(t_weather *w, float dt)
 		}
 		i++;
 	}
-	if (FileExists("assets/sounds/rain.mp3"))
-		UpdateMusicStream(w->rain_sound);
+	if (FileExists("assets/sounds/rain.mp3") && frame >= (int)w->rain_sound.frameCount)
+	{
+		PlaySound(w->rain_sound);
+		frame = 0;
+	}
+	else
+		frame++;
 }
 
 static void	DrawRain(t_weather *w)

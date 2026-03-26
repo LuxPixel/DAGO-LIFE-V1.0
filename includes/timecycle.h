@@ -63,7 +63,7 @@ typedef struct s_weather {
 	Vector2         	smoke_origin;
 	bool            	rain_active;
 	t_rain_drop     	rain[MAX_RAIN_DROPS];
-	Music				rain_sound;
+	Sound				rain_sound;
 	bool            	thunder_active;
 	float           	thunder_timer;
 	bool            	lightning_flash;

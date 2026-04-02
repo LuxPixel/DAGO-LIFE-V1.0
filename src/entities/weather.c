@@ -176,16 +176,12 @@ static void	UpdateRain(t_weather *w, float dt)
 	int				i;
 	int				sw;
 	int				sh;
-	static int		frame = -1;
-	//double	time_since_begin;
+	static double	time_since_begin;
+	double			actual;
 
 	i = 0;
 	sw = GetScreenWidth();
 	sh = GetScreenHeight();
-	if (frame == -1)
-		frame = w->rain_sound.frameCount;
-	//time_since_begin = GetTime();
-	printf("%d\n", w->rain_sound.frameCount);
 	while (i < MAX_RAIN_DROPS)
 	{
 		w->rain[i].pos.y += w->rain[i].speed * dt;
@@ -196,13 +192,12 @@ static void	UpdateRain(t_weather *w, float dt)
 		}
 		i++;
 	}
-	if (FileExists("assets/sounds/rain.mp3") && frame >= (int)w->rain_sound.frameCount)
+	actual = GetTime();
+	if (!IsSoundPlaying(w->rain_sound) || (actual - time_since_begin) > 13)
 	{
 		PlaySound(w->rain_sound);
-		frame = 0;
+		time_since_begin = actual;
 	}
-	else
-		frame++;
 }
 
 static void	DrawRain(t_weather *w)

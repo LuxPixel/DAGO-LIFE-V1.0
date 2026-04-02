@@ -55,20 +55,21 @@ typedef struct s_rain_drop {
 } t_rain_drop;
 
 typedef struct s_weather {
-	bool             fog_active;
-	t_cloud          fog[FOG_CLOUDS_COUNT];
-
-	bool             smoke_active;
-	t_smoke_particle smoke[MAX_SMOKE_PARTICLES];
-	Vector2          smoke_origin;
-	bool             rain_active;
-	t_rain_drop      rain[MAX_RAIN_DROPS];
-	bool             thunder_active;
-	float            thunder_timer;
-	bool             lightning_flash;
-	bool             lightning_draw;
-	Sound            thunder_sound;
-	bool             thunder_sound_loaded;
+	bool            	fog_active;
+	t_cloud         	fog[FOG_CLOUDS_COUNT];
+                    	
+	bool            	smoke_active;
+	t_smoke_particle	smoke[MAX_SMOKE_PARTICLES];
+	Vector2         	smoke_origin;
+	bool            	rain_active;
+	t_rain_drop     	rain[MAX_RAIN_DROPS];
+	Sound				rain_sound;
+	bool            	thunder_active;
+	float           	thunder_timer;
+	bool            	lightning_flash;
+	bool            	lightning_draw;
+	Sound           	thunder_sound;
+	bool            	thunder_sound_loaded;
 } t_weather;
 
 

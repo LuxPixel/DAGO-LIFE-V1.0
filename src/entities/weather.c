@@ -1,5 +1,6 @@
 #include "../../includes/dlf.h"
 #include <raylib.h>
+#include <stdio.h>
 
 // FOG 
 static void	InitFogLayer(t_cloud *n, int nb, float v_min, float v_max)
@@ -159,6 +160,7 @@ static void	InitRain(t_weather *w)
 	sw = GetScreenWidth();
 	sh = GetScreenHeight();
 	i = 0;
+	w->rain_sound = LoadSound("assets/sounds/rain.mp3");
 	while (i < MAX_RAIN_DROPS)
 	{
 		w->rain[i].pos.x = GetRandomValue(0, sw);
@@ -171,13 +173,15 @@ static void	InitRain(t_weather *w)
 
 static void	UpdateRain(t_weather *w, float dt)
 {
-	int	i;
-	int	sw;
-	int	sh;
+	int				i;
+	int				sw;
+	int				sh;
+	static double	time_since_begin;
+	double			actual;
 
+	i = 0;
 	sw = GetScreenWidth();
 	sh = GetScreenHeight();
-	i = 0;
 	while (i < MAX_RAIN_DROPS)
 	{
 		w->rain[i].pos.y += w->rain[i].speed * dt;
@@ -187,6 +191,12 @@ static void	UpdateRain(t_weather *w, float dt)
 			w->rain[i].pos.x = GetRandomValue(0, sw);
 		}
 		i++;
+	}
+	actual = GetTime();
+	if (!IsSoundPlaying(w->rain_sound) || (actual - time_since_begin) > 13)
+	{
+		PlaySound(w->rain_sound);
+		time_since_begin = actual;
 	}
 }
 

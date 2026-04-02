@@ -1,8 +1,10 @@
 #include "../../includes/dlf.h"
+#include <raylib.h>
+#include <stdio.h>
 
 static void	DrawRoad(Texture2D road, int screen_height, int screen_width)
 {
-	int			height = screen_height * 0.36f;
+	int			height = screen_height * 0.25f;
 	Rectangle	src = {0, 0, road.width, road.height};
 	Rectangle	dst = {0, screen_height - height, screen_width, height};
 
@@ -35,6 +37,7 @@ int	main(void)
 	float		dt;
 	int			clicked;
 	int			choice;
+
 
 	LoadSettings(&settings);
 
@@ -95,6 +98,7 @@ int	main(void)
 		if (res.audio_initialized) {
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
 		}
+		SetMusicVolume(res.music_manager->musics[res.music_manager->current_id], 0.3);
 		mouse_pos = GetMousePosition();
 		switch (res.current_state)
 		{

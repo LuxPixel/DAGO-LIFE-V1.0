@@ -36,30 +36,30 @@ typedef struct {
     float intensity;        // 0.0 à 1.0
     float radius;
     float angle;           // Pour les spots directionnels
-    float coneAngle;       // Angle du cône pour phares
-    bool isDirectional;    // Si la lumière a une direction (phares)
+    float cone_angle;       // Angle du cône pour phares
+    bool is_directional;    // Si la lumière a une direction (phares)
     Vector2 direction;
     
     // Animation
-    float flickerTimer;
-    float pulseTimer;
-    float baseIntensity;
+    float flicker_timer;
+    float pulse_timer;
+    float base_intensity;
     
     // Consommation énergétique (simulation)
-    float powerConsumption;
-    bool isEcoMode;
+    float power_consumption;
+    bool is_eco_mode;
 } AmbientLight;
 
 // Structure bâtiment
 typedef struct {
     Rectangle rect;
-    Color wallColor;
-    Color roofColor;
-    bool hasWindows;
-    int numWindows;
-    int lightIndices[4];   // Indices des lumières associées
-    int numLights;
-    bool isPowered;        // Avec ou sans électricité (JIRAMA)
+    Color wall_color;
+    Color roof_color;
+    bool has_windows;
+    int num_windows;
+    int light_indices[4];   // Indices des lumières associées
+    int num_lights;
+    bool is_powered;        // Avec ou sans électricité (JIRAMA)
 } Building;
 
 // Structure voiture
@@ -67,29 +67,29 @@ typedef struct {
     Vector2 position;
     float rotation;
     float speed;
-    Color bodyColor;
-    int headlightIndices[2];
-    int taillightIndices[2];
-    bool engineOn;
-    bool headlightsOn;
+    Color body_color;
+    int head_light_indices[2];
+    int tail_light_indices[2];
+    bool engine_on;
+    bool head_lights_on;
 } Car;
 
 // Variables globales
 static AmbientLight lights[MAX_LIGHTS];
-static int lightCount = 0;
+static int light_count = 0;
 static Building buildings[MAX_BUILDINGS];
-static int buildingCount = 0;
+static int building_count = 0;
 static Car cars[MAX_CARS];
-static int carCount = 0;
-static bool isNight = true;
-static float globalTime = 0;
-static bool jiramaPowerOutage = false;  // Coupure JIRAMA
-static float powerOutageTimer = 0;
+static int car_count = 0;
+static bool is_night = true;
+static float global_time = 0;
+static bool jirama_power_outage = false;  // Coupure JIRAMA
+static float power_outage_timer = 0;
 
 // Fonction pour créer une lumière
 int CreateLight(Vector2 pos, LightType type, Color color, float radius, float intensity) {
-    if (lightCount >= MAX_LIGHTS) return -1;
-    int idx = lightCount++;
+    if (light_count >= MAX_LIGHTS) return -1;
+    int idx = light_count++;
     AmbientLight* light = &lights[idx];
     
     light->position = pos;
@@ -97,46 +97,46 @@ int CreateLight(Vector2 pos, LightType type, Color color, float radius, float in
     light->state = STATE_ON;
     light->color = color;
     light->intensity = intensity;
-    light->baseIntensity = intensity;
+    light->base_intensity = intensity;
     light->radius = radius;
     light->angle = 0;
-    light->coneAngle = 45.0f;
-    light->isDirectional = false;
+    light->cone_angle = 45.0f;
+    light->is_directional = false;
     light->direction = (Vector2){1, 0};
-    light->flickerTimer = 0;
-    light->pulseTimer = 0;
-    light->isEcoMode = false;
+    light->flicker_timer = 0;
+    light->pulse_timer = 0;
+    light->is_eco_mode = false;
     
     // Consommation selon le type
     switch(type) {
-        case LIGHT_TYPE_ROOM: light->powerConsumption = 60.0f; break;
-        case LIGHT_TYPE_STREET: light->powerConsumption = 150.0f; break;
-        case LIGHT_TYPE_CAR_HEADLIGHT: light->powerConsumption = 55.0f; break;
-        case LIGHT_TYPE_CAR_TAILLIGHT: light->powerConsumption = 5.0f; break;
-        case LIGHT_TYPE_FLASHLIGHT: light->powerConsumption = 10.0f; break;
-        case LIGHT_TYPE_NEON: light->powerConsumption = 40.0f; break;
-        default: light->powerConsumption = 50.0f;
+        case LIGHT_TYPE_ROOM: light->power_consumption = 60.0f; break;
+        case LIGHT_TYPE_STREET: light->power_consumption = 150.0f; break;
+        case LIGHT_TYPE_CAR_HEADLIGHT: light->power_consumption = 55.0f; break;
+        case LIGHT_TYPE_CAR_TAILLIGHT: light->power_consumption = 5.0f; break;
+        case LIGHT_TYPE_FLASHLIGHT: light->power_consumption = 10.0f; break;
+        case LIGHT_TYPE_NEON: light->power_consumption = 40.0f; break;
+        default: light->power_consumption = 50.0f;
     }
     
     return idx;
 }
 
 // Créer un bâtiment avec lumières intérieures
-void CreateHouse(float x, float y, float w, float h, Color wallColor) {
-    if (buildingCount >= MAX_BUILDINGS) return;
+void CreateHouse(float x, float y, float w, float h, Color wall_color) {
+    if (building_count >= MAX_BUILDINGS) return;
     
-    int idx = buildingCount++;
+    int idx = building_count++;
     Building* b = &buildings[idx];
     b->rect = (Rectangle){x, y, w, h};
-    b->wallColor = wallColor;
-    b->roofColor = (Color){139, 69, 19, 255}; // Marron toit
-    b->hasWindows = true;
-    b->numWindows = 3;
-    b->numLights = 0;
-    b->isPowered = true;
+    b->wall_color = wall_color;
+    b->roof_color = (Color){139, 69, 19, 255}; // Marron toit
+    b->has_windows = true;
+    b->num_windows = 3;
+    b->num_lights = 0;
+    b->is_powered = true;
     
     // Ajouter des lumières intérieures (fenêtres éclairées)
-    for (int i = 0; i < 3 && lightCount < MAX_LIGHTS; i++) {
+    for (int i = 0; i < 3 && light_count < MAX_LIGHTS; i++) {
         float wx = x + 20 + i * (w/3);
         float wy = y + h/2;
         
@@ -145,7 +145,7 @@ void CreateHouse(float x, float y, float w, float h, Color wallColor) {
         int lid = CreateLight((Vector2){wx, wy}, LIGHT_TYPE_ROOM, warmLight, 80, 0.8f);
         
         if (lid >= 0) {
-            b->lightIndices[b->numLights++] = lid;
+            b->light_indices[b->num_lights++] = lid;
         }
     }
 }
@@ -153,75 +153,75 @@ void CreateHouse(float x, float y, float w, float h, Color wallColor) {
 // Créer un lampadaire JIRAMA style Madagascar
 void CreateStreetLight(float x, float y) {
     // Lumière blanche/jaune de lampadaire
-    Color streetColor = (Color){255, 250, 200, 255};
-    int lid = CreateLight((Vector2){x, y}, LIGHT_TYPE_STREET, streetColor, 150, 1.0f);
+    Color street_color = (Color){255, 250, 200, 255};
+    int lid = CreateLight((Vector2){x, y}, LIGHT_TYPE_STREET, street_color, 150, 1.0f);
     
     if (lid >= 0) {
-        lights[lid].isEcoMode = true; // Lampadaires souvent éco
+        lights[lid].is_eco_mode = true; // Lampadaires souvent éco
     }
 }
 
 // Créer une voiture avec phares
 void CreateCar(float x, float y, Color color) {
-    if (carCount >= MAX_CARS) return;
+    if (car_count >= MAX_CARS) return;
     
-    int idx = carCount++;
+    int idx = car_count++;
     Car* c = &cars[idx];
     c->position = (Vector2){x, y};
     c->rotation = 0;
     c->speed = 0;
-    c->bodyColor = color;
-    c->engineOn = true;
-    c->headlightsOn = true;
+    c->body_color = color;
+    c->engine_on = true;
+    c->head_lights_on = true;
     
     // Phares avant (blancs)
-    Vector2 frontLeft = {x - 25, y - 10};
-    Vector2 frontRight = {x - 25, y + 10};
+    Vector2 front_left = {x - 25, y - 10};
+    Vector2 front_right = {x - 25, y + 10};
     
-    c->headlightIndices[0] = CreateLight(frontLeft, LIGHT_TYPE_CAR_HEADLIGHT, WHITE, 120, 1.0f);
-    c->headlightIndices[1] = CreateLight(frontRight, LIGHT_TYPE_CAR_HEADLIGHT, WHITE, 120, 1.0f);
+    c->head_light_indices[0] = CreateLight(front_left, LIGHT_TYPE_CAR_HEADLIGHT, WHITE, 120, 1.0f);
+    c->head_light_indices[1] = CreateLight(front_right, LIGHT_TYPE_CAR_HEADLIGHT, WHITE, 120, 1.0f);
     
     // Configurer comme spots directionnels
     for (int i = 0; i < 2; i++) {
-        if (c->headlightIndices[i] >= 0) {
-            lights[c->headlightIndices[i]].isDirectional = true;
-            lights[c->headlightIndices[i]].coneAngle = 30.0f;
-            lights[c->headlightIndices[i]].direction = (Vector2){-1, 0};
+        if (c->head_light_indices[i] >= 0) {
+            lights[c->head_light_indices[i]].is_directional = true;
+            lights[c->head_light_indices[i]].cone_angle = 30.0f;
+            lights[c->head_light_indices[i]].direction = (Vector2){-1, 0};
         }
     }
     
     // Feux arrière (rouges)
-    Vector2 rearLeft = {x + 25, y - 10};
-    Vector2 rearRight = {x + 25, y + 10};
+    Vector2 rear_left = {x + 25, y - 10};
+    Vector2 rear_right = {x + 25, y + 10};
     
-    c->taillightIndices[0] = CreateLight(rearLeft, LIGHT_TYPE_CAR_TAILLIGHT, RED, 40, 0.6f);
-    c->taillightIndices[1] = CreateLight(rearRight, LIGHT_TYPE_CAR_TAILLIGHT, RED, 40, 0.6f);
+    c->tail_light_indices[0] = CreateLight(rear_left, LIGHT_TYPE_CAR_TAILLIGHT, RED, 40, 0.6f);
+    c->tail_light_indices[1] = CreateLight(rear_right, LIGHT_TYPE_CAR_TAILLIGHT, RED, 40, 0.6f);
 }
 
 // Mettre à jour le comportement des lumières
 void UpdateLights(float dt) {
-    globalTime += dt;
+    global_time += dt;
     
     // Gestion coupures JIRAMA aléatoires
-    if (isNight && !jiramaPowerOutage) {
+    if (is_night && !jirama_power_outage) {
         if (GetRandomValue(0, 1000) == 0) { // Rare
-            jiramaPowerOutage = true;
-            powerOutageTimer = GetRandomValue(2, 10);
+            jirama_power_outage = true;
+            power_outage_timer = GetRandomValue(2, 10);
         }
     }
     
-    if (jiramaPowerOutage) {
-        powerOutageTimer -= dt;
-        if (powerOutageTimer <= 0) {
-            jiramaPowerOutage = false;
+    if (jirama_power_outage) {
+        power_outage_timer -= dt;
+        if (power_outage_timer <= 0) {
+            jirama_power_outage = false;
         }
     }
     
-    for (int i = 0; i < lightCount; i++) {
+    for (int i = 0; i < light_count; i++) {
         AmbientLight* light = &lights[i];
         
         // Mode éco réduit l'intensité
-        float targetIntensity = light->isEcoMode ? light->baseIntensity * 0.6f : light->baseIntensity;
+        float target_intensity = light->is_eco_mode ? light->base_intensity * 0.6f : light->base_intensity;
         
         // Comportement selon l'état
         switch(light->state) {
@@ -232,17 +232,17 @@ void UpdateLights(float dt) {
             case STATE_ON:
                 // Gestion coupures pour lampadaires et maisons
                 if ((light->type == LIGHT_TYPE_STREET || light->type == LIGHT_TYPE_ROOM) 
-                    && jiramaPowerOutage) {
+                    && jirama_power_outage) {
                     light->intensity = 0;
                 } else {
-                    light->intensity = targetIntensity;
+                    light->intensity = target_intensity;
                 }
                 break;
                 
             case STATE_FLICKERING:
-                light->flickerTimer += dt * 10;
-                if (fmod(light->flickerTimer, 1.0f) > 0.7f) {
-                    light->intensity = targetIntensity;
+                light->flicker_timer += dt * 10;
+                if (fmod(light->flicker_timer, 1.0f) > 0.7f) {
+                    light->intensity = target_intensity;
                 } else {
                     light->intensity = 0;
                 }
@@ -251,20 +251,20 @@ void UpdateLights(float dt) {
                 break;
                 
             case STATE_PULSING:
-                light->pulseTimer += dt * 2;
-                light->intensity = targetIntensity * (0.5f + 0.5f * sinf(light->pulseTimer));
+                light->pulse_timer += dt * 2;
+                light->intensity = target_intensity * (0.5f + 0.5f * sinf(light->pulse_timer));
                 break;
                 
             case STATE_EMERGENCY:
-                light->pulseTimer += dt * 5;
-                light->intensity = (fmod(light->pulseTimer, 1.0f) > 0.5f) ? targetIntensity : 0;
+                light->pulse_timer += dt * 5;
+                light->intensity = (fmod(light->pulse_timer, 1.0f) > 0.5f) ? target_intensity : 0;
                 light->color = RED;
                 break;
         }
         
         // Variation naturelle subtile
         if (light->state == STATE_ON && light->intensity > 0) {
-            light->intensity += sinf(globalTime * 2 + i) * 0.02f;
+            light->intensity += sinf(global_time * 2 + i) * 0.02f;
             if (light->intensity < 0) light->intensity = 0;
             if (light->intensity > 1) light->intensity = 1;
         }
@@ -276,13 +276,13 @@ void DrawLightEffect(AmbientLight* light) {
     if (light->intensity <= 0) return;
     
     int alpha = (int)(light->intensity * 150);
-    Color glowColor = light->color;
-    glowColor.a = alpha;
+    Color glow_color = light->color;
+    glow_color.a = alpha;
     
     // Gradient radial pour effet de lumière
     for (float r = light->radius; r > 0; r -= 10) {
         float ratio = r / light->radius;
-        Color c = glowColor;
+        Color c = glow_color;
         c.a = (int)(alpha * (1.0f - ratio) * 0.3f);
         DrawCircle((int)light->position.x, (int)light->position.y, r, c);
     }
@@ -294,30 +294,30 @@ void DrawLightEffect(AmbientLight* light) {
     DrawCircle((int)light->position.x, (int)light->position.y, 4, WHITE);
     
     // Pour les spots directionnels (phares), dessiner un cône
-    if (light->isDirectional && light->intensity > 0) {
+    if (light->is_directional && light->intensity > 0) {
         Vector2 dir = Vector2Normalize(light->direction);
         float angle = atan2f(dir.y, dir.x) * RAD2DEG;
         
         Vector2 p1 = light->position;
         Vector2 p2 = {
-            light->position.x + cosf((angle - light->coneAngle/2) * DEG2RAD) * light->radius,
-            light->position.y + sinf((angle - light->coneAngle/2) * DEG2RAD) * light->radius
+            light->position.x + cosf((angle - light->cone_angle/2) * DEG2RAD) * light->radius,
+            light->position.y + sinf((angle - light->cone_angle/2) * DEG2RAD) * light->radius
         };
         Vector2 p3 = {
-            light->position.x + cosf((angle + light->coneAngle/2) * DEG2RAD) * light->radius,
-            light->position.y + sinf((angle + light->coneAngle/2) * DEG2RAD) * light->radius
+            light->position.x + cosf((angle + light->cone_angle/2) * DEG2RAD) * light->radius,
+            light->position.y + sinf((angle + light->cone_angle/2) * DEG2RAD) * light->radius
         };
         
-        Color coneColor = light->color;
-        coneColor.a = (int)(50 * light->intensity);
-        DrawTriangle(p1, p2, p3, coneColor);
+        Color cone_color = light->color;
+        cone_color.a = (int)(50 * light->intensity);
+        DrawTriangle(p1, p2, p3, cone_color);
     }
 }
 
 // Dessiner la scène
 void DrawScene() {
-    // *** SEULE MODIFICATION : AJOUT DE isNight POUR LE FOND ***
-    if (isNight) {
+    // *** SEULE MODIFICATION : AJOUT DE is_night POUR LE FOND ***
+    if (is_night) {
         // Fond nocturne
         ClearBackground((Color){10, 10, 30, 255});
         
@@ -325,7 +325,7 @@ void DrawScene() {
         for (int i = 0; i < 50; i++) {
             int x = (i * 137) % GetScreenWidth();
             int y = (i * 89) % (GetScreenHeight()/2);
-            DrawPixel(x, y, (Color){255, 255, 255, (unsigned char)(100 + 50 * sinf(globalTime + i))});
+            DrawPixel(x, y, (Color){255, 255, 255, (unsigned char)(100 + 50 * sinf(global_time + i))});
         }
         
         // Lune
@@ -356,32 +356,32 @@ void DrawScene() {
     }
     
     // Dessiner les bâtiments
-    for (int i = 0; i < buildingCount; i++) {
+    for (int i = 0; i < building_count; i++) {
         Building* b = &buildings[i];
         
         // Mur
-        DrawRectangleRec(b->rect, b->wallColor);
+        DrawRectangleRec(b->rect, b->wall_color);
         // Toit
         DrawTriangle(
             (Vector2){b->rect.x - 10, b->rect.y},
             (Vector2){b->rect.x + b->rect.width/2, b->rect.y - 40},
             (Vector2){b->rect.x + b->rect.width + 10, b->rect.y},
-            b->roofColor
+            b->roof_color
         );
         
         // Fenêtres
-        for (int j = 0; j < b->numWindows; j++) {
+        for (int j = 0; j < b->num_windows; j++) {
             float wx = b->rect.x + 15 + j * (b->rect.width/3);
             float wy = b->rect.y + 30;
             
             // Vérifier si la lumière correspondante est allumée
-            bool isLit = false;
-            if (j < b->numLights) {
-                isLit = lights[b->lightIndices[j]].intensity > 0.1f;
+            bool is_lit = false;
+            if (j < b->num_lights) {
+                is_lit = lights[b->light_indices[j]].intensity > 0.1f;
             }
             
-            Color winColor = isLit ? (Color){255, 220, 150, 255} : (Color){30, 30, 50, 255};
-            DrawRectangle((int)wx, (int)wy, 20, 30, winColor);
+            Color win_color = is_lit ? (Color){255, 220, 150, 255} : (Color){30, 30, 50, 255};
+            DrawRectangle((int)wx, (int)wy, 20, 30, win_color);
             DrawRectangleLines((int)wx, (int)wy, 20, 30, DARKGRAY);
         }
         
@@ -391,7 +391,7 @@ void DrawScene() {
     }
     
     // Dessiner les lampadaires JIRAMA
-    for (int i = 0; i < lightCount; i++) {
+    for (int i = 0; i < light_count; i++) {
         if (lights[i].type == LIGHT_TYPE_STREET) {
             float x = lights[i].position.x;
             float y = lights[i].position.y;
@@ -406,7 +406,7 @@ void DrawScene() {
     }
     
     // Dessiner les voitures
-    for (int i = 0; i < carCount; i++) {
+    for (int i = 0; i < car_count; i++) {
         Car* c = &cars[i];
         
         // Corps
@@ -414,7 +414,7 @@ void DrawScene() {
             (Rectangle){c->position.x, c->position.y, 60, 30},
             (Vector2){30, 15},
             c->rotation,
-            c->bodyColor
+            c->body_color
         );
         
         // Toit
@@ -427,35 +427,35 @@ void DrawScene() {
         
         // Mise à jour position phares
         float rad = c->rotation * DEG2RAD;
-        float cosR = cosf(rad);
-        float sinR = sinf(rad);
+        float cos_r = cosf(rad);
+        float sin_r = sinf(rad);
         
         // Phares avant
         for (int j = 0; j < 2; j++) {
-            int lid = c->headlightIndices[j];
+            int lid = c->head_light_indices[j];
             if (lid >= 0) {
-                float offsetY = (j == 0) ? -10 : 10;
-                lights[lid].position.x = c->position.x + (-25 * cosR - offsetY * sinR);
-                lights[lid].position.y = c->position.y + (-25 * sinR + offsetY * cosR);
-                lights[lid].direction = (Vector2){-cosR, -sinR};
+                float offset_y = (j == 0) ? -10 : 10;
+                lights[lid].position.x = c->position.x + (-25 * cos_r - offset_y * sin_r);
+                lights[lid].position.y = c->position.y + (-25 * sin_r + offset_y * cos_r);
+                lights[lid].direction = (Vector2){-cos_r, -sin_r};
                 lights[lid].angle = c->rotation;
             }
         }
         
         // Feux arrière
         for (int j = 0; j < 2; j++) {
-            int lid = c->taillightIndices[j];
+            int lid = c->tail_light_indices[j];
             if (lid >= 0) {
-                float offsetY = (j == 0) ? -10 : 10;
-                lights[lid].position.x = c->position.x + (25 * cosR - offsetY * sinR);
-                lights[lid].position.y = c->position.y + (25 * sinR + offsetY * cosR);
+                float offset_y = (j == 0) ? -10 : 10;
+                lights[lid].position.x = c->position.x + (25 * cos_r - offset_y * sin_r);
+                lights[lid].position.y = c->position.y + (25 * sin_r + offset_y * cos_r);
             }
         }
     }
     
     // Dessiner les effets de lumière (additive blending)
     BeginBlendMode(BLEND_ADDITIVE);
-    for (int i = 0; i < lightCount; i++) {
+    for (int i = 0; i < light_count; i++) {
         DrawLightEffect(&lights[i]);
     }
     EndBlendMode();
@@ -468,28 +468,28 @@ void DrawScene() {
     DrawText("[N] Jour/Nuit", 20, 70, 10, GRAY);
     
     // Stats
-    int activeLights = 0;
-    float totalPower = 0;
-    for (int i = 0; i < lightCount; i++) {
+    int active_lights = 0;
+    float total_power = 0;
+    for (int i = 0; i < light_count; i++) {
         if (lights[i].intensity > 0) {
-            activeLights++;
-            totalPower += lights[i].powerConsumption * lights[i].intensity;
+            active_lights++;
+            total_power += lights[i].power_consumption * lights[i].intensity;
         }
     }
     
-    DrawText(TextFormat("Lumières actives: %d/%d", activeLights, lightCount), 20, 90, 12, GREEN);
-    DrawText(TextFormat("Conso: %.0f W", totalPower), 20, 105, 12, YELLOW);
+    DrawText(TextFormat("Lumières actives: %d/%d", active_lights, light_count), 20, 90, 12, GREEN);
+    DrawText(TextFormat("Conso: %.0f W", total_power), 20, 105, 12, YELLOW);
     
-    if (jiramaPowerOutage) {
+    if (jirama_power_outage) {
         DrawText("COUPURE JIRAMA!", 20, 125, 14, RED);
     }
 }
 
 int main(void) {
-    const int screenWidth = 1200;
-    const int screenHeight = 800;
+    const int screen_width = 1200;
+    const int screen_height = 800;
     
-    InitWindow(screenWidth, screenHeight, "Gestion Lumières Ambiantes - JIRAMA & Co");
+    InitWindow(screen_width, screen_height, "Gestion Lumières Ambiantes - JIRAMA & Co");
     SetTargetFPS(60);
     
     // Créer la scène
@@ -509,84 +509,84 @@ int main(void) {
     CreateCar(800, 650, RED);
     
     // Lampe torche joueur (contrôlée par souris)
-    int flashlight = CreateLight((Vector2){0, 0}, LIGHT_TYPE_FLASHLIGHT, WHITE, 100, 0.9f);
-    lights[flashlight].isDirectional = true;
-    lights[flashlight].coneAngle = 25.0f;
+    int flash_light = CreateLight((Vector2){0, 0}, LIGHT_TYPE_FLASHLIGHT, WHITE, 100, 0.9f);
+    lights[flash_light].is_directional = true;
+    lights[flash_light].cone_angle = 25.0f;
     
-    int selectedType = 0;
+    int selected_type = 0;
     
     while (!WindowShouldClose()) {
         float dt = GetFrameTime();
         
         // Contrôles
-        if (IsKeyPressed(KEY_ONE)) selectedType = 0;
-        if (IsKeyPressed(KEY_TWO)) selectedType = 1;
-        if (IsKeyPressed(KEY_THREE)) selectedType = 2;
-        if (IsKeyPressed(KEY_FOUR)) selectedType = 3;
-        if (IsKeyPressed(KEY_FIVE)) selectedType = 4;
-        if (IsKeyPressed(KEY_SIX)) selectedType = 5;
+        if (IsKeyPressed(KEY_ONE)) selected_type = 0;
+        if (IsKeyPressed(KEY_TWO)) selected_type = 1;
+        if (IsKeyPressed(KEY_THREE)) selected_type = 2;
+        if (IsKeyPressed(KEY_FOUR)) selected_type = 3;
+        if (IsKeyPressed(KEY_FIVE)) selected_type = 4;
+        if (IsKeyPressed(KEY_SIX)) selected_type = 5;
         
         // Mettre à jour lampe torche souris
-        lights[flashlight].position = GetMousePosition();
-        Vector2 mouseDelta = GetMouseDelta();
-        if (Vector2Length(mouseDelta) > 0.1f) {
-            lights[flashlight].direction = Vector2Normalize(mouseDelta);
-            lights[flashlight].angle = atan2f(mouseDelta.y, mouseDelta.x) * RAD2DEG;
+        lights[flash_light].position = GetMousePosition();
+        Vector2 mouse_delta = GetMouseDelta();
+        if (Vector2Length(mouse_delta) > 0.1f) {
+            lights[flash_light].direction = Vector2Normalize(mouse_delta);
+            lights[flash_light].angle = atan2f(mouse_delta.y, mouse_delta.x) * RAD2DEG;
         }
         
         // Actions sur lumières sélectionnées
         if (IsKeyPressed(KEY_O)) {
-            for (int i = 0; i < lightCount; i++) {
-                if (lights[i].type == selectedType) {
+            for (int i = 0; i < light_count; i++) {
+                if (lights[i].type == selected_type) {
                     lights[i].state = (lights[i].state == STATE_OFF) ? STATE_ON : STATE_OFF;
                 }
             }
         }
         
         if (IsKeyPressed(KEY_E)) {
-            for (int i = 0; i < lightCount; i++) {
-                if (lights[i].type == selectedType) {
-                    lights[i].isEcoMode = !lights[i].isEcoMode;
+            for (int i = 0; i < light_count; i++) {
+                if (lights[i].type == selected_type) {
+                    lights[i].is_eco_mode = !lights[i].is_eco_mode;
                 }
             }
         }
         
         if (IsKeyPressed(KEY_F)) {
-            for (int i = 0; i < lightCount; i++) {
-                if (lights[i].type == selectedType) {
+            for (int i = 0; i < light_count; i++) {
+                if (lights[i].type == selected_type) {
                     lights[i].state = STATE_FLICKERING;
                 }
             }
         }
         
         if (IsKeyPressed(KEY_P)) {
-            for (int i = 0; i < lightCount; i++) {
-                if (lights[i].type == selectedType) {
+            for (int i = 0; i < light_count; i++) {
+                if (lights[i].type == selected_type) {
                     lights[i].state = STATE_PULSING;
                 }
             }
         }
         
         if (IsKeyPressed(KEY_R)) {
-            for (int i = 0; i < lightCount; i++) {
-                if (lights[i].type == selectedType) {
+            for (int i = 0; i < light_count; i++) {
+                if (lights[i].type == selected_type) {
                     lights[i].state = STATE_EMERGENCY;
                 }
             }
         }
         
         if (IsKeyPressed(KEY_SPACE)) {
-            jiramaPowerOutage = !jiramaPowerOutage;
-            if (jiramaPowerOutage) powerOutageTimer = 10;
+            jirama_power_outage = !jirama_power_outage;
+            if (jirama_power_outage) power_outage_timer = 10;
         }
         
         if (IsKeyPressed(KEY_N)) {
-            isNight = !isNight;
+            is_night = !is_night;
         }
         
      // === Déplacement automatique horizontal de la voiture 0 ===
-float carSpeed = 150.0f; // pixels par seconde
-cars[0].position.x += carSpeed * dt; // avancer vers la droite
+float car_speed = 150.0f; // pixels par seconde
+cars[0].position.x += car_speed * dt; // avancer vers la droite
 
 // Si elle dépasse le bord droit, revenir à gauche
 if (cars[0].position.x > GetScreenWidth() + 30) {

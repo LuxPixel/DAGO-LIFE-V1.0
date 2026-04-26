@@ -172,17 +172,11 @@ static void InitRain(t_weather *w)
 
 static void UpdateRain(t_weather *w, float dt)
 {
-<<<<<<< HEAD
-	int i;
-	int sw;
-	int sh;
-=======
 	int				i;
 	int				sw;
 	int				sh;
 	static double	time_since_begin;
 	double			actual;
->>>>>>> 4a36bf694585eee3cf610ef744e9b8871ceafb44
 
 	i = 0;
 	sw = GetScreenWidth();

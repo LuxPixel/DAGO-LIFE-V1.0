@@ -27,4 +27,13 @@ typedef struct s_settings
 void LoadSettings(t_settings *settings);
 void SaveSettings(t_settings *settings);
 
+void DrawSettingsMenu(const t_theme *theme,
+                      const t_settings *settings,
+                      bool is_redefining_left,
+                      bool is_redefining_right);
+void UpdateSettingsMenu(t_settings *settings,
+                        bool *is_redefining_left,
+                        bool *is_redefining_right,
+                        bool *running);
+
 #endif // !SETTINGS_H

@@ -1,6 +1,6 @@
 #include "../../includes/dlf.h"
 
-void	InitInventoryUI(t_inventory *inv)
+void InitInventoryUI(t_inventory *inv)
 {
 	if (FileExists("assets/images/inventory.png"))
 		inv->slot_texture = LoadTexture("assets/images/inventory.png");
@@ -8,21 +8,21 @@ void	InitInventoryUI(t_inventory *inv)
 		inv->slot_texture = (Texture2D){0};
 }
 
-void	UpdateInventoryUI(t_inventory *inv)
+void UpdateInventoryUI(t_inventory *inv)
 {
 	if (IsKeyPressed(KEY_I))
 		inv->ui_open = !inv->ui_open;
 }
 
-static void	DrawSlotGrid(t_inventory *inv, int start_x, int start_y)
+static void DrawSlotGrid(t_inventory *inv, int start_x, int start_y)
 {
-	int			slot_size;
-	int			padding;
-	int			cols;
-	int			i;
-	int			x;
-	int			y;
-	t_inv_item	*item;
+	int slot_size;
+	int padding;
+	int cols;
+	int i;
+	int x;
+	int y;
+	t_inv_item *item;
 
 	slot_size = 64;
 	padding = 5;
@@ -34,12 +34,12 @@ static void	DrawSlotGrid(t_inventory *inv, int start_x, int start_y)
 		y = start_y + (i / cols) * (slot_size + padding);
 		if (inv->slot_texture.id > 0)
 			DrawTextureEx(inv->slot_texture, (Vector2){x, y}, 0,
-				(float)slot_size / inv->slot_texture.width, RAYWHITE);
+						  (float)slot_size / inv->slot_texture.width, RAYWHITE);
 		else
 			DrawRectangle(x, y, slot_size, slot_size,
-				(Color){60, 60, 60, 200});
+						  (Color){60, 60, 60, 200});
 		DrawRectangleLinesEx((Rectangle){x, y, slot_size, slot_size},
-			1, (Color){100, 100, 100, 255});
+							 1, (Color){100, 100, 100, 255});
 		i++;
 	}
 	item = inv->items;
@@ -51,9 +51,9 @@ static void	DrawSlotGrid(t_inventory *inv, int start_x, int start_y)
 		if (item->image.id > 0)
 		{
 			DrawTextureEx(item->image,
-				(Vector2){x + (slot_size - item->image.width) / 2,
-				y + (slot_size - item->image.height) / 2},
-				0, 1.0f, RAYWHITE);
+						  (Vector2){x + (slot_size - item->image.width) / 2,
+									y + (slot_size - item->image.height) / 2},
+						  0, 1.0f, RAYWHITE);
 		}
 		else
 		{
@@ -61,23 +61,23 @@ static void	DrawSlotGrid(t_inventory *inv, int start_x, int start_y)
 		}
 		if (item->quantite > 1)
 			DrawText(TextFormat("x%d", item->quantite),
-				x + slot_size - 25, y + slot_size - 14, 12, YELLOW);
+					 x + slot_size - 25, y + slot_size - 14, 12, YELLOW);
 		item = item->next;
 		i++;
 	}
 }
 
-void	DrawInventoryUI(t_inventory *inv)
+void DrawInventoryUI(t_inventory *inv)
 {
-	int	sw;
-	int	sh;
-	int	panel_w;
-	int	panel_h;
-	int	px;
-	int	py;
+	int sw;
+	int sh;
+	int panel_w;
+	int panel_h;
+	int px;
+	int py;
 
 	if (!inv->ui_open)
-		return ;
+		return;
 	sw = GetScreenWidth();
 	sh = GetScreenHeight();
 	panel_w = 370;
@@ -86,19 +86,18 @@ void	DrawInventoryUI(t_inventory *inv)
 	py = (sh - panel_h) / 2;
 	DrawRectangle(0, 0, sw, sh, (Color){0, 0, 0, 120});
 	DrawRectangleRounded((Rectangle){px, py, panel_w, panel_h},
-		0.05f, 8, (Color){40, 40, 50, 230});
+						 0.05f, 8, (Color){40, 40, 50, 230});
 	DrawRectangleRoundedLinesEx((Rectangle){px, py, panel_w, panel_h},
-		0.05f, 8, 2, GOLD);
-	DrawText("INVENTAIRE", px + panel_w / 2
-		- MeasureText("INVENTAIRE", 24) / 2, py + 10, 24, GOLD);
+								0.05f, 8, 2, GOLD);
+	DrawText("INVENTAIRE", px + panel_w / 2 - MeasureText("INVENTAIRE", 24) / 2, py + 10, 24, GOLD);
 	DrawText(TextFormat("Objets: %d/%d", inv->nb_items, inv->capacity),
-		px + 15, py + 40, 16, LIGHTGRAY);
+			 px + 15, py + 40, 16, LIGHTGRAY);
 	DrawSlotGrid(inv, px + 15, py + 65);
 	DrawText("[I] Fermer", px + panel_w - 100, py + panel_h - 20,
-		12, GRAY);
+			 12, GRAY);
 }
 
-void	UnloadInventoryUI(t_inventory *inv)
+void UnloadInventoryUI(t_inventory *inv)
 {
 	if (inv->slot_texture.id > 0)
 		UnloadTexture(inv->slot_texture);

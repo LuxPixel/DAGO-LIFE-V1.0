@@ -3,11 +3,11 @@
 void InitPlayer(t_player *p, int screen_width, int screen_height)
 {
     p->position = (Vector2){screen_width / 2, screen_height * 0.75};
-	p->state = IDLE;
-	p->speed = 200;
-	p->direction = 1;
-	p->anim_timer = 0;
-	p->anim_period = 0.15f;
+    p->state = IDLE;
+    p->speed = 200;
+    p->direction = 1;
+    p->anim_timer = 0;
+    p->anim_period = 0.15f;
 }
 
 void DrawPlayer(t_player p)
@@ -18,26 +18,40 @@ void DrawPlayer(t_player p)
     DrawRectangle(p.position.x - base_width / 2, p.position.y - base_height / 2, base_width, base_height, RED);
 }
 
-
 void UpdatePlayer(t_player *p, int screen_width, t_settings settings)
 {
     float dt = GetFrameTime();
     bool moving = false;
 
     // Utilisation des touches personnalisées (Using custom keys)
-    if (IsKeyDown(settings.right_touch)) { p->position.x += p->speed * dt; p->direction = 1; moving = true; }
-    if (IsKeyDown(settings.left_touch))  { p->position.x -= p->speed * dt; p->direction = -1; moving = true; }
+    if (IsKeyDown(settings.right_touch))
+    {
+        p->position.x += p->speed * dt;
+        p->direction = 1;
+        moving = true;
+    }
+    if (IsKeyDown(settings.left_touch))
+    {
+        p->position.x -= p->speed * dt;
+        p->direction = -1;
+        moving = true;
+    }
 
     // Etat
-    if (moving) {
+    if (moving)
+    {
         p->state = WALK;
         p->anim_timer += dt;
-    } else {
+    }
+    else
+    {
         p->state = IDLE;
         p->anim_timer = 0;
     }
 
     // Limite écran
-    if (p->position.x < 15) p->position.x = 15;
-    if (p->position.x > screen_width - 15) p->position.x = screen_width - 15;
+    if (p->position.x < 15)
+        p->position.x = 15;
+    if (p->position.x > screen_width - 15)
+        p->position.x = screen_width - 15;
 }

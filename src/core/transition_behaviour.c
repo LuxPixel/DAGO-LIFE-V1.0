@@ -1,11 +1,11 @@
 #include "../../includes/dlf.h"
 
-bool	AlphaFadingValue(float min, float max, float dt, float factor, float *alpha)
+bool AlphaFadingValue(float min, float max, float dt, float factor, float *alpha)
 {
-	static float	time = -PI / 2;
-	static bool	passed_to_max = false;
-	float		oscillation;
-	float		normalized;
+	static float time = -PI / 2;
+	static bool passed_to_max = false;
+	float oscillation;
+	float normalized;
 
 	if (dt > 0.1f)
 		dt = 0.02f;

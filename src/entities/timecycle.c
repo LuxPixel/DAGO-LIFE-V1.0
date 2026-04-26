@@ -12,7 +12,7 @@ void InitTimeCycle(t_time *times, /*t_sky *sky,*/ t_sun *sun, int screen_width, 
 	times->hours = atoi(times->h);
 	times->time = times->hours + ((float)times->minutes / 60) + ((float)times->secondes / 3600);
 
-	//sky->value = 1.0f - fabsf((times->time - 12.0f) / 12.0f);
+	// sky->value = 1.0f - fabsf((times->time - 12.0f) / 12.0f);
 
 	sun->radius = (screen_width * 0.70f) > (screen_height * 0.90f) ? screen_height * 0.90f : screen_width * 0.70f;
 	sun->center = (Vector2){screen_width / 2, screen_height};
@@ -51,27 +51,27 @@ void UpdateSky(t_time *time, t_sky *sky)
 
 void DrawTime(t_time time)
 {
-    	const int fontSize = 30;
-        const char *timeText = TextFormat("%02d:%02d", time.hours, time.minutes);
+	const int fontSize = 30;
+	const char *timeText = TextFormat("%02d:%02d", time.hours, time.minutes);
 	int textWidth = MeasureText(timeText, fontSize);
 	int padding = 10;
 	int boxWidth = textWidth + 2 * padding;
 	int boxHeight = fontSize + 10;
-			    
-	int posX = 10; // Marge à gauche
+
+	int posX = 10;								   // Marge à gauche
 	int posY = GetScreenHeight() - boxHeight - 10; // Marge en bas				   //
-	
+
 	// Rectangle de fond légèrement transparent pour meilleure lisibilité
 	DrawRectangleRec((Rectangle){posX, posY, boxWidth, boxHeight}, (Color){0, 0, 0, 150});
-	
+
 	// Bordure du rectangle
-        DrawRectangleLinesEx((Rectangle){posX, posY, boxWidth, boxHeight}, 2.0f, RAYWHITE);
-			
+	DrawRectangleLinesEx((Rectangle){posX, posY, boxWidth, boxHeight}, 2.0f, RAYWHITE);
+
 	// Texte centré dans le rectangle
-	DrawText(timeText, posX + (boxWidth - textWidth)/2, posY + 5, fontSize, RAYWHITE);
+	DrawText(timeText, posX + (boxWidth - textWidth) / 2, posY + 5, fontSize, RAYWHITE);
 }
 
-void DrawSky(t_time time/*, t_sky sky*/)
+void DrawSky(t_time time /*, t_sky sky*/)
 {
 	Color sky_top, sky_bottom;
 
@@ -89,29 +89,28 @@ void DrawSky(t_time time/*, t_sky sky*/)
 	else // DUSK TO NIGHT
 	{
 		float dusk_factor = (time.time - 18.0f) / 6.0f;
-		sky_top = ColorFromHSV(10, 0.8f, 0.3f + 0.4f * (1.0f - dusk_factor));   // warm orange to dark
+		sky_top = ColorFromHSV(10, 0.8f, 0.3f + 0.4f * (1.0f - dusk_factor)); // warm orange to dark
 		sky_bottom = ColorFromHSV(20, 0.9f, 0.2f + 0.5f * (1.0f - dusk_factor));
 	}
 
 	DrawRectangleGradientV(0, 0, GetScreenWidth(), GetScreenHeight(), sky_top, sky_bottom);
 }
 
-void	UpdateSun(t_sun *sun, t_time time, int screen_width, int screen_height)
+void UpdateSun(t_sun *sun, t_time time, int screen_width, int screen_height)
 {
-    float a = atanf((screen_height / 2) / (screen_width / 2));
-    float angle_start = -PI + a;
-    float angle_end = -(2 * PI) - a;
+	float a = atanf((screen_height / 2) / (screen_width / 2));
+	float angle_start = -PI + a;
+	float angle_end = -(2 * PI) - a;
 
-    float t = time.time / 24.0f;
-    sun->angle = angle_start + t * (angle_end - angle_start);
+	float t = time.time / 24.0f;
+	sun->angle = angle_start + t * (angle_end - angle_start);
 }
 
 void DrawSun(t_sun sun)
 {
-	Vector2 sun_pos = {	
-        	sun.center.x + sun.radius * cosf(sun.angle),
-        	sun.center.y - sun.radius * sinf(sun.angle)
-	};
+	Vector2 sun_pos = {
+		sun.center.x + sun.radius * cosf(sun.angle),
+		sun.center.y - sun.radius * sinf(sun.angle)};
 
 	const int glow_layers = 5;
 	const float max_radius = 60.0f;

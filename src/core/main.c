@@ -1,6 +1,4 @@
 #include "../../includes/dlf.h"
-#include <raylib.h>
-#include <stdio.h>
 
 static void DrawRoad(Texture2D road, int screen_height, int screen_width)
 {
@@ -37,7 +35,6 @@ int main(void)
 	int clicked;
 	int choice;
 
-
 	LoadSettings(&settings);
 
 	int screen_width = resolutions[settings.resolution_id].width;
@@ -63,7 +60,7 @@ int main(void)
 	{
 		InitWindow(screen_width, screen_height, "DAGO LIFE");
 	}
-	InitTimeCycle(&time /*, &sky*/, &sun, screen_width, screen_height);
+	InitTimeCycle(&time, &sun, screen_width, screen_height);
 	LoadResources(&res);
 	LoadData(&data);
 	InitPlayer(&player, screen_width, screen_height);
@@ -135,7 +132,6 @@ int main(void)
 			break;
 		case GAME_SCREEN:
 			UpdateTime(&time, dt);
-			// UpdateSky(&time, &sky);
 			UpdateSun(&sun, time, screen_width, screen_height);
 			UpdatePlayer(&player, screen_width, settings);
 

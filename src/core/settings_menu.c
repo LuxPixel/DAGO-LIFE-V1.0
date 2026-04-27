@@ -2,15 +2,17 @@
 
 void InitSettingsMenu(t_settings_menu *menu)
 {
-	// On initialise le thème – utilise la police passée en paramètre
-	menu->theme.font = GetFontDefault();
-	menu->theme.bg = (Color){20, 20, 30, 255};
-	menu->theme.panel = (Color){40, 40, 60, 255};
-	menu->theme.button = (Color){60, 60, 100, 255};
-	menu->theme.text = RAYWHITE;
-	menu->is_redefining_left = false;
-	menu->is_redefining_right = false;
-	menu->exit_requested = false;
+    menu->theme.font = GetFontDefault();
+    menu->theme.bg = (Color){20, 20, 30, 255};
+    menu->theme.panel = (Color){40, 40, 60, 230};
+    menu->theme.button = (Color){200, 0, 0, 255};         // rouge
+    menu->theme.button_hover = (Color){255, 60, 60, 255}; // rouge clair
+    menu->theme.text = RAYWHITE;
+    menu->theme.accent = (Color){0, 200, 100, 255};       // vert
+    menu->theme.shadow = (Color){0, 0, 0, 80};
+    menu->is_redefining_left = false;
+    menu->is_redefining_right = false;
+    menu->exit_requested = false;
 }
 
 void UpdateSettingsMenu(t_settings_menu *menu, t_settings *settings)
@@ -65,29 +67,27 @@ void UpdateSettingsMenu(t_settings_menu *menu, t_settings *settings)
 	// Redéfinition des touches
 	Rectangle left_touch_rec = {panel_x + 260, panel_y + 286, 200, 34};
 	Rectangle right_touch_rec = {panel_x + 260, panel_y + 336, 200, 34};
-	bool is_redefining_left = false;
-	bool is_redefining_right = false;
 	if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && CheckCollisionPointRec(mouse_pos, left_touch_rec))
-		is_redefining_left = true;
+		menu->is_redefining_left = true;
 	if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && CheckCollisionPointRec(mouse_pos, right_touch_rec))
-		is_redefining_right = true;
+		menu->is_redefining_right = true;
 
-	if (is_redefining_left)
+	if (menu->is_redefining_left)
 	{
 		int k = GetKeyPressed();
 		if (k != 0)
 		{
 			settings->left_touch = k;
-			is_redefining_left = false;
+			menu->is_redefining_left = false;
 		}
 	}
-	if (is_redefining_right)
+	if (menu->is_redefining_right)
 	{
 		int k = GetKeyPressed();
 		if (k != 0)
 		{
 			settings->right_touch = k;
-			is_redefining_right = false;
+			menu->is_redefining_right = false;
 		}
 	}
 
@@ -161,22 +161,22 @@ void DrawSettingsMenu(const t_settings_menu *menu, const t_settings *settings)
 	// Touche gauche
 	DrawTextEx(menu->theme.font, "Touche 'Gauche' :", (Vector2){panel_x + 40, panel_y + 290}, 22, 1, menu->theme.text);
 	Rectangle left_touch_rec = {panel_x + 260, panel_y + 286, 200, 34};
-	DrawRectangleRounded(left_touch_rec, 0.08f, 4, Fade(menu->theme.button, /*is_redefining_left ? 1.0f :*/ 0.6f));
+	DrawRectangleRounded(left_touch_rec, 0.08f, 4, Fade(menu->theme.button, menu->is_redefining_left ? 1.0f : 0.6f));
 	DrawTextEx(menu->theme.font, CheckKeyName(settings->left_touch),
 			   (Vector2){left_touch_rec.x + 10, left_touch_rec.y + 4}, 22, 1, menu->theme.text);
-	// if (is_redefining_left)
-	// 	DrawTextEx(menu->theme.font, "Appuyez sur une touche...",
-	// 			   (Vector2){left_touch_rec.x + left_touch_rec.width + 5, left_touch_rec.y + 4}, 20, 1, menu->theme.text);
+	if (menu->is_redefining_left)
+		DrawTextEx(menu->theme.font, "Appuyez sur une touche...",
+				   (Vector2){left_touch_rec.x + left_touch_rec.width + 5, left_touch_rec.y + 4}, 20, 1, menu->theme.text);
 
 	// Touche droite
 	DrawTextEx(menu->theme.font, "Touche 'Droite' :", (Vector2){panel_x + 40, panel_y + 340}, 22, 1, menu->theme.text);
 	Rectangle right_touch_rec = {panel_x + 260, panel_y + 336, 200, 34};
-	DrawRectangleRounded(right_touch_rec, 0.08f, 4, Fade(menu->theme.button, /*is_redefining_right ? 1.0f : */0.6f));
+	DrawRectangleRounded(right_touch_rec, 0.08f, 4, Fade(menu->theme.button, menu->is_redefining_right ? 1.0f : 0.6f));
 	DrawTextEx(menu->theme.font, CheckKeyName(settings->right_touch),
 			   (Vector2){right_touch_rec.x + 10, right_touch_rec.y + 4}, 22, 1, menu->theme.text);
-	// if (is_redefining_right)
-	// 	DrawTextEx(menu->theme.font, "Appuyez sur une touche...",
-	// 			   (Vector2){right_touch_rec.x + right_touch_rec.width + 5, right_touch_rec.y + 4}, 20, 1, menu->theme.text);
+	if (menu->is_redefining_right)
+		DrawTextEx(menu->theme.font, "Appuyez sur une touche...",
+				   (Vector2){right_touch_rec.x + right_touch_rec.width + 5, right_touch_rec.y + 4}, 20, 1, menu->theme.text);
 
 	// Boutons Appliquer / Quitter
 	Rectangle apply_button = {panel_x + panel_w - 320, panel_y + panel_h - 80, 140, 50};

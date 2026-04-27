@@ -168,7 +168,6 @@ int main(void)
 			// Possibilité de sauvegarder et sortir
 			if (settings_menu.exit_requested)
 			{
-				SaveSettings(&settings); // sauvegarde les changements
 				// Appliquer éventuellement la résolution, plein écran...
 				if (settings.is_fullscreen)
 				{

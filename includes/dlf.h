@@ -4,6 +4,7 @@
 #include "raylib.h"
 #include "dlf_struct.h"
 #include "settings.h"
+#include "settings_menu.h"
 #include "timecycle.h"
 #include <math.h>
 #include <stdio.h>

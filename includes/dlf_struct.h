@@ -15,6 +15,7 @@ typedef enum
 	LOGO_SCREEN,
 	INTRO,
 	GAME_SCREEN,
+	SETTINGS_SCREEN,
 	GAME_OVER_MENU
 } GameState;
 
@@ -162,5 +163,26 @@ typedef struct s_shop_panel
 	t_panel_btn *buttons;
 	Rectangle bg_rect;
 } t_shop_panel;
+
+typedef struct s_themes
+{
+    Color bg;
+    Color panel;
+    Color button;
+    Color button_hover;
+    Color text;
+    Color accent;
+    Color shadow;
+    Font font;
+} t_themes;
+
+typedef struct s_settings
+{
+    int resolution_id;
+    bool is_fullscreen;
+    float volume;
+    int left_touch;
+    int right_touch;
+} t_settings;
 
 #endif

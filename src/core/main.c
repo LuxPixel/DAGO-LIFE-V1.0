@@ -34,6 +34,7 @@ int main(void)
 	float dt;
 	int clicked;
 	int choice;
+	t_settings_menu settings_menu;
 
 	LoadSettings(&settings);
 
@@ -155,6 +156,30 @@ int main(void)
 
 			if (IsKeyPressed(KEY_Q))
 				res.current_state = GAME_OVER_MENU;
+			if (IsKeyPressed(KEY_P))
+			{
+				InitSettingsMenu(&settings_menu);
+				res.current_state = SETTINGS_SCREEN;
+			}
+			break;
+		case SETTINGS_SCREEN:
+			UpdateSettingsMenu(&settings_menu, &settings);
+
+			// Possibilité de sauvegarder et sortir
+			if (settings_menu.exit_requested)
+			{
+				SaveSettings(&settings); // sauvegarde les changements
+				// Appliquer éventuellement la résolution, plein écran...
+				if (settings.is_fullscreen)
+				{
+					// code pour passer en plein écran (ou proposer de redémarrer)
+				}
+				else
+				{
+					// fenêtré
+				}
+				res.current_state = GAME_SCREEN; // on retourne au jeu
+			}
 			break;
 		case GAME_OVER_MENU:
 			ChangeSelect(mouse_pos, buttons, 2, &selected_button);
@@ -244,6 +269,10 @@ int main(void)
 				DrawText(buttons[i].text, buttons[i].rect.x + 40,
 						 buttons[i].rect.y + 15, 20, WHITE);
 			}
+		}
+		else if (res.current_state == SETTINGS_SCREEN)
+		{
+			DrawSettingsMenu(&settings_menu, &settings);
 		}
 		for (int i = 0; i < screen_height; i += 2)
 		{

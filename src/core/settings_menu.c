@@ -2,17 +2,17 @@
 
 void InitSettingsMenu(t_settings_menu *menu)
 {
-    menu->theme.font = GetFontDefault();
-    menu->theme.bg = (Color){20, 20, 30, 255};
-    menu->theme.panel = (Color){40, 40, 60, 230};
-    menu->theme.button = (Color){200, 0, 0, 255};         // rouge
-    menu->theme.button_hover = (Color){255, 60, 60, 255}; // rouge clair
-    menu->theme.text = RAYWHITE;
-    menu->theme.accent = (Color){0, 200, 100, 255};       // vert
-    menu->theme.shadow = (Color){0, 0, 0, 80};
-    menu->is_redefining_left = false;
-    menu->is_redefining_right = false;
-    menu->exit_requested = false;
+	menu->theme.font = GetFontDefault();
+	menu->theme.bg = (Color){20, 20, 30, 255};
+	menu->theme.panel = (Color){40, 40, 60, 230};
+	menu->theme.button = (Color){200, 0, 0, 255};		  // rouge
+	menu->theme.button_hover = (Color){255, 60, 60, 255}; // rouge clair
+	menu->theme.text = RAYWHITE;
+	menu->theme.accent = (Color){0, 200, 100, 255}; // vert
+	menu->theme.shadow = (Color){0, 0, 0, 80};
+	menu->is_redefining_left = false;
+	menu->is_redefining_right = false;
+	menu->exit_requested = false;
 }
 
 void UpdateSettingsMenu(t_settings_menu *menu, t_settings *settings)
@@ -98,7 +98,20 @@ void UpdateSettingsMenu(t_settings_menu *menu, t_settings *settings)
 	{
 		if (CheckCollisionPointRec(mouse_pos, apply_button))
 		{
-			SaveSettings(settings); // sauvegarde
+			SaveSettings(settings);
+			const t_resolution *res = &resolutions[settings->resolution_id];
+			SetWindowSize(res->width, res->height);
+			if (settings->is_fullscreen)
+			{
+				if (!IsWindowFullscreen())
+					ToggleFullscreen();
+			}
+			else
+			{
+				if (IsWindowFullscreen())
+					ToggleFullscreen();
+			}
+			SetMasterVolume(settings->volume);
 		}
 		else if (CheckCollisionPointRec(mouse_pos, quit_button))
 		{

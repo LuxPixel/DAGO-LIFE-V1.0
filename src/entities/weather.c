@@ -1,13 +1,11 @@
 #include "../../includes/dlf.h"
-#include <raylib.h>
-#include <stdio.h>
 
-// FOG 
-static void	InitFogLayer(t_cloud *n, int nb, float v_min, float v_max)
+// FOG
+static void InitFogLayer(t_cloud *n, int nb, float v_min, float v_max)
 {
-	int	i;
-	int	w;
-	int	h;
+	int i;
+	int w;
+	int h;
 
 	w = GetScreenWidth();
 	h = GetScreenHeight();
@@ -15,20 +13,21 @@ static void	InitFogLayer(t_cloud *n, int nb, float v_min, float v_max)
 	while (i < nb)
 	{
 		n[i].pos = (Vector2){GetRandomValue(0, w),
-			GetRandomValue(0, h * 0.4f)};
+							 GetRandomValue(0, h * 0.4f)};
 		n[i].size = (float)GetRandomValue(20, 70);
 		n[i].speed_x = ((float)GetRandomValue((int)(v_min * 100),
-					(int)(v_max * 100))) / 100.0f;
+											  (int)(v_max * 100))) /
+					   100.0f;
 		n[i].speed_y = ((float)GetRandomValue(-1, 1)) / 50.0f;
 		i++;
 	}
 }
 
-static void	UpdateFogLayer(t_cloud *n, int nb)
+static void UpdateFogLayer(t_cloud *n, int nb)
 {
-	int	i;
-	int	w;
-	int	h;
+	int i;
+	int w;
+	int h;
 
 	w = GetScreenWidth();
 	h = GetScreenHeight();
@@ -37,12 +36,12 @@ static void	UpdateFogLayer(t_cloud *n, int nb)
 	{
 		n[i].pos.x += n[i].speed_x;
 		n[i].pos.y += n[i].speed_y;
-		
+
 		if (n[i].pos.x > w + 60)
 			n[i].pos.x = -60;
 		if (n[i].pos.x < -60)
 			n[i].pos.x = w + 60;
-		
+
 		if (n[i].pos.y > h / 2)
 			n[i].pos.y = h / 2;
 		if (n[i].pos.y < 50)
@@ -58,20 +57,20 @@ static void DrawCloud(Vector2 position, float size)
 	Color darkWhite = (Color){220, 220, 220, 255};
 
 	// Base du nuage (parties plus sombres en bas)
-	DrawCircleV((Vector2){position.x, position.y + size*0.1f}, size, darkWhite);
-	DrawCircleV((Vector2){position.x + size*0.8f, position.y - size*0.1f}, size*0.8f, darkWhite);
-	DrawCircleV((Vector2){position.x + size*1.5f, position.y + size*0.1f}, size*0.9f, darkWhite);
-	
+	DrawCircleV((Vector2){position.x, position.y + size * 0.1f}, size, darkWhite);
+	DrawCircleV((Vector2){position.x + size * 0.8f, position.y - size * 0.1f}, size * 0.8f, darkWhite);
+	DrawCircleV((Vector2){position.x + size * 1.5f, position.y + size * 0.1f}, size * 0.9f, darkWhite);
+
 	// Parties supérieurs (plus claires)
-	DrawCircleV((Vector2){position.x - size*0.3f, position.y - size*0.2f}, size*0.7f, lightGray);
-	DrawCircleV((Vector2){position.x + size*0.5f, position.y - size*0.3f}, size*0.8f, white);
-	DrawCircleV((Vector2){position.x + size*1.3f, position.y - size*0.2f}, size*0.7f, lightGray);
-	DrawCircleV((Vector2){position.x + size*1.8f, position.y}, size*0.6f, lightGray);
+	DrawCircleV((Vector2){position.x - size * 0.3f, position.y - size * 0.2f}, size * 0.7f, lightGray);
+	DrawCircleV((Vector2){position.x + size * 0.5f, position.y - size * 0.3f}, size * 0.8f, white);
+	DrawCircleV((Vector2){position.x + size * 1.3f, position.y - size * 0.2f}, size * 0.7f, lightGray);
+	DrawCircleV((Vector2){position.x + size * 1.8f, position.y}, size * 0.6f, lightGray);
 }
 
-static void	DrawFogLayer(t_cloud *n, int nb)
+static void DrawFogLayer(t_cloud *n, int nb)
 {
-	int		i;
+	int i;
 
 	i = 0;
 	while (i < nb)
@@ -81,9 +80,9 @@ static void	DrawFogLayer(t_cloud *n, int nb)
 	}
 }
 
-// SMOKE 
+// SMOKE
 
-static void	DrawSmokeParticle(Vector2 pos, float size, float alpha)
+static void DrawSmokeParticle(Vector2 pos, float size, float alpha)
 {
 	DrawCircleV(pos, size, Fade(WHITE, alpha * 0.4f));
 	DrawCircleV(pos, size * 0.85f, Fade(WHITE, alpha * 0.3f));
@@ -91,9 +90,9 @@ static void	DrawSmokeParticle(Vector2 pos, float size, float alpha)
 	DrawCircleV(pos, size * 0.40f, Fade(WHITE, alpha * 0.1f));
 }
 
-static void	UpdateSmoke(t_weather *w, float dt)
+static void UpdateSmoke(t_weather *w, float dt)
 {
-	int	i;
+	int i;
 
 	(void)dt;
 	i = 0;
@@ -111,7 +110,7 @@ static void	UpdateSmoke(t_weather *w, float dt)
 			w->smoke[i].size = GetRandomValue(6, 13);
 			w->smoke[i].alpha = GetRandomValue(10, 25) / 100.0f;
 			w->smoke[i].wobble = GetRandomValue(0, 260) * DEG2RAD;
-			break ;
+			break;
 		}
 		i++;
 	}
@@ -133,9 +132,9 @@ static void	UpdateSmoke(t_weather *w, float dt)
 	}
 }
 
-static void	DrawSmoke(t_weather *w)
+static void DrawSmoke(t_weather *w)
 {
-	int	i;
+	int i;
 
 	BeginBlendMode(BLEND_ADDITIVE);
 	i = 0;
@@ -143,19 +142,19 @@ static void	DrawSmoke(t_weather *w)
 	{
 		if (w->smoke[i].active)
 			DrawSmokeParticle(w->smoke[i].position,
-				w->smoke[i].size, w->smoke[i].alpha);
+							  w->smoke[i].size, w->smoke[i].alpha);
 		i++;
 	}
 	EndBlendMode();
 }
 
-// RAIN 
+// RAIN
 
-static void	InitRain(t_weather *w)
+static void InitRain(t_weather *w)
 {
-	int	i;
-	int	sw;
-	int	sh;
+	int i;
+	int sw;
+	int sh;
 
 	sw = GetScreenWidth();
 	sh = GetScreenHeight();
@@ -171,7 +170,7 @@ static void	InitRain(t_weather *w)
 	}
 }
 
-static void	UpdateRain(t_weather *w, float dt)
+static void UpdateRain(t_weather *w, float dt)
 {
 	int				i;
 	int				sw;
@@ -200,30 +199,30 @@ static void	UpdateRain(t_weather *w, float dt)
 	}
 }
 
-static void	DrawRain(t_weather *w)
+static void DrawRain(t_weather *w)
 {
-	int	i;
+	int i;
 
 	i = 0;
 	while (i < MAX_RAIN_DROPS)
 	{
 		DrawLine(w->rain[i].pos.x, w->rain[i].pos.y,
-			w->rain[i].pos.x,
-			w->rain[i].pos.y + w->rain[i].length,
-			Fade(BLUE, 0.6f));
+				 w->rain[i].pos.x,
+				 w->rain[i].pos.y + w->rain[i].length,
+				 Fade(BLUE, 0.6f));
 		i++;
 	}
 }
 
-//THUNDER 
+// THUNDER
 
-static void	DrawLightning(int posi, int posj, int k)
+static void DrawLightning(int posi, int posj, int k)
 {
-	int	i;
-	int	j;
-	int	af_i;
-	int	af_j;
-	int	x;
+	int i;
+	int j;
+	int af_i;
+	int af_j;
+	int x;
 
 	i = posi;
 	j = posj;
@@ -232,14 +231,14 @@ static void	DrawLightning(int posi, int posj, int k)
 	{
 		af_i = i + GetRandomValue(-20, 20);
 		af_j = j + 20;
-		DrawLineEx((Vector2){i, j}, (Vector2) {af_i, af_j}, 3, WHITE);
+		DrawLineEx((Vector2){i, j}, (Vector2){af_i, af_j}, 3, WHITE);
 		i = af_i;
 		j = af_j;
 		x += 20;
 	}
 }
 
-static void	UpdateThunder(t_weather *w, float dt)
+static void UpdateThunder(t_weather *w, float dt)
 {
 	w->thunder_timer += dt;
 	if (w->thunder_timer > GetRandomValue(3, 6))
@@ -252,9 +251,9 @@ static void	UpdateThunder(t_weather *w, float dt)
 	}
 }
 
-static void	DrawThunder(t_weather *w)
+static void DrawThunder(t_weather *w)
 {
-	int	sw;
+	int sw;
 
 	sw = GetScreenWidth();
 	if (w->lightning_flash)
@@ -262,14 +261,14 @@ static void	DrawThunder(t_weather *w)
 	if (w->lightning_draw)
 	{
 		DrawLightning(GetRandomValue(100, sw - 100), 0,
-			GetScreenHeight());
+					  GetScreenHeight());
 		w->lightning_draw = false;
 	}
 }
 
-// PUBLIC API 
+// PUBLIC API
 
-void	InitWeather(t_weather *w)
+void InitWeather(t_weather *w)
 {
 	memset(w, 0, sizeof(t_weather));
 	w->fog_active = false;
@@ -277,7 +276,7 @@ void	InitWeather(t_weather *w)
 	w->rain_active = true;
 	w->thunder_active = true;
 	w->smoke_origin = (Vector2){GetScreenWidth() * 0.8f,
-		GetScreenHeight() * 0.65f};
+								GetScreenHeight() * 0.65f};
 	InitFogLayer(w->fog, FOG_CLOUDS_COUNT, 0.1f, 0.3f);
 	InitRain(w);
 	w->thunder_timer = 0;
@@ -289,7 +288,7 @@ void	InitWeather(t_weather *w)
 	}
 }
 
-void	UpdateWeather(t_weather *w, float dt)
+void UpdateWeather(t_weather *w, float dt)
 {
 	if (w->fog_active)
 	{
@@ -303,7 +302,7 @@ void	UpdateWeather(t_weather *w, float dt)
 		UpdateThunder(w, dt);
 }
 
-void	DrawWeather(t_weather *w)
+void DrawWeather(t_weather *w)
 {
 	if (w->rain_active)
 		DrawRain(w);
@@ -317,7 +316,7 @@ void	DrawWeather(t_weather *w)
 		DrawThunder(w);
 }
 
-void	UnloadWeather(t_weather *w)
+void UnloadWeather(t_weather *w)
 {
 	if (w->thunder_sound_loaded)
 		UnloadSound(w->thunder_sound);

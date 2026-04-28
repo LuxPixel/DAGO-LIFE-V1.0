@@ -1,6 +1,6 @@
 #include "../../includes/dlf.h"
 
-void	InitInventory(t_inventory *inv, int capacity)
+void InitInventory(t_inventory *inv, int capacity)
 {
 	inv->items = NULL;
 	inv->nb_items = 0;
@@ -8,9 +8,9 @@ void	InitInventory(t_inventory *inv, int capacity)
 	inv->ui_open = false;
 }
 
-t_inv_item	*NewInvItem(int id, const char *nom, int prix, int qty)
+t_inv_item *NewInvItem(int id, const char *nom, int prix, int qty)
 {
-	t_inv_item	*item;
+	t_inv_item *item;
 
 	item = malloc(sizeof(t_inv_item));
 	if (!item)
@@ -25,17 +25,17 @@ t_inv_item	*NewInvItem(int id, const char *nom, int prix, int qty)
 	return (item);
 }
 
-void	AddInvItem(t_inventory *inv, t_inv_item *item)
+void AddInvItem(t_inventory *inv, t_inv_item *item)
 {
-	t_inv_item	*curr;
+	t_inv_item *curr;
 
 	if (!item)
-		return ;
+		return;
 	if (inv->items == NULL)
 	{
 		inv->items = item;
 		inv->nb_items++;
-		return ;
+		return;
 	}
 	curr = inv->items;
 	while (curr)
@@ -44,10 +44,10 @@ void	AddInvItem(t_inventory *inv, t_inv_item *item)
 		{
 			curr->quantite += item->quantite;
 			free(item);
-			return ;
+			return;
 		}
 		if (curr->next == NULL)
-			break ;
+			break;
 		curr = curr->next;
 	}
 	if (inv->nb_items < inv->capacity)
@@ -59,10 +59,10 @@ void	AddInvItem(t_inventory *inv, t_inv_item *item)
 		free(item);
 }
 
-bool	BuyItem(t_inventory *inv, int *money, int id,
-		const char *nom, int prix, int qty)
+bool BuyItem(t_inventory *inv, int *money, int id,
+			 const char *nom, int prix, int qty)
 {
-	t_inv_item	*item;
+	t_inv_item *item;
 
 	if (*money < prix)
 		return (false);
@@ -74,11 +74,11 @@ bool	BuyItem(t_inventory *inv, int *money, int id,
 	return (true);
 }
 
-bool	SellItem(t_inventory *inv, int *money, int id, int qty)
+bool SellItem(t_inventory *inv, int *money, int id, int qty)
 {
-	t_inv_item	*curr;
-	t_inv_item	*prev;
-	int			prix_vente;
+	t_inv_item *curr;
+	t_inv_item *prev;
+	int prix_vente;
 
 	prev = NULL;
 	curr = inv->items;
@@ -108,10 +108,10 @@ bool	SellItem(t_inventory *inv, int *money, int id, int qty)
 	return (false);
 }
 
-void	FreeInventory(t_inventory *inv)
+void FreeInventory(t_inventory *inv)
 {
-	t_inv_item	*curr;
-	t_inv_item	*tmp;
+	t_inv_item *curr;
+	t_inv_item *tmp;
 
 	curr = inv->items;
 	while (curr)

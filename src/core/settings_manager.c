@@ -1,8 +1,10 @@
 #include "../../includes/dlf.h"
 
-void LoadSettings(t_settings *settings) {
+void LoadSettings(t_settings *settings)
+{
     FILE *file = fopen(CONFIG_PATH, "rb");
-    if (!file) {
+    if (!file)
+    {
         settings->resolution_id = 0;
         settings->is_fullscreen = false;
         settings->volume = 1;
@@ -20,11 +22,12 @@ void LoadSettings(t_settings *settings) {
     ret = fread(&settings->left_touch, sizeof(int), 1, file);
     ret = fread(&settings->right_touch, sizeof(int), 1, file);
     (void)ret;
-    
+
     fclose(file);
 }
 
-void SaveSettings(t_settings *settings) {
+void SaveSettings(t_settings *settings)
+{
     FILE *file = fopen(CONFIG_PATH, "wb");
     if (!file)
         return;

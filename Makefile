@@ -12,27 +12,21 @@ OBJ_DIR = ./objs
 
 TARGET_DAGO = $(BUILD_DIR)/dago_life
 SRC_DAGO = src/core/data_management.c src/core/main.c src/entities/player.c src/ui/mouse_func.c \
-			src/utils/raylib_utils.c src/ui/text_func.c src/ui/settings_manager.c \
+			src/utils/raylib_utils.c src/ui/text_func.c src/core/settings_manager.c \
 			src/entities/timecycle.c src/core/transition_behaviour.c src/core/music_manager.c\
 			src/entities/weather.c src/core/inventory.c src/ui/inventory_ui.c \
-			src/core/secondary_mission.c src/ui/sellnbuy_panel.c src/ui/minimap.c
-
-TARGET_SETTINGS = $(BUILD_DIR)/settings
-SRC_SETTINGS = src/ui/settings_ui.c src/ui/settings_manager.c src/ui/key_management.c \
-			   src/core/data_management.c src/utils/raylib_utils.c src/core/music_manager.c
+			src/core/secondary_mission.c src/ui/sellnbuy_panel.c src/ui/minimap.c \
+			src/ui/settings_ui.c src/ui/key_management.c src/core/settings_menu.c \
+			src/core/data_management.c src/utils/raylib_utils.c src/core/music_manager.c
 
 # Générer la liste des fichiers objets pour chaque cible
 # La structure des dossiers .o copiera celle de src/
 OBJ_DAGO = $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC_DAGO))
-OBJ_SETTINGS = $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC_SETTINGS))
 
 all: $(TARGET_DAGO) $(TARGET_SETTINGS)
 
 # Règles de compilation des exécutables
 $(TARGET_DAGO): $(OBJ_DAGO)
-	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
-
-$(TARGET_SETTINGS): $(OBJ_SETTINGS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
 
 # Règle générique pour compiler les .c en .o
@@ -48,7 +42,6 @@ clean:
 
 fclean: clean
 	rm -f $(TARGET_DAGO)
-	rm -f $(TARGET_SETTINGS)
 
 rebuild: clean all
 
@@ -69,11 +62,9 @@ dist: $(SRC_DAGO) $(SRC_SETTINGS)
 	@echo "Création de l'archive de distribution..."
 	@echo "Compilation en mode statique..."
 	$(CC) $(DISTCFLAGS) -o $(TARGET_DAGO) $(SRC_DAGO) $(LDFLAGS) $(DISTLIBS)
-	$(CC) $(DISTCFLAGS) -o $(TARGET_SETTINGS) $(SRC_SETTINGS) $(LDFLAGS) $(DISTLIBS)
 	@echo "Compilation réussi"
 	@mkdir release/
 	@cp $(TARGET_DAGO) release/
-	@cp $(TARGET_SETTINGS) release/
 	@cp -r assets release/
 	@cp docs/NORM.md release/
 	@cp README.md release/

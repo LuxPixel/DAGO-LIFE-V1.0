@@ -28,3 +28,5 @@ J → Missions |
 M → Minimap | 
 E → Boutique
 F1-F4 → Toggle brouillard/pluie/tonnerre/fumée
+
+P -> Toggle Settings

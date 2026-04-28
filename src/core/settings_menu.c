@@ -100,7 +100,6 @@ void UpdateSettingsMenu(t_settings_menu *menu, t_settings *settings)
 		{
 			SaveSettings(settings);
 			const t_resolution *res = &resolutions[settings->resolution_id];
-			SetWindowSize(res->width, res->height);
 			if (settings->is_fullscreen)
 			{
 				if (!IsWindowFullscreen())
@@ -108,8 +107,12 @@ void UpdateSettingsMenu(t_settings_menu *menu, t_settings *settings)
 			}
 			else
 			{
+				SetWindowSize(res->width, res->height);
+
 				if (IsWindowFullscreen())
+				{
 					ToggleFullscreen();
+				}
 			}
 			SetMasterVolume(settings->volume);
 		}

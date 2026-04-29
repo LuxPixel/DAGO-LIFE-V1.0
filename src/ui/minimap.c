@@ -12,14 +12,14 @@ void InitMinimap(t_minimap *mm, int screen_w, int screen_h)
 	mm->loc_color = WHITE;
 }
 
-void UpdateMinimap(t_minimap *mm, float player_x,
-				   int screen_w, int screen_h)
+void	UpdateMinimap(t_minimap *mm, float player_x,
+		int screen_w, int screen_h, Settings *settings)
 {
 	float half_w;
 	float map_width;
 	float ratio;
 
-	if (IsKeyPressed(KEY_M))
+	if (IsKeyPressed(settings->key_minimap))
 		mm->active = !mm->active;
 	if (!mm->active)
 		return;
@@ -58,7 +58,7 @@ void DrawMinimap(t_minimap *mm, int screen_w, int screen_h)
 					  0, 0.1f, mm->loc_color);
 	else
 		DrawCircle(mm->loc_x, mm->loc_y, 5, mm->loc_color);
-	DrawText("[M]", screen_w - 170, screen_h - 70, 12, GRAY);
+	DrawText("[Carte]", screen_w - 170, screen_h - 70, 12, GRAY);
 }
 
 void UnloadMinimap(t_minimap *mm)

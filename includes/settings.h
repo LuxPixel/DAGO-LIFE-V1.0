@@ -3,19 +3,34 @@
 
 #define SETTINGS_FONT_PATH "assets/fonts/Hack-Bold.ttf"
 
-#include "dlf.h"
+typedef struct {
+    Color bg;
+    Color panel;
+    Color button;
+    Color button_hover;
+    Color text;
+    Color accent;
+    Color shadow;
+    Font  font;
+} Theme;
 
-void LoadSettings(t_settings *settings);
-void SaveSettings(t_settings *settings);
-void DrawButton(Rectangle r, const char *text, bool survol, t_themes theme);
-void DrawCursor(Rectangle bar, float value, t_themes theme);
-/*void DrawSettingsMenu(const t_themes *theme,
-                      const t_settings *settings,
-                      bool is_redefining_left,
-                      bool is_redefining_right);
-void UpdateSettingsMenu(t_settings *settings,
-                        bool *is_redefining_left,
-                        bool *is_redefining_right,
-                        bool *running);
-*/
+typedef struct {
+    int     resolution_id;
+    bool    is_fullscreen;
+    float   volume;
+    int     left_touch;
+    int     right_touch;
+    int     key_inventory;
+    int     key_minimap;
+    int     key_shop;
+    int     key_mission;
+    int     key_quit;
+} Settings;
+
+void LoadSettings(Settings *settings);
+void SaveSettings(Settings *settings);
+
+void DrawButton(Rectangle r, const char *text, bool survol, Theme theme);
+void DrawCursor(Rectangle bar, float value, Theme theme);
+
 #endif // !SETTINGS_H

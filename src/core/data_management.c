@@ -1,9 +1,10 @@
 #include "../../includes/dlf.h"
 
 const t_resolution resolutions[3] = {
-	{800, 600, "800x600"},
 	{1024, 768, "1024x768"},
-	{1280, 720, "1280x720"}};
+	{1280, 720, "1280x720"},
+	{1920, 1080, "1920x1080"},
+};
 
 void LoadData(t_data *data)
 {

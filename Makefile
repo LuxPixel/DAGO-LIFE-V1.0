@@ -10,24 +10,17 @@ SRC_DAGO = src/core/data_management.c src/core/main.c src/entities/player.c src/
 			src/utils/raylib_utils.c src/ui/text_func.c src/ui/settings_manager.c \
 			src/entities/timecycle.c src/core/transition_behaviour.c \
 			src/entities/weather.c src/core/inventory.c src/ui/inventory_ui.c \
-			src/core/secondary_mission.c src/ui/sellnbuy_panel.c src/ui/minimap.c
+			src/core/secondary_mission.c src/ui/sellnbuy_panel.c src/ui/minimap.c \
+			src/ui/settings_ui.c src/ui/main_menu.c src/ui/key_management.c
 
-TARGET_SETTINGS = $(BUILD_DIR)/settings
-SRC_SETTINGS = src/ui/settings_ui.c src/ui/settings_manager.c src/ui/key_management.c \
-			   src/core/data_management.c src/utils/raylib_utils.c
-
-# Générer la liste des fichiers objets pour chaque cible
+# Générer la liste des fichiers objets
 # La structure des dossiers .o copiera celle de src/
 OBJ_DAGO = $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC_DAGO))
-OBJ_SETTINGS = $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC_SETTINGS))
 
-all: $(TARGET_DAGO) $(TARGET_SETTINGS)
+all: $(TARGET_DAGO)
 
 # Règles de compilation des exécutables
 $(TARGET_DAGO): $(OBJ_DAGO)
-	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
-
-$(TARGET_SETTINGS): $(OBJ_SETTINGS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
 
 # Règle générique pour compiler les .c en .o
@@ -62,12 +55,11 @@ norm:
 fix-norm:
 	bash scripts/auto_fix_norm.sh
 
-# Créer un package de release (Create release package)
+# Créer un package de release 
 dist: all
 	@echo "Création de l'archive de distribution..."
 	@mkdir -p release/lib
 	@cp $(TARGET_DAGO) release/
-	@cp $(TARGET_SETTINGS) release/
 	@RAYLIB_PATH=$$(ldd $(TARGET_DAGO) | grep libraylib.so | awk '{print $$3}'); \
 	if [ -n "$$RAYLIB_PATH" ] && [ -f "$$RAYLIB_PATH" ]; then \
 		echo "Copie de $$RAYLIB_PATH vers release/lib/"; \

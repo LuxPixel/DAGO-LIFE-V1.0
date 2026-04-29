@@ -2,6 +2,7 @@
 #define DLF_STRUCT_H
 
 #include "raylib.h"
+#include "settings.h"
 
 typedef struct s_resolution {
 	int width;
@@ -12,9 +13,32 @@ typedef struct s_resolution {
 typedef enum {
 	LOGO_SCREEN,
 	INTRO,
+	MAIN_MENU,
+	SETTINGS_SCREEN,
 	GAME_SCREEN,
 	GAME_OVER_MENU
 } GameState;
+
+typedef struct {
+	int   selected;        /* bouton sélectionné (0=Jouer, 1=Options, 2=Quitter) */
+	float title_alpha;     /* fade-in du titre */
+	float btn_alpha;       /* fade-in des boutons */
+	float hover_anim[3];  /* animation hover de chaque bouton */
+} t_main_menu;
+
+typedef struct {
+	Theme    theme;
+	Settings *settings;
+	bool     is_redefining_left;
+	bool     is_redefining_right;
+	bool     is_redefining_inventory;
+	bool     is_redefining_minimap;
+	bool     is_redefining_shop;
+	bool     is_redefining_mission;
+	bool     is_redefining_quit;
+	bool     done;
+	bool     applied;   /* true si l'utilisateur a cliqué Appliquer */
+} t_settings_ui;
 
 typedef enum {
 	PLAYER_WALK,

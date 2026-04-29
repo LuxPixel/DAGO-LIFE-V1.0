@@ -1,8 +1,8 @@
 #include "../../includes/dlf.h"
 
-int	main(void)
+int main(void)
 {
-    SetTraceLogLevel(LOG_WARNING);
+	SetTraceLogLevel(LOG_WARNING);
 	Button		buttons[2] = {{(Rectangle){300, 400, 200, 50}, "Hilalao"},
 				{(Rectangle){300, 460, 200, 50}, "Hiala"}};
 
@@ -18,14 +18,17 @@ int	main(void)
 	t_minimap	minimap;
 	t_mission_list	missions;
 	t_shop_panel	shop;
+	t_main_menu	main_menu;
+	t_settings_ui	settings_ui;
 	float		cover_scale;
 	float		alpha;
 	float		scan_line_alpha;
-	int			selected_button;
+	int		selected_button;
 	Vector2		mouse_pos;
 	float		dt;
-	int			clicked;
-	int			choice;
+	int		clicked;
+	int		choice;
+	bool		quit_game;
 
 	LoadSettings(&settings);
 
@@ -67,6 +70,9 @@ int	main(void)
 	InitMissions(&missions);
 	InitShopPanel(&shop);
 
+	/* Init menu principal */
+	InitMainMenu(&main_menu);
+
 	/* Add some default items to inventory */
 	AddInvItem(&inventory, NewInvItem(1, "Vary", 500, 2));
 	AddInvItem(&inventory, NewInvItem(2, "Hena", 700, 1));
@@ -79,10 +85,13 @@ int	main(void)
 	scan_line_alpha = 0.5f;
 	selected_button = 0;
 	float player_x = 0;
+	quit_game = false;
 
 	SetTargetFPS(60);
-	while (!WindowShouldClose())
+	while (!WindowShouldClose() && !quit_game)
 	{
+		screen_width = GetScreenWidth();
+		screen_height = GetScreenHeight();
 		dt = GetFrameTime();
 		if (res.audio_initialized) {
 			UpdateMusicStream(res.bg_music);
@@ -111,12 +120,29 @@ int	main(void)
 					res.current_substate = GAME_READY_TO_START;
 				break ;
 			case GAME_READY_TO_START:
-				if (IsKeyPressed(KEY_SPACE))
+				if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE))
 				{
-					res.current_state = GAME_SCREEN;
-					player.position.x = player_x;
+					res.current_state = MAIN_MENU;
+					InitMainMenu(&main_menu);
 				}
 				break ;
+			}
+			break ;
+		case MAIN_MENU:
+			UpdateMainMenu(&main_menu, dt, &res.current_state, &quit_game);
+			if (res.current_state == GAME_SCREEN) {
+				player.position.x = player_x;
+			}
+			if (res.current_state == SETTINGS_SCREEN) {
+				InitSettingsUI(&settings_ui, &settings);
+			}
+			break ;
+		case SETTINGS_SCREEN:
+			if (UpdateSettingsUI(&settings_ui)) {
+				/* Retour au menu principal */
+				UnloadSettingsUI(&settings_ui);
+				InitMainMenu(&main_menu);
+				res.current_state = MAIN_MENU;
 			}
 			break ;
 		case GAME_SCREEN:
@@ -127,10 +153,10 @@ int	main(void)
 
 			/* Update new modules */
 			UpdateWeather(&weather, dt);
-			UpdateInventoryUI(&inventory);
+			UpdateInventoryUI(&inventory, &settings);
 			UpdateMinimap(&minimap, player.position.x,
-				screen_width, screen_height);
-			UpdateShopPanel(&shop);
+				screen_width, screen_height, &settings);
+			UpdateShopPanel(&shop, &settings);
 			CheckMissionProgress(&missions, &inventory, &data.money);
 
 			/* Toggle weather effects with keys */
@@ -143,7 +169,7 @@ int	main(void)
 			if (IsKeyPressed(KEY_F4))
 				weather.smoke_active = !weather.smoke_active;
 
-			if (IsKeyPressed(KEY_Q))
+			if (IsKeyPressed(settings.key_quit))
 				res.current_state = GAME_OVER_MENU;
 			break ;
 		case GAME_OVER_MENU:
@@ -160,17 +186,9 @@ int	main(void)
 					res.current_state = GAME_SCREEN;
 				else
 				{
-					/* Cleanup new modules */
-					FreeShopPanel(&shop);
-					FreeInventory(&inventory);
-					UnloadInventoryUI(&inventory);
-					UnloadMinimap(&minimap);
-					UnloadWeather(&weather);
-					UnloadResources(&res);
-					if (res.audio_initialized)
-						CloseAudioDevice();
-					CloseWindow();
-					return (0);
+					/* Retour au menu principal plutôt que quitter */
+					InitMainMenu(&main_menu);
+					res.current_state = MAIN_MENU;
 				}
 			}
 			break ;
@@ -193,7 +211,17 @@ int	main(void)
 			}
 			DrawRectangle(player_x, screen_height - 100 - 40, 30, 80, RED);
 			if (res.current_substate == GAME_READY_TO_START && (int)(GetTime() * 2) % 2 == 0)
-				DrawText("Tsindrio ny <ESPACE> raha hanomboka", CenterTextPositionX("Tsindrio ny <ESPACE> raha hanomboka", 20, screen_width), screen_height - 20, 20, WHITE);
+				DrawText("Tsindrio ny <ENTREE> raha hanomboka",
+					CenterTextPositionX("Tsindrio ny <ENTREE> raha hanomboka", 20, screen_width),
+					screen_height - 20, 20, WHITE);
+		}
+		else if (res.current_state == MAIN_MENU)
+		{
+			DrawMainMenu(&main_menu, GetFontDefault(), screen_width, screen_height);
+		}
+		else if (res.current_state == SETTINGS_SCREEN)
+		{
+			DrawSettingsUI(&settings_ui);
 		}
 		else if (res.current_state == GAME_SCREEN)
 		{
@@ -207,7 +235,7 @@ int	main(void)
 
 			/* HUD */
 			DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8,
-								DARKGRAY);
+							DARKGRAY);
 			DrawRectangleRounded((Rectangle){20, 10, 100, 20}, 0.8f, 8, GREEN);
 			DrawText(TextFormat("Vola : %d Ar", data.money), 20, 40, 20, YELLOW);
 			DrawTime(time);
@@ -215,12 +243,17 @@ int	main(void)
 			/* Draw new UI modules */
 			DrawMinimap(&minimap, screen_width, screen_height);
 			DrawInventoryUI(&inventory);
-			DrawMissionStatus(&missions);
+			DrawMissionStatus(&missions, &settings);
 			DrawShopPanel(&shop);
 
 			/* Help text */
-			DrawText("[I]nventaire [J]ournalMission [M]inimap [E]Boutique",
-				10, screen_height - 18, 11, (Color){200, 200, 200, 150});
+			DrawText(TextFormat("[%s] Inventaire  [%s] Missions  [%s] Minimap  [%s] Boutique  [%s] Quitter", 
+					CheckKeyName(settings.key_inventory), 
+					CheckKeyName(settings.key_mission),
+					CheckKeyName(settings.key_minimap),
+					CheckKeyName(settings.key_shop),
+					CheckKeyName(settings.key_quit)),
+				10, screen_height - 18, 12, (Color){200, 200, 200, 150});
 		}
 		else if (res.current_state == GAME_OVER_MENU)
 		{

@@ -8,9 +8,9 @@ void	InitInventoryUI(t_inventory *inv)
 		inv->slot_texture = (Texture2D){0};
 }
 
-void	UpdateInventoryUI(t_inventory *inv)
+void	UpdateInventoryUI(t_inventory *inv, Settings *settings)
 {
-	if (IsKeyPressed(KEY_I))
+	if (IsKeyPressed(settings->key_inventory))
 		inv->ui_open = !inv->ui_open;
 }
 
@@ -94,7 +94,7 @@ void	DrawInventoryUI(t_inventory *inv)
 	DrawText(TextFormat("Objets: %d/%d", inv->nb_items, inv->capacity),
 		px + 15, py + 40, 16, LIGHTGRAY);
 	DrawSlotGrid(inv, px + 15, py + 65);
-	DrawText("[I] Fermer", px + panel_w - 100, py + panel_h - 20,
+	DrawText("Fermer l'inventaire avec la touche assignée", px + panel_w - 280, py + panel_h - 20,
 		12, GRAY);
 }
 

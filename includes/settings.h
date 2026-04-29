@@ -20,6 +20,11 @@ typedef struct {
     float   volume;
     int     left_touch;
     int     right_touch;
+    int     key_inventory;
+    int     key_minimap;
+    int     key_shop;
+    int     key_mission;
+    int     key_quit;
 } Settings;
 
 void LoadSettings(Settings *settings);

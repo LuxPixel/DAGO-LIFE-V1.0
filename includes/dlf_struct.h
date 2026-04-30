@@ -22,10 +22,10 @@ typedef enum
 } GameState;
 
 typedef struct {
-	int   selected;        /* bouton sélectionné (0=Jouer, 1=Options, 2=Quitter) */
-	float title_alpha;     /* fade-in du titre */
-	float btn_alpha;       /* fade-in des boutons */
-	float hover_anim[3];  /* animation hover de chaque bouton */
+	int   selected;        // bouton sélectionné (0=Jouer, 1=Options, 2=Quitter) 
+	float title_alpha;     // fade-in du titre 
+	float btn_alpha;       // fade-in des boutons 
+	float hover_anim[3];  // animation hover de chaque bouton 
 } t_main_menu;
 
 typedef struct {
@@ -39,7 +39,7 @@ typedef struct {
 	bool     is_redefining_mission;
 	bool     is_redefining_quit;
 	bool     done;
-	bool     applied;   /* true si l'utilisateur a cliqué Appliquer */
+	bool     applied;   // true si l'utilisateur a cliqué Appliquer 
 } t_settings_ui;
 
 typedef enum

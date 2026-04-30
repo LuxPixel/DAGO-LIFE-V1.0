@@ -95,7 +95,6 @@ int main(void)
 	alpha = 0.0f;
 	scan_line_alpha = 0.5f;
 	selected_button = 0;
-	float player_x = 0;
 	quit_game = false;
 
 	SetTargetFPS(60);
@@ -123,7 +122,7 @@ int main(void)
 			UpdateMainMenu(&main_menu, dt, &res.current_state, &quit_game);
 			if (res.current_state == GAME_SCREEN)
 			{
-				player.position.x = player_x;
+				player.position.x = intro.player_x;
 			}
 			if (res.current_state == SETTINGS_SCREEN)
 			{
@@ -188,26 +187,23 @@ int main(void)
 		}
 		BeginDrawing();
 		ClearBackground(BLACK);
-		if (res.current_state == LOGO_SCREEN)
+		switch (res.current_state)
 		{
+		case LOGO_SCREEN:
 			DrawTextureEx(res.lux_company_logo, (Vector2){(screen_width - (res.lux_company_logo.width * 0.5f)) / 2, (screen_height - (res.lux_company_logo.height * 0.5f)) / 2}, 0.0f, 0.5f,
 						  Fade(WHITE, alpha));
-		}
-		else if (res.current_state == INTRO)
-		{
+			break;
+		case INTRO:
 			DrawIntro(intro);
-		}
-		else if (res.current_state == MAIN_MENU)
-		{
+			break;
+		case MAIN_MENU:
 			DrawMainMenu(&main_menu, GetFontDefault(), screen_width, screen_height);
-		}
-		else if (res.current_state == SETTINGS_SCREEN)
-		{
+			break;
+		case SETTINGS_SCREEN:
 			DrawSettingsUI(&settings_ui);
-		}
-		else if (res.current_state == GAME_SCREEN)
-		{
-			DrawSky(time /*, sky*/);
+			break;
+		case GAME_SCREEN:
+			DrawSky(time);
 			DrawSun(sun);
 			DrawRoad(res.road, screen_height, screen_width);
 			DrawPlayer(player);
@@ -236,9 +232,8 @@ int main(void)
 								CheckKeyName(settings.key_shop),
 								CheckKeyName(settings.key_quit)),
 					 10, screen_height - 18, 12, (Color){200, 200, 200, 150});
-		}
-		else if (res.current_state == GAME_OVER_MENU)
-		{
+			break;
+		case GAME_OVER_MENU:
 			DrawTexture(res.game_over_image, 0, 0, WHITE);
 			for (int i = 0; i < 2; i++)
 			{
@@ -252,6 +247,10 @@ int main(void)
 				DrawText(buttons[i].text, buttons[i].rect.x + 40,
 						 buttons[i].rect.y + 15, 20, WHITE);
 			}
+			break;
+
+		default:
+			break;
 		}
 		for (int i = 0; i < screen_height; i += 2)
 		{

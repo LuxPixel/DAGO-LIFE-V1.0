@@ -1,6 +1,6 @@
 #include "../../includes/dlf.h"
 
-void InitTimeCycle(t_time *times, /*t_sky *sky,*/ t_sun *sun, int screen_width, int screen_height)
+void InitTimeCycle(t_time *times, t_sun *sun, int screen_width, int screen_height)
 {
 	time(&times->nonformated_time);
 	times->elapsed_second = localtime(&times->nonformated_time);
@@ -11,8 +11,6 @@ void InitTimeCycle(t_time *times, /*t_sky *sky,*/ t_sun *sun, int screen_width, 
 	times->minutes = atoi(times->min);
 	times->hours = atoi(times->h);
 	times->time = times->hours + ((float)times->minutes / 60) + ((float)times->secondes / 3600);
-
-	// sky->value = 1.0f - fabsf((times->time - 12.0f) / 12.0f);
 
 	sun->radius = (screen_width * 0.70f) > (screen_height * 0.90f) ? screen_height * 0.90f : screen_width * 0.70f;
 	sun->center = (Vector2){screen_width / 2, screen_height};
@@ -43,11 +41,6 @@ void UpdateTime(t_time *time, float dt)
 	if (time->time >= 24.0f)
 		time->time = 0.0f;
 }
-/*
-void UpdateSky(t_time *time, t_sky *sky)
-{
-	sky->value = 1.0f - fabsf((time->time - 12.0f) / 12.0f);
-}*/
 
 void DrawTime(t_time time)
 {
@@ -71,7 +64,7 @@ void DrawTime(t_time time)
 	DrawText(timeText, posX + (boxWidth - textWidth) / 2, posY + 5, fontSize, RAYWHITE);
 }
 
-void DrawSky(t_time time /*, t_sky sky*/)
+void DrawSky(t_time time)
 {
 	Color sky_top, sky_bottom;
 

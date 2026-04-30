@@ -75,7 +75,7 @@ typedef struct s_weather
 } t_weather;
 
 void sleep_sec(double sec);
-void InitTimeCycle(t_time *timest_sun *sun, int screen_width, int screen_height);
+void InitTimeCycle(t_time *times, t_sun *sun, int screen_width, int screen_height);
 void UpdateTime(t_time *time, float dt);
 void UpdateSun(t_sun *sun, t_time time, int screen_width, int screen_height);
 void DrawTime(t_time time);

@@ -14,6 +14,7 @@ int main(void)
 	SetTraceLogLevel(LOG_WARNING);
 
 	t_res res;
+	LogoScreen logo_screen;
 	Intro intro;
 	Over over;
 	Player player;
@@ -28,7 +29,6 @@ int main(void)
 	t_shop_panel shop;
 	t_main_menu main_menu;
 	t_settings_ui settings_ui;
-	float alpha;
 	float dt;
 	bool quit_game;
 
@@ -65,6 +65,7 @@ int main(void)
 	LoadResources(&res);
 	LoadData(&data);
 
+	InitLogoScreen(&logo_screen);
 	InitIntro(&intro);
 	InitOver(&over);
 
@@ -91,7 +92,6 @@ int main(void)
 		PlayMusicStream(res.music_manager->musics[res.music_manager->current_id]);
 		res.music_manager->is_playing = true;
 	}
-	alpha = 0.0f;
 	quit_game = false;
 
 	SetTargetFPS(60);
@@ -109,8 +109,7 @@ int main(void)
 		switch (res.current_state)
 		{
 		case LOGO_SCREEN:
-			if (AlphaFadingValue(0, 1, dt, 2, &alpha))
-				res.current_state = INTRO;
+			UpdateLogoScreen(&logo_screen, &res, dt);
 			break;
 		case INTRO:
 			UpdateIntro(&intro, &res, &main_menu, dt);
@@ -170,8 +169,7 @@ int main(void)
 		switch (res.current_state)
 		{
 		case LOGO_SCREEN:
-			DrawTextureEx(res.lux_company_logo, (Vector2){(screen_width - (res.lux_company_logo.width * 0.5f)) / 2, (screen_height - (res.lux_company_logo.height * 0.5f)) / 2}, 0.0f, 0.5f,
-						  Fade(WHITE, alpha));
+			DrawLogoScreen(logo_screen);
 			break;
 		case INTRO:
 			DrawIntro(intro);
@@ -224,6 +222,7 @@ int main(void)
 	}
 
 	/* Cleanup */
+	UnloadLogoScreen(&logo_screen);
 	UnloadIntro(&intro);
 	UnloadOver(&over);
 	FreeShopPanel(&shop);

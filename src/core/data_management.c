@@ -48,7 +48,6 @@ void LoadResources(t_res *res)
 
 	res->raylib_logo = LoadTextureFromFile("assets/images/raylib_logo.png");
 	res->lux_company_logo = LoadTextureFromFile("assets/images/lux_company_logo.png");
-	res->cover_image = LoadTextureFromFile("assets/images/dago_life_cover.png");
 	res->game_over_image = LoadTextureFromFile("assets/images/game_over.png");
 
 	res->road = LoadTextureFromFile("assets/images/road_00.png");
@@ -68,7 +67,6 @@ void UnloadResources(t_res *res)
 {
 	UnloadTexture(res->raylib_logo);
 	UnloadTexture(res->lux_company_logo);
-	UnloadTexture(res->cover_image);
 	UnloadTexture(res->game_over_image);
 
 	UnloadTexture(res->road);

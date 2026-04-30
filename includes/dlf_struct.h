@@ -42,12 +42,6 @@ typedef struct {
 	bool     applied;   /* true si l'utilisateur a cliqué Appliquer */
 } t_settings_ui;
 
-typedef enum {
-	PLAYER_WALK,
-	GAME_NAME_ZOOM,
-	GAME_READY_TO_START,
-} IntroState;
-
 typedef enum
 {
 	IDLE,
@@ -72,11 +66,9 @@ typedef struct s_res
 	char text_to_show[20];
 
 	GameState current_state;
-	IntroState current_substate;
 
 	Texture2D lux_company_logo;
 	Texture2D raylib_logo;
-	Texture2D cover_image;
 	Texture2D game_over_image;
 
 	Texture2D road;

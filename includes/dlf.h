@@ -6,6 +6,7 @@
 #include "settings.h"
 #include "settings_menu.h"
 #include "timecycle.h"
+#include "intro.h"
 #include <math.h>
 #include <stdio.h>
 #include <string.h>

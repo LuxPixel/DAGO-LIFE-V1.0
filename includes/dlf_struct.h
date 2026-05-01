@@ -21,25 +21,27 @@ typedef enum
 	GAME_OVER_MENU
 } GameState;
 
-typedef struct {
-	int   selected;        // bouton sélectionné (0=Jouer, 1=Options, 2=Quitter) 
-	float title_alpha;     // fade-in du titre 
-	float btn_alpha;       // fade-in des boutons 
-	float hover_anim[3];  // animation hover de chaque bouton 
+typedef struct
+{
+	int selected;		 // bouton sélectionné (0=Jouer, 1=Options, 2=Quitter)
+	float title_alpha;	 // fade-in du titre
+	float btn_alpha;	 // fade-in des boutons
+	float hover_anim[3]; // animation hover de chaque bouton
 } t_main_menu;
 
-typedef struct {
-	Theme    theme;
+typedef struct
+{
+	Theme theme;
 	Settings *settings;
-	bool     is_redefining_left;
-	bool     is_redefining_right;
-	bool     is_redefining_inventory;
-	bool     is_redefining_minimap;
-	bool     is_redefining_shop;
-	bool     is_redefining_mission;
-	bool     is_redefining_quit;
-	bool     done;
-	bool     applied;   // true si l'utilisateur a cliqué Appliquer 
+	bool is_redefining_left;
+	bool is_redefining_right;
+	bool is_redefining_inventory;
+	bool is_redefining_minimap;
+	bool is_redefining_shop;
+	bool is_redefining_mission;
+	bool is_redefining_quit;
+	bool done;
+	bool applied; // true si l'utilisateur a cliqué Appliquer
 } t_settings_ui;
 
 typedef enum
@@ -63,13 +65,14 @@ typedef struct s_music_manager
 
 typedef struct s_res
 {
+	Vector2 mouse_pos;
+
 	char text_to_show[20];
 
 	GameState current_state;
 
 	Texture2D lux_company_logo;
 	Texture2D raylib_logo;
-	Texture2D game_over_image;
 
 	Texture2D road;
 
@@ -180,23 +183,23 @@ typedef struct s_shop_panel
 
 typedef struct s_themes
 {
-    Color bg;
-    Color panel;
-    Color button;
-    Color button_hover;
-    Color text;
-    Color accent;
-    Color shadow;
-    Font font;
+	Color bg;
+	Color panel;
+	Color button;
+	Color button_hover;
+	Color text;
+	Color accent;
+	Color shadow;
+	Font font;
 } t_themes;
 
 typedef struct s_settings
 {
-    int resolution_id;
-    bool is_fullscreen;
-    float volume;
-    int left_touch;
-    int right_touch;
+	int resolution_id;
+	bool is_fullscreen;
+	float volume;
+	int left_touch;
+	int right_touch;
 } t_settings;
 
 #endif

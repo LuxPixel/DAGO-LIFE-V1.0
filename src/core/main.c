@@ -12,11 +12,11 @@ static void DrawRoad(Texture2D road, int screen_height, int screen_width)
 int main(void)
 {
 	SetTraceLogLevel(LOG_WARNING);
-	Button buttons[2] = {{(Rectangle){300, 400, 200, 50}, "Hilalao"},
-						 {(Rectangle){300, 460, 200, 50}, "Hiala"}};
 
 	t_res res;
+	LogoScreen logo_screen;
 	Intro intro;
+	Over over;
 	Player player;
 	Settings settings;
 	t_time time;
@@ -29,13 +29,7 @@ int main(void)
 	t_shop_panel shop;
 	t_main_menu main_menu;
 	t_settings_ui settings_ui;
-	float alpha;
-	float scan_line_alpha;
-	int selected_button;
-	Vector2 mouse_pos;
 	float dt;
-	int clicked;
-	int choice;
 	bool quit_game;
 
 	LoadSettings(&settings);
@@ -63,11 +57,17 @@ int main(void)
 	{
 		InitWindow(screen_width, screen_height, "DAGO LIFE");
 	}
+
+	/* Get mouse position globally */
+	res.mouse_pos = GetMousePosition();
+
 	InitTimeCycle(&time, &sun, screen_width, screen_height);
 	LoadResources(&res);
 	LoadData(&data);
 
+	InitLogoScreen(&logo_screen);
 	InitIntro(&intro);
+	InitOver(&over);
 
 	InitPlayer(&player, screen_width, screen_height);
 
@@ -92,9 +92,6 @@ int main(void)
 		PlayMusicStream(res.music_manager->musics[res.music_manager->current_id]);
 		res.music_manager->is_playing = true;
 	}
-	alpha = 0.0f;
-	scan_line_alpha = 0.5f;
-	selected_button = 0;
 	quit_game = false;
 
 	SetTargetFPS(60);
@@ -108,12 +105,11 @@ int main(void)
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
 		}
 		SetMusicVolume(res.music_manager->musics[res.music_manager->current_id], 0.3);
-		mouse_pos = GetMousePosition();
+		res.mouse_pos = GetMousePosition();
 		switch (res.current_state)
 		{
 		case LOGO_SCREEN:
-			if (AlphaFadingValue(0, 1, dt, 2, &alpha))
-				res.current_state = INTRO;
+			UpdateLogoScreen(&logo_screen, &res, dt);
 			break;
 		case INTRO:
 			UpdateIntro(&intro, &res, &main_menu, dt);
@@ -165,24 +161,7 @@ int main(void)
 				res.current_state = GAME_OVER_MENU;
 			break;
 		case GAME_OVER_MENU:
-			ChangeSelect(mouse_pos, buttons, 2, &selected_button);
-			if (IsKeyPressed(KEY_DOWN))
-				selected_button = (selected_button + 1) % 2;
-			if (IsKeyPressed(KEY_UP))
-				selected_button = (selected_button + 1 + 2) % 2;
-			clicked = MousePressed(mouse_pos, buttons, 2);
-			if (IsKeyPressed(KEY_ENTER) || clicked >= 0)
-			{
-				choice = (clicked >= 0) ? clicked : selected_button;
-				if (choice == 0)
-					res.current_state = GAME_SCREEN;
-				else
-				{
-					/* Retour au menu principal plutôt que quitter */
-					InitMainMenu(&main_menu);
-					res.current_state = MAIN_MENU;
-				}
-			}
+			UpdateOver(&over, &res, main_menu);
 			break;
 		}
 		BeginDrawing();
@@ -190,8 +169,7 @@ int main(void)
 		switch (res.current_state)
 		{
 		case LOGO_SCREEN:
-			DrawTextureEx(res.lux_company_logo, (Vector2){(screen_width - (res.lux_company_logo.width * 0.5f)) / 2, (screen_height - (res.lux_company_logo.height * 0.5f)) / 2}, 0.0f, 0.5f,
-						  Fade(WHITE, alpha));
+			DrawLogoScreen(logo_screen);
 			break;
 		case INTRO:
 			DrawIntro(intro);
@@ -234,33 +212,19 @@ int main(void)
 					 10, screen_height - 18, 12, (Color){200, 200, 200, 150});
 			break;
 		case GAME_OVER_MENU:
-			DrawTexture(res.game_over_image, 0, 0, WHITE);
-			for (int i = 0; i < 2; i++)
-			{
-				DrawRectangleRounded(buttons[i].rect, 0.60, 12,
-									 (i == selected_button) ? (Color){80, 80, 80,
-																	  255}
-															: (Color){130, 130, 130, 255});
-				if (i == selected_button)
-					DrawRectangleRoundedLinesEx(buttons[i].rect, 0.60, 12, 5,
-												GOLD);
-				DrawText(buttons[i].text, buttons[i].rect.x + 40,
-						 buttons[i].rect.y + 15, 20, WHITE);
-			}
+			DrawOver(over);
 			break;
 
 		default:
 			break;
 		}
-		for (int i = 0; i < screen_height; i += 2)
-		{
-			DrawLine(0, i, screen_width, i, Fade(BLACK, scan_line_alpha));
-		}
 		EndDrawing();
 	}
 
 	/* Cleanup */
+	UnloadLogoScreen(&logo_screen);
 	UnloadIntro(&intro);
+	UnloadOver(&over);
 	FreeShopPanel(&shop);
 	FreeInventory(&inventory);
 	UnloadInventoryUI(&inventory);

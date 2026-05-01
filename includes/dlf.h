@@ -6,7 +6,9 @@
 #include "settings.h"
 #include "settings_menu.h"
 #include "timecycle.h"
+#include "logo_screen.h"
 #include "intro.h"
+#include "over.h"
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -69,42 +71,42 @@ bool SellItem(t_inventory *inv, int *money, int id, int qty);
 void FreeInventory(t_inventory *inv);
 
 // Inventory UI functions
-void	InitInventoryUI(t_inventory *inv);
-void	UpdateInventoryUI(t_inventory *inv, Settings *settings);
-void	DrawInventoryUI(t_inventory *inv);
-void	UnloadInventoryUI(t_inventory *inv);
+void InitInventoryUI(t_inventory *inv);
+void UpdateInventoryUI(t_inventory *inv, Settings *settings);
+void DrawInventoryUI(t_inventory *inv);
+void UnloadInventoryUI(t_inventory *inv);
 
 // Minimap functions
-void	InitMinimap(t_minimap *mm, int screen_w, int screen_h);
-void	UpdateMinimap(t_minimap *mm, float player_x,
-			int screen_w, int screen_h, Settings *settings);
-void	DrawMinimap(t_minimap *mm, int screen_w, int screen_h);
-void	UnloadMinimap(t_minimap *mm);
+void InitMinimap(t_minimap *mm, int screen_w, int screen_h);
+void UpdateMinimap(t_minimap *mm, float player_x,
+				   int screen_w, int screen_h, Settings *settings);
+void DrawMinimap(t_minimap *mm, int screen_w, int screen_h);
+void UnloadMinimap(t_minimap *mm);
 
 // Secondary mission functions
-void	InitMissions(t_mission_list *ml);
-void	CheckMissionProgress(t_mission_list *ml, t_inventory *inv,
-			int *money);
-void	DrawMissionStatus(t_mission_list *ml, Settings *settings);
+void InitMissions(t_mission_list *ml);
+void CheckMissionProgress(t_mission_list *ml, t_inventory *inv,
+						  int *money);
+void DrawMissionStatus(t_mission_list *ml, Settings *settings);
 
 // Shop panel functions
-void	InitShopPanel(t_shop_panel *sp);
-t_panel_state	UpdateShopPanel(t_shop_panel *sp, Settings *settings);
-void	DrawShopPanel(t_shop_panel *sp);
-void	FreeShopPanel(t_shop_panel *sp);
+void InitShopPanel(t_shop_panel *sp);
+t_panel_state UpdateShopPanel(t_shop_panel *sp, Settings *settings);
+void DrawShopPanel(t_shop_panel *sp);
+void FreeShopPanel(t_shop_panel *sp);
 
 // Settings UI functions
-void	InitTheme(Theme *theme);
-void	DrawButton(Rectangle r, const char *text, bool survol, Theme theme);
-void	DrawCursor(Rectangle bar, float value, Theme theme);
-void	InitSettingsUI(t_settings_ui *sui, Settings *settings);
-bool	UpdateSettingsUI(t_settings_ui *sui);
-void	DrawSettingsUI(t_settings_ui *sui);
-void	UnloadSettingsUI(t_settings_ui *sui);
+void InitTheme(Theme *theme);
+void DrawButton(Rectangle r, const char *text, bool survol, Theme theme);
+void DrawCursor(Rectangle bar, float value, Theme theme);
+void InitSettingsUI(t_settings_ui *sui, Settings *settings);
+bool UpdateSettingsUI(t_settings_ui *sui);
+void DrawSettingsUI(t_settings_ui *sui);
+void UnloadSettingsUI(t_settings_ui *sui);
 
 // Main menu functions
-void	InitMainMenu(t_main_menu *mm);
-void	UpdateMainMenu(t_main_menu *mm, float dt, GameState *state, bool *quit);
-void	DrawMainMenu(t_main_menu *mm, Font font, int screen_w, int screen_h);
+void InitMainMenu(t_main_menu *mm);
+void UpdateMainMenu(t_main_menu *mm, float dt, GameState *state, bool *quit);
+void DrawMainMenu(t_main_menu *mm, Font font, int screen_w, int screen_h);
 
 #endif

@@ -3,9 +3,10 @@
 
 #include "raylib.h"
 #include "dlf_struct.h"
-#include "settings.h"
-#include "settings_menu.h"
 #include "timecycle.h"
+#include "settings.h"
+#include "game_screen.h"
+#include "settings_menu.h"
 #include "logo_screen.h"
 #include "intro.h"
 #include "over.h"

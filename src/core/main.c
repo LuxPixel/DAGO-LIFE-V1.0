@@ -1,32 +1,16 @@
 #include "../../includes/dlf.h"
 
-static void DrawRoad(Texture2D road, int screen_height, int screen_width)
-{
-	int height = screen_height * 0.36f;
-	Rectangle src = {0, 0, road.width, road.height};
-	Rectangle dst = {0, screen_height - height, screen_width, height};
-
-	DrawTexturePro(road, src, dst, (Vector2){0, 0}, 0, WHITE);
-}
-
 int main(void)
 {
 	SetTraceLogLevel(LOG_WARNING);
 
 	t_res res;
+	GameScreen game_screen;
 	LogoScreen logo_screen;
 	Intro intro;
 	Over over;
-	Player player;
 	Settings settings;
-	t_time time;
-	t_sun sun;
 	t_data data;
-	t_weather weather;
-	t_inventory inventory;
-	t_minimap minimap;
-	t_mission_list missions;
-	t_shop_panel shop;
 	t_main_menu main_menu;
 	t_settings_ui settings_ui;
 	float dt;
@@ -61,31 +45,18 @@ int main(void)
 	/* Get mouse position globally */
 	res.mouse_pos = GetMousePosition();
 
-	InitTimeCycle(&time, &sun, screen_width, screen_height);
 	LoadResources(&res);
 	LoadData(&data);
+
+	InitGameScreen(&game_screen, &settings, &data,
+				   screen_width, screen_height);
 
 	InitLogoScreen(&logo_screen);
 	InitIntro(&intro);
 	InitOver(&over);
 
-	InitPlayer(&player, screen_width, screen_height);
-
-	/* Init new modules */
-	InitWeather(&weather);
-	InitInventory(&inventory, 10);
-	InitInventoryUI(&inventory);
-	InitMinimap(&minimap, screen_width, screen_height);
-	InitMissions(&missions);
-	InitShopPanel(&shop);
-
 	/* Init menu principal */
 	InitMainMenu(&main_menu);
-
-	/* Add some default items to inventory */
-	AddInvItem(&inventory, NewInvItem(1, "Vary", 500, 2));
-	AddInvItem(&inventory, NewInvItem(2, "Hena", 700, 1));
-	AddInvItem(&inventory, NewInvItem(4, "Legume", 400, 1));
 
 	if (res.audio_initialized)
 	{
@@ -118,7 +89,7 @@ int main(void)
 			UpdateMainMenu(&main_menu, dt, &res.current_state, &quit_game);
 			if (res.current_state == GAME_SCREEN)
 			{
-				player.position.x = intro.player_x;
+				game_screen.player.position.x = intro.player_x;
 			}
 			if (res.current_state == SETTINGS_SCREEN)
 			{
@@ -135,30 +106,8 @@ int main(void)
 			}
 			break;
 		case GAME_SCREEN:
-			UpdateTime(&time, dt);
-			UpdateSun(&sun, time, screen_width, screen_height);
-			UpdatePlayer(&player, screen_width, settings);
-
-			/* Update new modules */
-			UpdateWeather(&weather, dt);
-			UpdateInventoryUI(&inventory, &settings);
-			UpdateMinimap(&minimap, player.position.x,
-						  screen_width, screen_height, &settings);
-			UpdateShopPanel(&shop, &settings);
-			CheckMissionProgress(&missions, &inventory, &data.money);
-
-			/* Toggle weather effects with keys */
-			if (IsKeyPressed(KEY_F1))
-				weather.fog_active = !weather.fog_active;
-			if (IsKeyPressed(KEY_F2))
-				weather.rain_active = !weather.rain_active;
-			if (IsKeyPressed(KEY_F3))
-				weather.thunder_active = !weather.thunder_active;
-			if (IsKeyPressed(KEY_F4))
-				weather.smoke_active = !weather.smoke_active;
-
-			if (IsKeyPressed(settings.key_quit))
-				res.current_state = GAME_OVER_MENU;
+			UpdateGameScreen(&game_screen, &res, dt,
+							 screen_width, screen_height);
 			break;
 		case GAME_OVER_MENU:
 			UpdateOver(&over, &res, main_menu);
@@ -181,35 +130,8 @@ int main(void)
 			DrawSettingsUI(&settings_ui);
 			break;
 		case GAME_SCREEN:
-			DrawSky(time);
-			DrawSun(sun);
-			DrawRoad(res.road, screen_height, screen_width);
-			DrawPlayer(player);
-
-			/* Draw weather effects */
-			DrawWeather(&weather);
-
-			/* HUD */
-			DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8,
-								 DARKGRAY);
-			DrawRectangleRounded((Rectangle){20, 10, 100, 20}, 0.8f, 8, GREEN);
-			DrawText(TextFormat("Vola : %d Ar", data.money), 20, 40, 20, YELLOW);
-			DrawTime(time);
-
-			/* Draw new UI modules */
-			DrawMinimap(&minimap, screen_width, screen_height);
-			DrawInventoryUI(&inventory);
-			DrawMissionStatus(&missions, &settings);
-			DrawShopPanel(&shop);
-
-			/* Help text */
-			DrawText(TextFormat("[%s] Inventaire  [%s] Missions  [%s] Minimap  [%s] Boutique  [%s] Quitter",
-								CheckKeyName(settings.key_inventory),
-								CheckKeyName(settings.key_mission),
-								CheckKeyName(settings.key_minimap),
-								CheckKeyName(settings.key_shop),
-								CheckKeyName(settings.key_quit)),
-					 10, screen_height - 18, 12, (Color){200, 200, 200, 150});
+			DrawGameScreen(&game_screen, &res,
+						   screen_width, screen_height);
 			break;
 		case GAME_OVER_MENU:
 			DrawOver(over);
@@ -225,11 +147,7 @@ int main(void)
 	UnloadLogoScreen(&logo_screen);
 	UnloadIntro(&intro);
 	UnloadOver(&over);
-	FreeShopPanel(&shop);
-	FreeInventory(&inventory);
-	UnloadInventoryUI(&inventory);
-	UnloadMinimap(&minimap);
-	UnloadWeather(&weather);
+	UnloadGameScreen(&game_screen);
 	UnloadResources(&res);
 	if (res.audio_initialized)
 		CloseAudioDevice();

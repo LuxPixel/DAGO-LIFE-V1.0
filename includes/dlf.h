@@ -29,7 +29,7 @@ void UpdatePlayer(Player *p, int screen_width, Settings settings);
 void DrawPlayer(Player p);
 
 // Resources management
-void LoadResources(t_res *res);
+void LoadResources(t_res *res, int screen_width, int screen_height);
 void UnloadResources(t_res *res);
 void LoadData(t_data *data);
 void SaveData(t_data *data);

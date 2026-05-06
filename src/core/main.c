@@ -45,7 +45,7 @@ int main(void)
 	/* Get mouse position globally */
 	res.mouse_pos = GetMousePosition();
 
-	LoadResources(&res);
+	LoadResources(&res, screen_width, screen_height);
 	LoadData(&data);
 
 	InitGameScreen(&game_screen, &settings, &data,
@@ -71,6 +71,8 @@ int main(void)
 		screen_width = GetScreenWidth();
 		screen_height = GetScreenHeight();
 		dt = GetFrameTime();
+		res.camera.target.x = game_screen.player.position.x;
+		res.camera.target.y = screen_height / 2;
 		if (res.audio_initialized)
 		{
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);

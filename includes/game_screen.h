@@ -16,6 +16,8 @@ typedef struct
 
 	Settings *settings;
 	t_data *data;
+
+	Texture2D road;
 } GameScreen;
 
 void InitGameScreen(GameScreen *gs, Settings *settings, t_data *data,

@@ -7,6 +7,7 @@ typedef struct
 {
     float alpha;
     Texture2D lux_company_logo;
+    Texture2D raylib_logo;
 } LogoScreen;
 
 void InitLogoScreen(LogoScreen *logo_screen);

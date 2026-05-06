@@ -4,6 +4,7 @@ void InitLogoScreen(LogoScreen *logo_screen)
 {
     logo_screen->alpha = 0.0f;
     logo_screen->lux_company_logo = LoadTextureFromFile("assets/images/lux_company_logo.png");
+    logo_screen->raylib_logo = LoadTextureFromFile("assets/images/raylib_logo.png");
 }
 void UpdateLogoScreen(LogoScreen *logo_screen, t_res *res, float dt)
 {
@@ -18,4 +19,5 @@ void DrawLogoScreen(LogoScreen logo_screen)
 void UnloadLogoScreen(LogoScreen *logo_screen)
 {
     UnloadTexture(logo_screen->lux_company_logo);
+    UnloadTexture(logo_screen->raylib_logo);
 }

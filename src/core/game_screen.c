@@ -26,7 +26,7 @@ void InitGameScreen(GameScreen *gs, Settings *settings, t_data *data,
 
 	/* Inventaire */
 	InitInventory(&gs->inventory, 10);
-	InitInventoryUI(&gs->inventory);  /* La fonction n'accepte qu'un seul argument */
+	InitInventoryUI(&gs->inventory); /* La fonction n'accepte qu'un seul argument */
 
 	/* Mini‑carte */
 	InitMinimap(&gs->minimap, screen_width, screen_height);
@@ -41,6 +41,8 @@ void InitGameScreen(GameScreen *gs, Settings *settings, t_data *data,
 	AddInvItem(&gs->inventory, NewInvItem(1, "Vary", 500, 2));
 	AddInvItem(&gs->inventory, NewInvItem(2, "Hena", 700, 1));
 	AddInvItem(&gs->inventory, NewInvItem(4, "Legume", 400, 1));
+
+	gs->road = LoadTextureFromFile("assets/images/road_00.png");
 }
 
 void UpdateGameScreen(GameScreen *gs, t_res *res, float dt,
@@ -48,7 +50,7 @@ void UpdateGameScreen(GameScreen *gs, t_res *res, float dt,
 {
 	/* Soleil et temps */
 	UpdateTime(&gs->time, dt);
-	UpdateSun(&gs->sun, gs->time, screen_width, screen_height);  /* Passage par valeur, pas par pointeur */
+	UpdateSun(&gs->sun, gs->time, screen_width, screen_height); /* Passage par valeur, pas par pointeur */
 
 	/* Joueur */
 	UpdatePlayer(&gs->player, screen_width, *gs->settings);
@@ -79,15 +81,17 @@ void UpdateGameScreen(GameScreen *gs, t_res *res, float dt,
 void DrawGameScreen(const GameScreen *gs, const t_res *res,
 					int screen_width, int screen_height)
 {
-	/* Fond du décor */
 	DrawSky(gs->time);
 	DrawSun(gs->sun);
-	DrawRoad(res->road, screen_width, screen_height);
-	DrawPlayer(gs->player);
+	BeginMode2D(res->camera);
+	/* Fond du décor */
+	DrawRoad(gs->road, screen_width, screen_height);
+	DrawPlayer(gs->player);	
+	EndMode2D();
 
 	/* Effets météo */
-	DrawWeather((t_weather *)&gs->weather);  /* Cast pour enlever le const */
-
+	DrawWeather((t_weather *)&gs->weather); /* Cast pour enlever le const */
+	
 	/* HUD – Vola / heure */
 	DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8, DARKGRAY);
 	DrawRectangleRounded((Rectangle){20, 10, 100, 20}, 0.8f, 8, GREEN);
@@ -95,10 +99,10 @@ void DrawGameScreen(const GameScreen *gs, const t_res *res,
 	DrawTime(gs->time);
 
 	/* Modules UI */
-	DrawMinimap((t_minimap *)&gs->minimap, screen_width, screen_height);  /* Cast pour enlever le const */
-	DrawInventoryUI((t_inventory *)&gs->inventory);  /* Cast pour enlever le const */
-	DrawMissionStatus((t_mission_list *)&gs->missions, gs->settings);  /* Cast pour enlever le const */
-	DrawShopPanel((t_shop_panel *)&gs->shop);  /* Cast pour enlever le const */
+	DrawMinimap((t_minimap *)&gs->minimap, screen_width, screen_height); /* Cast pour enlever le const */
+	DrawInventoryUI((t_inventory *)&gs->inventory);						 /* Cast pour enlever le const */
+	DrawMissionStatus((t_mission_list *)&gs->missions, gs->settings);	 /* Cast pour enlever le const */
+	DrawShopPanel((t_shop_panel *)&gs->shop);							 /* Cast pour enlever le const */
 
 	/* Raccourcis clavier affichés en bas */
 	DrawText(TextFormat("[%s] Inventaire  [%s] Missions  [%s] Minimap  [%s] Boutique  [%s] Quitter",
@@ -117,6 +121,7 @@ void UnloadGameScreen(GameScreen *gs)
 	UnloadInventoryUI(&gs->inventory);
 	UnloadMinimap(&gs->minimap);
 	UnloadWeather(&gs->weather);
+	UnloadTexture(gs->road);
 	/* Les pointeurs settings/data appartiennent à main, on ne les libère pas */
 	gs->settings = NULL;
 	gs->data = NULL;

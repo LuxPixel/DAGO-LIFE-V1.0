@@ -65,16 +65,10 @@ typedef struct s_music_manager
 
 typedef struct s_res
 {
+	Camera2D camera;
+
 	Vector2 mouse_pos;
-
-	char text_to_show[20];
-
 	GameState current_state;
-
-	Texture2D lux_company_logo;
-	Texture2D raylib_logo;
-
-	Texture2D road;
 
 	bool audio_initialized;
 	t_music_manager *music_manager;

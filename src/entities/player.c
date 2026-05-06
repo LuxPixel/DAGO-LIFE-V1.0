@@ -48,10 +48,11 @@ void UpdatePlayer(Player *p, int screen_width, Settings settings)
         p->state = IDLE;
         p->anim_timer = 0;
     }
-
+    (void)screen_width;
     // Limite écran
-    if (p->position.x < 15)
-        p->position.x = 15;
-    if (p->position.x > screen_width - 15)
-        p->position.x = screen_width - 15;
+    /* DesactivE la limite Ecran*/
+    // if (p->position.x < 15)
+        // p->position.x = 15;
+    // if (p->position.x > screen_width - 15)
+        // p->position.x = screen_width - 15;
 }

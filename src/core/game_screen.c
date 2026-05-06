@@ -2,10 +2,17 @@
 
 static void DrawRoad(Texture2D road, int screen_width, int screen_height)
 {
-	int height = screen_height * 0.36f;
-	Rectangle src = {0, 0, road.width, road.height};
-	Rectangle dst = {0, screen_height - height, screen_width, height};
-	DrawTexturePro(road, src, dst, (Vector2){0, 0}, 0, WHITE);
+    int roadHeight = screen_height * 0.36f;
+    
+    // Calculer combien de textures entières tiennent à l'écran + 1
+    int texturesNeeded = (screen_width / road.width) + 2;  // +2 pour sécurité
+    
+    for (int i = 0; i < texturesNeeded; i++)
+    {
+        Rectangle dst = {i * road.width, screen_height - roadHeight, road.width, roadHeight};
+        DrawTexturePro(road, (Rectangle){0, 0, road.width, road.height}, 
+                       dst, (Vector2){0, 0}, 0, WHITE);
+    }
 }
 
 void InitGameScreen(GameScreen *gs, Settings *settings, t_data *data,

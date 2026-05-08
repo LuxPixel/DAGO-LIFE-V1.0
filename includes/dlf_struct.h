@@ -2,6 +2,7 @@
 #define DLF_STRUCT_H
 
 #include "raylib.h"
+#include "settings.h"
 
 typedef struct s_resolution
 {
@@ -14,17 +15,34 @@ typedef enum
 {
 	LOGO_SCREEN,
 	INTRO,
+	MAIN_MENU,
 	GAME_SCREEN,
 	SETTINGS_SCREEN,
 	GAME_OVER_MENU
 } GameState;
 
-typedef enum
+typedef struct
 {
-	PLAYER_WALK,
-	GAME_NAME_ZOOM,
-	GAME_READY_TO_START,
-} IntroState;
+	int selected;		 // bouton sélectionné (0=Jouer, 1=Options, 2=Quitter)
+	float title_alpha;	 // fade-in du titre
+	float btn_alpha;	 // fade-in des boutons
+	float hover_anim[3]; // animation hover de chaque bouton
+} t_main_menu;
+
+typedef struct
+{
+	Theme theme;
+	Settings *settings;
+	bool is_redefining_left;
+	bool is_redefining_right;
+	bool is_redefining_inventory;
+	bool is_redefining_minimap;
+	bool is_redefining_shop;
+	bool is_redefining_mission;
+	bool is_redefining_quit;
+	bool done;
+	bool applied; // true si l'utilisateur a cliqué Appliquer
+} t_settings_ui;
 
 typedef enum
 {
@@ -47,17 +65,10 @@ typedef struct s_music_manager
 
 typedef struct s_res
 {
-	char text_to_show[20];
+	Camera2D camera;
 
+	Vector2 mouse_pos;
 	GameState current_state;
-	IntroState current_substate;
-
-	Texture2D lux_company_logo;
-	Texture2D raylib_logo;
-	Texture2D cover_image;
-	Texture2D game_over_image;
-
-	Texture2D road;
 
 	bool audio_initialized;
 	t_music_manager *music_manager;
@@ -69,7 +80,7 @@ typedef struct s_data
 	int money;
 } t_data;
 
-typedef struct s_player
+typedef struct
 {
 	Vector2 position;
 	PlayerState state;
@@ -77,13 +88,13 @@ typedef struct s_player
 	int direction;
 	float anim_timer;
 	float anim_period;
-} t_player;
+} Player;
 
-typedef struct s_button
+typedef struct
 {
 	Rectangle rect;
 	const char *text;
-} t_button;
+} Button;
 
 // INVENTORY
 
@@ -166,23 +177,23 @@ typedef struct s_shop_panel
 
 typedef struct s_themes
 {
-    Color bg;
-    Color panel;
-    Color button;
-    Color button_hover;
-    Color text;
-    Color accent;
-    Color shadow;
-    Font font;
+	Color bg;
+	Color panel;
+	Color button;
+	Color button_hover;
+	Color text;
+	Color accent;
+	Color shadow;
+	Font font;
 } t_themes;
 
 typedef struct s_settings
 {
-    int resolution_id;
-    bool is_fullscreen;
-    float volume;
-    int left_touch;
-    int right_touch;
+	int resolution_id;
+	bool is_fullscreen;
+	float volume;
+	int left_touch;
+	int right_touch;
 } t_settings;
 
 #endif

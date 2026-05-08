@@ -1,9 +1,10 @@
 #include "../../includes/dlf.h"
 
 const t_resolution resolutions[3] = {
-	{800, 600, "800x600"},
 	{1024, 768, "1024x768"},
-	{1280, 720, "1280x720"}};
+	{1280, 720, "1280x720"},
+	{1920, 1080, "1920x1080"},
+};
 
 void LoadData(t_data *data)
 {
@@ -39,18 +40,17 @@ void SaveData(t_data *data)
 	fclose(file);
 }
 
-void LoadResources(t_res *res)
+void LoadResources(t_res *res, int screen_width, int screen_height)
 {
 	memset(res, 0, sizeof(t_res));
 
 	res->current_state = LOGO_SCREEN;
 
-	res->raylib_logo = LoadTextureFromFile("assets/images/raylib_logo.png");
-	res->lux_company_logo = LoadTextureFromFile("assets/images/lux_company_logo.png");
-	res->cover_image = LoadTextureFromFile("assets/images/dago_life_cover.png");
-	res->game_over_image = LoadTextureFromFile("assets/images/game_over.png");
-
-	res->road = LoadTextureFromFile("assets/images/road_00.png");
+	// Camera initialization
+	res->camera = (Camera2D){0};
+	res->camera.offset = (Vector2){screen_width / 2, screen_height / 2};
+	res->camera.target = (Vector2){screen_width / 2, screen_height / 2};
+	res->camera.zoom = 1.0f;
 
 	res->audio_initialized = IsAudioDeviceReady();
 	const char *playlist[] = {
@@ -65,13 +65,6 @@ void LoadResources(t_res *res)
 
 void UnloadResources(t_res *res)
 {
-	UnloadTexture(res->raylib_logo);
-	UnloadTexture(res->lux_company_logo);
-	UnloadTexture(res->cover_image);
-	UnloadTexture(res->game_over_image);
-
-	UnloadTexture(res->road);
-
 	if (res->audio_initialized)
 		UnloadAllAudios(res->music_manager);
 }

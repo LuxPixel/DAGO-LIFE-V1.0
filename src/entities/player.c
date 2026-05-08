@@ -1,6 +1,6 @@
 #include "../../includes/dlf.h"
 
-void InitPlayer(t_player *p, int screen_width, int screen_height)
+void InitPlayer(Player *p, int screen_width, int screen_height)
 {
     p->position = (Vector2){screen_width / 2, screen_height * 0.75};
     p->state = IDLE;
@@ -10,7 +10,7 @@ void InitPlayer(t_player *p, int screen_width, int screen_height)
     p->anim_period = 0.15f;
 }
 
-void DrawPlayer(t_player p)
+void DrawPlayer(Player p)
 {
     float base_height = 80;
     float base_width = 30;
@@ -18,7 +18,7 @@ void DrawPlayer(t_player p)
     DrawRectangle(p.position.x - base_width / 2, p.position.y - base_height / 2, base_width, base_height, RED);
 }
 
-void UpdatePlayer(t_player *p, int screen_width, t_settings settings)
+void UpdatePlayer(Player *p, int screen_width, Settings settings)
 {
     float dt = GetFrameTime();
     bool moving = false;
@@ -48,10 +48,11 @@ void UpdatePlayer(t_player *p, int screen_width, t_settings settings)
         p->state = IDLE;
         p->anim_timer = 0;
     }
-
+    (void)screen_width;
     // Limite écran
-    if (p->position.x < 15)
-        p->position.x = 15;
-    if (p->position.x > screen_width - 15)
-        p->position.x = screen_width - 15;
+    /* DesactivE la limite Ecran*/
+    // if (p->position.x < 15)
+        // p->position.x = 15;
+    // if (p->position.x > screen_width - 15)
+        // p->position.x = screen_width - 15;
 }

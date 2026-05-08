@@ -16,14 +16,14 @@ SRC_DAGO = src/core/data_management.c src/core/main.c src/entities/player.c src/
 			src/entities/timecycle.c src/core/transition_behaviour.c src/core/music_manager.c\
 			src/entities/weather.c src/core/inventory.c src/ui/inventory_ui.c \
 			src/core/secondary_mission.c src/ui/sellnbuy_panel.c src/ui/minimap.c \
-			src/ui/settings_ui.c src/ui/key_management.c src/core/settings_menu.c \
-			src/core/data_management.c src/utils/raylib_utils.c src/core/music_manager.c
+			src/ui/settings_ui.c src/ui/main_menu.c src/ui/key_management.c \
+			src/core/game_screen.c src/core/logo_screen.c src/core/intro.c src/core/over.c
 
-# Générer la liste des fichiers objets pour chaque cible
+# Générer la liste des fichiers objets
 # La structure des dossiers .o copiera celle de src/
 OBJ_DAGO = $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC_DAGO))
 
-all: $(TARGET_DAGO) $(TARGET_SETTINGS)
+all: $(TARGET_DAGO)
 
 # Règles de compilation des exécutables
 $(TARGET_DAGO): $(OBJ_DAGO)
@@ -57,14 +57,21 @@ norm:
 fix-norm:
 	bash scripts/auto_fix_norm.sh
 
-# Créer un package de release (Create release package)
-dist: $(SRC_DAGO) $(SRC_SETTINGS)
+# Créer un package de release 
+dist: all
 	@echo "Création de l'archive de distribution..."
 	@echo "Compilation en mode statique..."
 	$(CC) $(DISTCFLAGS) -o $(TARGET_DAGO) $(SRC_DAGO) $(LDFLAGS) $(DISTLIBS)
 	@echo "Compilation réussi"
 	@mkdir release/
 	@cp $(TARGET_DAGO) release/
+	@RAYLIB_PATH=$$(ldd $(TARGET_DAGO) | grep libraylib.so | awk '{print $$3}'); \
+	if [ -n "$$RAYLIB_PATH" ] && [ -f "$$RAYLIB_PATH" ]; then \
+		echo "Copie de $$RAYLIB_PATH vers release/lib/"; \
+		cp "$$RAYLIB_PATH" release/lib/; \
+	else \
+		echo "Avertissement: impossible de trouver libraylib.so. Veuillez vérifier votre installation."; \
+	fi
 	@cp -r assets release/
 	@cp docs/NORM.md release/
 	@cp README.md release/

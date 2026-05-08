@@ -54,7 +54,7 @@ void CheckMissionProgress(t_mission_list *ml, t_inventory *inv,
 	}
 }
 
-void DrawMissionStatus(t_mission_list *ml)
+void	DrawMissionStatus(t_mission_list *ml, Settings *settings)
 {
 	int i;
 	int y;
@@ -65,7 +65,7 @@ void DrawMissionStatus(t_mission_list *ml)
 	int py;
 	Color c;
 
-	if (IsKeyPressed(KEY_J))
+	if (IsKeyPressed(settings->key_mission))
 		ml->ui_open = !ml->ui_open;
 	if (!ml->ui_open)
 		return;
@@ -99,6 +99,6 @@ void DrawMissionStatus(t_mission_list *ml)
 		y += 60;
 		i++;
 	}
-	DrawText("[J] Fermer", px + panel_w - 100, py + panel_h - 20,
-			 12, GRAY);
+	DrawText("[Missions] Fermer", px + panel_w - 130, py + panel_h - 20,
+		12, GRAY);
 }

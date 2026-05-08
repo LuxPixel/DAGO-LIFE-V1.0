@@ -40,13 +40,13 @@ void InitShopPanel(t_shop_panel *sp)
 												(Rectangle){bx, by + 300, 200, 80}, BLUE, PANEL_CLOSED);
 }
 
-t_panel_state UpdateShopPanel(t_shop_panel *sp)
+t_panel_state	UpdateShopPanel(t_shop_panel *sp, Settings *settings)
 {
 	Vector2 mouse;
 	t_panel_btn *curr;
 	Color hover;
 
-	if (IsKeyPressed(KEY_E))
+	if (IsKeyPressed(settings->key_shop))
 		sp->active = !sp->active;
 	if (!sp->active)
 		return (PANEL_CLOSED);
@@ -103,8 +103,8 @@ void DrawShopPanel(t_shop_panel *sp)
 		DrawText(curr->word, text_x, text_y, font_size, WHITE);
 		curr = curr->next;
 	}
-	DrawText("[E] Fermer", sp->bg_rect.x + sp->bg_rect.width - 110,
-			 sp->bg_rect.y + sp->bg_rect.height - 25, 12, GRAY);
+	DrawText("[Boutique] Fermer", sp->bg_rect.x + sp->bg_rect.width - 130,
+		sp->bg_rect.y + sp->bg_rect.height - 25, 12, GRAY);
 }
 
 void FreeShopPanel(t_shop_panel *sp)

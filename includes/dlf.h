@@ -64,8 +64,8 @@ void UnloadWeather(t_weather *w);
 
 // Inventory functions (logic)
 void InitInventory(t_inventory *inv, int capacity);
-t_inv_item *NewInvItem(int id, const char *nom, int prix, int qty);
-void AddInvItem(t_inventory *inv, t_inv_item *item);
+Item *NewInvItem(int id, const char *nom, int prix, int qty);
+void AddInvItem(t_inventory *inv, Item *item);
 bool BuyItem(t_inventory *inv, int *money, int id,
 			 const char *nom, int prix, int qty);
 bool SellItem(t_inventory *inv, int *money, int id, int qty);

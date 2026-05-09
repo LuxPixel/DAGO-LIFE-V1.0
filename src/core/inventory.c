@@ -8,11 +8,11 @@ void InitInventory(t_inventory *inv, int capacity)
 	inv->ui_open = false;
 }
 
-t_inv_item *NewInvItem(int id, const char *nom, int prix, int qty)
+Item *NewInvItem(int id, const char *nom, int prix, int qty)
 {
-	t_inv_item *item;
+	Item *item;
 
-	item = malloc(sizeof(t_inv_item));
+	item = malloc(sizeof(Item));
 	if (!item)
 		return (NULL);
 	item->id = id;
@@ -25,9 +25,9 @@ t_inv_item *NewInvItem(int id, const char *nom, int prix, int qty)
 	return (item);
 }
 
-void AddInvItem(t_inventory *inv, t_inv_item *item)
+void AddInvItem(t_inventory *inv, Item *item)
 {
-	t_inv_item *curr;
+	Item *curr;
 
 	if (!item)
 		return;
@@ -62,7 +62,7 @@ void AddInvItem(t_inventory *inv, t_inv_item *item)
 bool BuyItem(t_inventory *inv, int *money, int id,
 			 const char *nom, int prix, int qty)
 {
-	t_inv_item *item;
+	Item *item;
 
 	if (*money < prix)
 		return (false);
@@ -76,8 +76,8 @@ bool BuyItem(t_inventory *inv, int *money, int id,
 
 bool SellItem(t_inventory *inv, int *money, int id, int qty)
 {
-	t_inv_item *curr;
-	t_inv_item *prev;
+	Item *curr;
+	Item *prev;
 	int prix_vente;
 
 	prev = NULL;
@@ -110,8 +110,8 @@ bool SellItem(t_inventory *inv, int *money, int id, int qty)
 
 void FreeInventory(t_inventory *inv)
 {
-	t_inv_item *curr;
-	t_inv_item *tmp;
+	Item *curr;
+	Item *tmp;
 
 	curr = inv->items;
 	while (curr)

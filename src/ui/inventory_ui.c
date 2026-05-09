@@ -22,7 +22,7 @@ static void DrawSlotGrid(t_inventory *inv, int start_x, int start_y)
 	int i;
 	int x;
 	int y;
-	t_inv_item *item;
+	Item *item;
 
 	slot_size = 64;
 	padding = 5;

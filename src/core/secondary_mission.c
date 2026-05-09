@@ -17,7 +17,7 @@ void CheckMissionProgress(t_mission_list *ml, t_inventory *inv,
 						  int *money)
 {
 	int i;
-	t_inv_item *item;
+	Item *item;
 	int total_items;
 
 	i = 0;

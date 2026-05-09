@@ -98,19 +98,19 @@ typedef struct
 
 // INVENTORY
 
-typedef struct s_inv_item
+typedef struct Item
 {
 	int id;
 	char nom[50];
 	int prix;
 	int quantite;
 	Texture2D image;
-	struct s_inv_item *next;
-} t_inv_item;
+	struct Item *next;
+} Item;
 
 typedef struct s_inventory
 {
-	t_inv_item *items;
+	Item *items;
 	int nb_items;
 	int capacity;
 	bool ui_open;

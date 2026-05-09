@@ -91,7 +91,7 @@ void UnloadMinimap(t_minimap *mm);
 void InitMissions(t_mission_list *ml);
 void CheckMissionProgress(t_mission_list *ml, t_inventory *inv,
 						  int *money);
-void DrawMissionStatus(t_mission_list *ml, Settings *settings);
+void DrawMissionStatus(t_mission_list *ml, Settings *settings, int vw, int vh);
 
 // Shop panel functions
 void InitShopPanel(t_shop_panel *sp);

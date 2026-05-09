@@ -105,7 +105,7 @@ void DrawGameScreen(const GameScreen *gs, const t_res *res)
 	/* Modules UI */
 	DrawMinimap((t_minimap *)&gs->minimap, VIRTUAL_WIDTH, VIRTUAL_HEIGHT); /* Cast pour enlever le const */
 	DrawInventoryUI((t_inventory *)&gs->inventory);						 /* Cast pour enlever le const */
-	DrawMissionStatus((t_mission_list *)&gs->missions, gs->settings);	 /* Cast pour enlever le const */
+	DrawMissionStatus((t_mission_list *)&gs->missions, gs->settings, VIRTUAL_WIDTH, VIRTUAL_HEIGHT);	 /* Cast pour enlever le const */
 	DrawShopPanel((t_shop_panel *)&gs->shop);							 /* Cast pour enlever le const */
 
 	/* Raccourcis clavier affichés en bas */

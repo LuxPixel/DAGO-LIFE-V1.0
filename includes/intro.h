@@ -19,7 +19,7 @@ typedef struct
 
 void InitIntro(Intro *intro);
 void UpdateIntro(Intro *intro, t_res *res, t_main_menu *main_menu, float dt);
-void DrawIntro(Intro intro);
+void DrawIntro(Intro intro, int vw, int vh);
 void UnloadIntro(Intro *intro);
 
 #endif

@@ -12,7 +12,7 @@ typedef struct
     int choice;
 } Over;
 
-void InitOver(Over *over);
+void InitOver(Over *over, int vw, int vh);
 void UpdateOver(Over *over, t_res *res, t_main_menu main_menu);
 void DrawOver(Over over);
 void UnloadOver(Over *over);

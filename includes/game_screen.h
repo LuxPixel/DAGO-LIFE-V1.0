@@ -20,12 +20,9 @@ typedef struct
 	Texture2D road;
 } GameScreen;
 
-void InitGameScreen(GameScreen *gs, Settings *settings, t_data *data,
-					int screen_width, int screen_height);
-void UpdateGameScreen(GameScreen *gs, t_res *res, float dt,
-					  int screen_width, int screen_height);
-void DrawGameScreen(const GameScreen *gs, const t_res *res,
-					int screen_width, int screen_height);
+void InitGameScreen(GameScreen *gs, Settings *settings, t_data *data);
+void UpdateGameScreen(GameScreen *gs, t_res *res, float dt);
+void DrawGameScreen(const GameScreen *gs, const t_res *res);
 void UnloadGameScreen(GameScreen *gs);
 
 #endif

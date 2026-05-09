@@ -21,6 +21,9 @@
 #define CONFIG_PATH "assets/data/settings.cfg"
 #define DATA_PATH "assets/data/save.dlf"
 
+#define VIRTUAL_WIDTH 1920
+#define VIRTUAL_HEIGHT 1080
+
 extern const t_resolution resolutions[3];
 
 // Player functions
@@ -29,7 +32,7 @@ void UpdatePlayer(Player *p, int screen_width, Settings settings);
 void DrawPlayer(Player p);
 
 // Resources management
-void LoadResources(t_res *res, int screen_width, int screen_height);
+void LoadResources(t_res *res);
 void UnloadResources(t_res *res);
 void LoadData(t_data *data);
 void SaveData(t_data *data);
@@ -92,7 +95,7 @@ void DrawMissionStatus(t_mission_list *ml, Settings *settings);
 
 // Shop panel functions
 void InitShopPanel(t_shop_panel *sp);
-t_panel_state UpdateShopPanel(t_shop_panel *sp, Settings *settings);
+t_panel_state UpdateShopPanel(t_shop_panel *sp, Settings *settings, t_res res);
 void DrawShopPanel(t_shop_panel *sp);
 void FreeShopPanel(t_shop_panel *sp);
 
@@ -101,13 +104,13 @@ void InitTheme(Theme *theme);
 void DrawButton(Rectangle r, const char *text, bool survol, Theme theme);
 void DrawCursor(Rectangle bar, float value, Theme theme);
 void InitSettingsUI(t_settings_ui *sui, Settings *settings);
-bool UpdateSettingsUI(t_settings_ui *sui);
-void DrawSettingsUI(t_settings_ui *sui);
+bool UpdateSettingsUI(t_settings_ui *sui, t_res res);
+void DrawSettingsUI(t_settings_ui *sui, t_res res);
 void UnloadSettingsUI(t_settings_ui *sui);
 
 // Main menu functions
 void InitMainMenu(t_main_menu *mm);
-void UpdateMainMenu(t_main_menu *mm, float dt, GameState *state, bool *quit);
+void UpdateMainMenu(t_main_menu *mm, float dt, GameState *state, bool *quit, t_res res);
 void DrawMainMenu(t_main_menu *mm, Font font, int screen_w, int screen_h);
 
 #endif

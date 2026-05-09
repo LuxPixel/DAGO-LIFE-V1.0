@@ -29,10 +29,9 @@ static Rectangle MenuButtonRect(int index, int screen_w, int screen_h) {
     return (Rectangle){x, y, BTN_W, BTN_H};
 }
 
-void UpdateMainMenu(t_main_menu *mm, float dt, GameState *state, bool *quit) {
+void UpdateMainMenu(t_main_menu *mm, float dt, GameState *state, bool *quit, t_res res) {
     int   screen_w = GetScreenWidth();
     int   screen_h = GetScreenHeight();
-    Vector2 mouse   = GetMousePosition();
 
     /* Fade in */
     if (mm->title_alpha < 1.0f) mm->title_alpha += dt * 1.5f;
@@ -49,7 +48,7 @@ void UpdateMainMenu(t_main_menu *mm, float dt, GameState *state, bool *quit) {
     /* Hover souris */
     for (int i = 0; i < MENU_BTN_COUNT; i++) {
         Rectangle r = MenuButtonRect(i, screen_w, screen_h);
-        bool hovered = CheckCollisionPointRec(mouse, r);
+        bool hovered = CheckCollisionPointRec(res.mouse_pos, r);
         if (hovered) mm->selected = i;
 
         /* Animation hover */
@@ -62,7 +61,7 @@ void UpdateMainMenu(t_main_menu *mm, float dt, GameState *state, bool *quit) {
     for (int i = 0; i < MENU_BTN_COUNT; i++) {
         Rectangle r = MenuButtonRect(i, screen_w, screen_h);
         if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) &&
-            CheckCollisionPointRec(mouse, r)) {
+            CheckCollisionPointRec(res.mouse_pos, r)) {
             mm->selected = i;
             confirmed = true;
         }
@@ -90,8 +89,8 @@ void DrawMainMenu(t_main_menu *mm, Font font, int screen_w, int screen_h) {
     DrawRectangle(screen_w / 2 - BTN_W / 2 - 18, 0, 3, screen_h,
         Fade((Color){200, 0, 50, 255}, 0.25f));
 
-    const char *title    = "DAGO LIFE";
-    const char *subtitle = "La vie de Dago";
+    const char *title    = GAME_TITLE;
+    const char *subtitle = "La vie chez nous";
     int   title_size     = 72;
     int   sub_size       = 22;
     float title_x        = (screen_w - MeasureText(title, title_size)) / 2.0f;

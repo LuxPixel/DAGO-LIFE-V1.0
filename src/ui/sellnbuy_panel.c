@@ -40,9 +40,8 @@ void InitShopPanel(t_shop_panel *sp)
 												(Rectangle){bx, by + 300, 200, 80}, BLUE, PANEL_CLOSED);
 }
 
-t_panel_state	UpdateShopPanel(t_shop_panel *sp, Settings *settings)
+t_panel_state	UpdateShopPanel(t_shop_panel *sp, Settings *settings, t_res res)
 {
-	Vector2 mouse;
 	t_panel_btn *curr;
 	Color hover;
 
@@ -50,12 +49,11 @@ t_panel_state	UpdateShopPanel(t_shop_panel *sp, Settings *settings)
 		sp->active = !sp->active;
 	if (!sp->active)
 		return (PANEL_CLOSED);
-	mouse = GetMousePosition();
 	hover = (Color){0, 50, 241, 255};
 	curr = sp->buttons;
 	while (curr)
 	{
-		if (CheckCollisionPointRec(mouse, curr->rectangle))
+		if (CheckCollisionPointRec(res.mouse_pos, curr->rectangle))
 		{
 			curr->color = hover;
 			if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))

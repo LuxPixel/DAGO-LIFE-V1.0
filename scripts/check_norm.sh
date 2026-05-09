@@ -15,7 +15,7 @@ echo -e "${YELLOW}Vérification de la Norme...${NC}"
 check_variables() {
     echo -e "\n${YELLOW}[1/3] Vérification des variables (snake_case)...${NC}"
     VIOLATIONS=$(find src/ includes/ -type f \( -name "*.c" -o -name "*.h" \) -exec grep -HnE "\b[a-z]+[A-Z][a-zA-Z0-9]*\b" {} + | \
-        grep -vE "Texture2D|Vector2|Color|KeyboardKey|MouseButton|Music|Sound|Image|Rectangle|Font|GameState|IntroState|PlayerState|t_player|t_settings|t_themes|t_button|t_resolution|t_res|t_data|t_time|t_sky|t_sun|CheckKeyName|InitPlayer|UpdatePlayer|DrawPlayer|LoadResources|UnloadResources|LoadData|SaveData|LoadTextureFromFile|ChangeSelect|MousePressed|CenterTextPositionX|CenterTextPositionY|AlphaFadingValue|InitTimeCycle|UpdateTime|UpdateSky|UpdateSun|DrawTime|DrawSky|DrawSun|InitTheme|DrawButton|DrawCursor|LoadSettings|SaveSettings|baseSize")
+        grep -vE "Texture2D|Vector2|Color|KeyboardKey|MouseButton|Music|Sound|Image|Rectangle|Font|GameState|IntroState|PlayerState|t_player|Settings|Themes|t_button|Resolution|Res|Data|t_time|t_sky|t_sun|CheckKeyName|InitPlayer|UpdatePlayer|DrawPlayer|LoadResources|UnloadResources|LoadData|SaveData|LoadTextureFromFile|ChangeSelect|MousePressed|CenterTextPositionX|CenterTextPositionY|AlphaFadingValue|InitTimeCycle|UpdateTime|UpdateSky|UpdateSun|DrawTime|DrawSky|DrawSun|InitTheme|DrawButton|DrawCursor|LoadSettings|SaveSettings|baseSize")
     
     if [ -n "$VIOLATIONS" ]; then
         echo -e "${RED}Violations détectées (Variables devant être en snake_case):${NC}"

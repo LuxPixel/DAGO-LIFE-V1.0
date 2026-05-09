@@ -1,19 +1,19 @@
 #include "../../includes/dlf.h"
 
-void InitMissions(t_mission_list *ml)
+void InitMissions(MissionList *ml)
 {
-	memset(ml, 0, sizeof(t_mission_list));
+	memset(ml, 0, sizeof(MissionList));
 	ml->count = 3;
 	ml->ui_open = false;
-	ml->missions[0] = (t_mission){1, "Collecteur de Vary",
+	ml->missions[0] = (Mission){1, "Collecteur de Vary",
 								  "Collectez 3 Vary et 1 Hena", false, 1000, 1, 3};
-	ml->missions[1] = (t_mission){2, "Marchand ambulant",
+	ml->missions[1] = (Mission){2, "Marchand ambulant",
 								  "Achetez 5 objets differents", false, 500, 0, 5};
-	ml->missions[2] = (t_mission){3, "Explorateur",
+	ml->missions[2] = (Mission){3, "Explorateur",
 								  "Parcourez toute la carte", false, 750, 0, 0};
 }
 
-void CheckMissionProgress(t_mission_list *ml, t_inventory *inv,
+void CheckMissionProgress(MissionList *ml, Inventory *inv,
 						  int *money)
 {
 	int i;
@@ -54,7 +54,7 @@ void CheckMissionProgress(t_mission_list *ml, t_inventory *inv,
 	}
 }
 
-void	DrawMissionStatus(t_mission_list *ml, Settings *settings)
+void	DrawMissionStatus(MissionList *ml, Settings *settings)
 {
 	int i;
 	int y;

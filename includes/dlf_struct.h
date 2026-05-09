@@ -9,7 +9,7 @@ typedef struct s_resolution
 	int width;
 	int height;
 	const char *name;
-} t_resolution;
+} Resolution;
 
 typedef enum
 {
@@ -27,7 +27,7 @@ typedef struct
 	float title_alpha;	 // fade-in du titre
 	float btn_alpha;	 // fade-in des boutons
 	float hover_anim[3]; // animation hover de chaque bouton
-} t_main_menu;
+} MainMenu;
 
 typedef struct
 {
@@ -42,7 +42,7 @@ typedef struct
 	bool is_redefining_quit;
 	bool done;
 	bool applied; // true si l'utilisateur a cliqué Appliquer
-} t_settings_ui;
+} SettingsUI;
 
 typedef enum
 {
@@ -61,7 +61,7 @@ typedef struct s_music_manager
 	bool in_transition;
 	float transition_time;
 	float transition_duration;
-} t_music_manager;
+} MusicManager;
 
 typedef struct s_res
 {
@@ -71,14 +71,14 @@ typedef struct s_res
 	GameState current_state;
 
 	bool audio_initialized;
-	t_music_manager *music_manager;
-} t_res;
+	MusicManager *music_manager;
+} Res;
 
 typedef struct s_data
 {
 	int life;
 	int money;
-} t_data;
+} Data;
 
 typedef struct
 {
@@ -108,30 +108,29 @@ typedef struct Item
 	struct Item *next;
 } Item;
 
-typedef struct s_inventory
+typedef struct
 {
 	Item *items;
 	int nb_items;
 	int capacity;
 	bool ui_open;
 	Texture2D slot_texture;
-} t_inventory;
+} Inventory;
 
 // MINIMAP
 
-typedef struct s_minimap
+typedef struct
 {
 	bool active;
 	Texture2D loc_tex;
 	float loc_x;
 	float loc_y;
 	Color loc_color;
-} t_minimap;
+} Minimap;
 
 // SECONDARY MISSIONS
 
-typedef struct s_mission
-{
+typedef struct {
 	int id;
 	char nom[100];
 	char description[256];
@@ -139,14 +138,14 @@ typedef struct s_mission
 	int reward;
 	int required_item_id;
 	int required_quantity;
-} t_mission;
+} Mission;
 
-typedef struct s_mission_list
+typedef struct
 {
-	t_mission missions[10];
+	Mission missions[10];
 	int count;
 	bool ui_open;
-} t_mission_list;
+} MissionList;
 
 // SHOP PANEL
 
@@ -156,26 +155,26 @@ typedef enum
 	PANEL_BUY,
 	PANEL_SELL,
 	PANEL_TALK
-} t_panel_state;
+} PanelState;
 
-typedef struct s_panel_btn
+typedef struct PanelButton
 {
 	char *word;
 	Color color;
 	Rectangle rectangle;
-	t_panel_state state;
-	struct s_panel_btn *next;
-} t_panel_btn;
+	PanelState state;
+	struct PanelButton *next;
+} PanelButton;
 
-typedef struct s_shop_panel
+typedef struct
 {
 	bool active;
-	t_panel_state current_state;
-	t_panel_btn *buttons;
+	PanelState current_state;
+	PanelButton *buttons;
 	Rectangle bg_rect;
-} t_shop_panel;
+} ShopPanel;
 
-typedef struct s_themes
+typedef struct
 {
 	Color bg;
 	Color panel;
@@ -185,15 +184,6 @@ typedef struct s_themes
 	Color accent;
 	Color shadow;
 	Font font;
-} t_themes;
-
-typedef struct s_settings
-{
-	int resolution_id;
-	bool is_fullscreen;
-	float volume;
-	int left_touch;
-	int right_touch;
-} t_settings;
+} Themes;
 
 #endif

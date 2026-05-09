@@ -12,7 +12,7 @@ static const char *LABELS[MENU_BTN_COUNT] = {
     "QUITTER"
 };
 
-void InitMainMenu(t_main_menu *mm) {
+void InitMainMenu(MainMenu *mm) {
     mm->selected      = 0;
     mm->title_alpha   = 0.0f;
     mm->btn_alpha     = 0.0f;
@@ -29,7 +29,7 @@ static Rectangle MenuButtonRect(int index, int screen_w, int screen_h) {
     return (Rectangle){x, y, BTN_W, BTN_H};
 }
 
-void UpdateMainMenu(t_main_menu *mm, float dt, GameState *state, bool *quit) {
+void UpdateMainMenu(MainMenu *mm, float dt, GameState *state, bool *quit) {
     int   screen_w = GetScreenWidth();
     int   screen_h = GetScreenHeight();
     Vector2 mouse   = GetMousePosition();
@@ -83,7 +83,7 @@ void UpdateMainMenu(t_main_menu *mm, float dt, GameState *state, bool *quit) {
     }
 }
 
-void DrawMainMenu(t_main_menu *mm, Font font, int screen_w, int screen_h) {
+void DrawMainMenu(MainMenu *mm, Font font, int screen_w, int screen_h) {
     DrawRectangleGradientV(0, 0, screen_w, screen_h,
         (Color){10, 10, 25, 255}, (Color){20, 10, 40, 255});
 

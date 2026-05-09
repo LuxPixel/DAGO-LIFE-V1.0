@@ -37,7 +37,7 @@ void DrawCursor(Rectangle bar, float value, Theme theme)
 }
 
 
-void InitSettingsUI(t_settings_ui *sui, Settings *settings) {
+void InitSettingsUI(SettingsUI *sui, Settings *settings) {
     InitTheme(&sui->theme);
     sui->settings         = settings;
     sui->is_redefining_left  = false;
@@ -51,7 +51,7 @@ void InitSettingsUI(t_settings_ui *sui, Settings *settings) {
     sui->applied          = false;
 }
 
-bool UpdateSettingsUI(t_settings_ui *sui) {
+bool UpdateSettingsUI(SettingsUI *sui) {
     int width  = GetScreenWidth();
     int height = GetScreenHeight();
     Vector2 mouse_pos = GetMousePosition();
@@ -197,7 +197,7 @@ bool UpdateSettingsUI(t_settings_ui *sui) {
     return sui->done;
 }
 
-void DrawSettingsUI(t_settings_ui *sui) {
+void DrawSettingsUI(SettingsUI *sui) {
     int width  = GetScreenWidth();
     int height = GetScreenHeight();
     Theme theme = sui->theme;
@@ -286,6 +286,6 @@ void DrawSettingsUI(t_settings_ui *sui) {
                14, 1, Fade(theme.text, 0.5f));
 }
 
-void UnloadSettingsUI(t_settings_ui *sui) {
+void UnloadSettingsUI(SettingsUI *sui) {
     UnloadFont(sui->theme.font);
 }

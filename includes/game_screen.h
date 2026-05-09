@@ -8,23 +8,23 @@ typedef struct
 	t_time time;
 	t_sun sun;
 	Player player;
-	t_weather weather;
-	t_inventory inventory;
-	t_minimap minimap;
-	t_mission_list missions;
-	t_shop_panel shop;
+	Weather weather;
+	Inventory inventory;
+	Minimap minimap;
+	MissionList missions;
+	ShopPanel shop;
 
 	Settings *settings;
-	t_data *data;
+	Data *data;
 
 	Texture2D road;
 } GameScreen;
 
-void InitGameScreen(GameScreen *gs, Settings *settings, t_data *data,
+void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 					int screen_width, int screen_height);
-void UpdateGameScreen(GameScreen *gs, t_res *res, float dt,
+void UpdateGameScreen(GameScreen *gs, Res *res, float dt,
 					  int screen_width, int screen_height);
-void DrawGameScreen(const GameScreen *gs, const t_res *res,
+void DrawGameScreen(const GameScreen *gs, const Res *res,
 					int screen_width, int screen_height);
 void UnloadGameScreen(GameScreen *gs);
 

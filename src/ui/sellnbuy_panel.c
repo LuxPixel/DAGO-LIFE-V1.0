@@ -1,11 +1,11 @@
 #include "../../includes/dlf.h"
 
-static t_panel_btn *NewPanelBtn(char *word, Rectangle rect,
-								Color color, t_panel_state state)
+static PanelButton *NewPanelBtn(char *word, Rectangle rect,
+								Color color, PanelState state)
 {
-	t_panel_btn *btn;
+	PanelButton *btn;
 
-	btn = malloc(sizeof(t_panel_btn));
+	btn = malloc(sizeof(PanelButton));
 	if (!btn)
 		return (NULL);
 	btn->word = word;
@@ -16,7 +16,7 @@ static t_panel_btn *NewPanelBtn(char *word, Rectangle rect,
 	return (btn);
 }
 
-void InitShopPanel(t_shop_panel *sp)
+void InitShopPanel(ShopPanel *sp)
 {
 	int sw;
 	int sh;
@@ -40,10 +40,10 @@ void InitShopPanel(t_shop_panel *sp)
 												(Rectangle){bx, by + 300, 200, 80}, BLUE, PANEL_CLOSED);
 }
 
-t_panel_state	UpdateShopPanel(t_shop_panel *sp, Settings *settings)
+PanelState	UpdateShopPanel(ShopPanel *sp, Settings *settings)
 {
 	Vector2 mouse;
-	t_panel_btn *curr;
+	PanelButton *curr;
 	Color hover;
 
 	if (IsKeyPressed(settings->key_shop))
@@ -73,9 +73,9 @@ t_panel_state	UpdateShopPanel(t_shop_panel *sp, Settings *settings)
 	return (sp->current_state);
 }
 
-void DrawShopPanel(t_shop_panel *sp)
+void DrawShopPanel(ShopPanel *sp)
 {
-	t_panel_btn *curr;
+	PanelButton *curr;
 	int text_len;
 	int text_x;
 	int text_y;
@@ -107,10 +107,10 @@ void DrawShopPanel(t_shop_panel *sp)
 		sp->bg_rect.y + sp->bg_rect.height - 25, 12, GRAY);
 }
 
-void FreeShopPanel(t_shop_panel *sp)
+void FreeShopPanel(ShopPanel *sp)
 {
-	t_panel_btn *curr;
-	t_panel_btn *tmp;
+	PanelButton *curr;
+	PanelButton *tmp;
 
 	curr = sp->buttons;
 	while (curr)

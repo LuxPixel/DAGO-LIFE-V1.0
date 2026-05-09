@@ -4,15 +4,15 @@ int main(void)
 {
 	SetTraceLogLevel(LOG_WARNING);
 
-	t_res res;
+	Res res;
 	GameScreen game_screen;
 	LogoScreen logo_screen;
 	Intro intro;
 	Over over;
 	Settings settings;
-	t_data data;
-	t_main_menu main_menu;
-	t_settings_ui settings_ui;
+	Data data;
+	MainMenu main_menu;
+	SettingsUI settings_ui;
 	float dt;
 	bool quit_game;
 

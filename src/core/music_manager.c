@@ -1,8 +1,8 @@
 #include "../../includes/dlf.h"
 
-t_music_manager *InitAudioManager(const char **files, int nb_files)
+MusicManager *InitAudioManager(const char **files, int nb_files)
 {
-    t_music_manager *music_manager = malloc(sizeof(t_music_manager));
+    MusicManager *music_manager = malloc(sizeof(MusicManager));
     if (!music_manager)
         return NULL;
 
@@ -20,7 +20,7 @@ t_music_manager *InitAudioManager(const char **files, int nb_files)
     return music_manager;
 }
 
-void NextMusic(t_music_manager *music_manager)
+void NextMusic(MusicManager *music_manager)
 {
     if (!music_manager || music_manager->musics_count == 0)
         return;
@@ -39,7 +39,7 @@ void NextMusic(t_music_manager *music_manager)
     }
 }
 
-void UnloadAllAudios(t_music_manager *music_manager)
+void UnloadAllAudios(MusicManager *music_manager)
 {
     if (!music_manager)
         return;

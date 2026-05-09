@@ -1,12 +1,12 @@
 #include "../../includes/dlf.h"
 
-const t_resolution resolutions[3] = {
+const Resolution resolutions[3] = {
 	{1024, 768, "1024x768"},
 	{1280, 720, "1280x720"},
 	{1920, 1080, "1920x1080"},
 };
 
-void LoadData(t_data *data)
+void LoadData(Data *data)
 {
 	FILE *file = fopen(DATA_PATH, "rb");
 	if (!file)
@@ -26,7 +26,7 @@ void LoadData(t_data *data)
 	fclose(file);
 }
 
-void SaveData(t_data *data)
+void SaveData(Data *data)
 {
 	FILE *file = fopen(DATA_PATH, "wb");
 	if (!file)
@@ -40,9 +40,9 @@ void SaveData(t_data *data)
 	fclose(file);
 }
 
-void LoadResources(t_res *res, int screen_width, int screen_height)
+void LoadResources(Res *res, int screen_width, int screen_height)
 {
-	memset(res, 0, sizeof(t_res));
+	memset(res, 0, sizeof(Res));
 
 	res->current_state = LOGO_SCREEN;
 
@@ -63,7 +63,7 @@ void LoadResources(t_res *res, int screen_width, int screen_height)
 		TraceLog(LOG_WARNING, "AUDIO: Device initialization failed. Running without audio.");
 }
 
-void UnloadResources(t_res *res)
+void UnloadResources(Res *res)
 {
 	if (res->audio_initialized)
 		UnloadAllAudios(res->music_manager);

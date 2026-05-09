@@ -13,7 +13,7 @@ typedef struct
 } Over;
 
 void InitOver(Over *over);
-void UpdateOver(Over *over, t_res *res, t_main_menu main_menu);
+void UpdateOver(Over *over, Res *res, MainMenu main_menu);
 void DrawOver(Over over);
 void UnloadOver(Over *over);
 

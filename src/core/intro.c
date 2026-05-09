@@ -8,7 +8,7 @@ void InitIntro(Intro *intro)
 	intro->cover_scale = 0.0f;
 }
 
-void UpdateIntro(Intro *intro, t_res *res, t_main_menu *main_menu, float dt)
+void UpdateIntro(Intro *intro, Res *res, MainMenu *main_menu, float dt)
 {
 	switch (intro->current_substate)
 	{

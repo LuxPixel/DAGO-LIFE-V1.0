@@ -1,6 +1,6 @@
 #include "../../includes/dlf.h"
 
-void InitMinimap(t_minimap *mm, int screen_w, int screen_h)
+void InitMinimap(Minimap *mm, int screen_w, int screen_h)
 {
 	mm->active = true;
 	if (FileExists("assets/images/loc.png"))
@@ -12,7 +12,7 @@ void InitMinimap(t_minimap *mm, int screen_w, int screen_h)
 	mm->loc_color = WHITE;
 }
 
-void	UpdateMinimap(t_minimap *mm, float player_x,
+void	UpdateMinimap(Minimap *mm, float player_x,
 		int screen_w, int screen_h, Settings *settings)
 {
 	float half_w;
@@ -38,7 +38,7 @@ void	UpdateMinimap(t_minimap *mm, float player_x,
 	(void)screen_h;
 }
 
-void DrawMinimap(t_minimap *mm, int screen_w, int screen_h)
+void DrawMinimap(Minimap *mm, int screen_w, int screen_h)
 {
 	int bar_y;
 
@@ -61,7 +61,7 @@ void DrawMinimap(t_minimap *mm, int screen_w, int screen_h)
 	DrawText("[Carte]", screen_w - 170, screen_h - 70, 12, GRAY);
 }
 
-void UnloadMinimap(t_minimap *mm)
+void UnloadMinimap(Minimap *mm)
 {
 	if (mm->loc_tex.id > 0)
 		UnloadTexture(mm->loc_tex);

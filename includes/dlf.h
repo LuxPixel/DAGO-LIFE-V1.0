@@ -21,7 +21,7 @@
 #define CONFIG_PATH "assets/data/settings.cfg"
 #define DATA_PATH "assets/data/save.dlf"
 
-extern const t_resolution resolutions[3];
+extern const Resolution resolutions[3];
 
 // Player functions
 void InitPlayer(Player *p, int screen_width, int screen_height);
@@ -29,15 +29,15 @@ void UpdatePlayer(Player *p, int screen_width, Settings settings);
 void DrawPlayer(Player p);
 
 // Resources management
-void LoadResources(t_res *res, int screen_width, int screen_height);
-void UnloadResources(t_res *res);
-void LoadData(t_data *data);
-void SaveData(t_data *data);
+void LoadResources(Res *res, int screen_width, int screen_height);
+void UnloadResources(Res *res);
+void LoadData(Data *data);
+void SaveData(Data *data);
 
 // Audio Management
-t_music_manager *InitAudioManager(const char **files, int nb_files);
-void NextMusic(t_music_manager *music_manager);
-void UnloadAllAudios(t_music_manager *music_manager);
+MusicManager *InitAudioManager(const char **files, int nb_files);
+void NextMusic(MusicManager *music_manager);
+void UnloadAllAudios(MusicManager *music_manager);
 
 // Raylib functions
 Texture2D LoadTextureFromFile(const char *path);
@@ -57,57 +57,57 @@ const char *CheckKeyName(int key);
 bool AlphaFadingValue(float min, float max, float dt, float factor, float *alpha);
 
 // Weather functions
-void InitWeather(t_weather *w);
-void UpdateWeather(t_weather *w, float dt);
-void DrawWeather(t_weather *w);
-void UnloadWeather(t_weather *w);
+void InitWeather(Weather *w);
+void UpdateWeather(Weather *w, float dt);
+void DrawWeather(Weather *w);
+void UnloadWeather(Weather *w);
 
 // Inventory functions (logic)
-void InitInventory(t_inventory *inv, int capacity);
+void InitInventory(Inventory *inv, int capacity);
 Item *NewInvItem(int id, const char *nom, int prix, int qty);
-void AddInvItem(t_inventory *inv, Item *item);
-bool BuyItem(t_inventory *inv, int *money, int id,
+void AddInvItem(Inventory *inv, Item *item);
+bool BuyItem(Inventory *inv, int *money, int id,
 			 const char *nom, int prix, int qty);
-bool SellItem(t_inventory *inv, int *money, int id, int qty);
-void FreeInventory(t_inventory *inv);
+bool SellItem(Inventory *inv, int *money, int id, int qty);
+void FreeInventory(Inventory *inv);
 
 // Inventory UI functions
-void InitInventoryUI(t_inventory *inv);
-void UpdateInventoryUI(t_inventory *inv, Settings *settings);
-void DrawInventoryUI(t_inventory *inv);
-void UnloadInventoryUI(t_inventory *inv);
+void InitInventoryUI(Inventory *inv);
+void UpdateInventoryUI(Inventory *inv, Settings *settings);
+void DrawInventoryUI(Inventory *inv);
+void UnloadInventoryUI(Inventory *inv);
 
 // Minimap functions
-void InitMinimap(t_minimap *mm, int screen_w, int screen_h);
-void UpdateMinimap(t_minimap *mm, float player_x,
+void InitMinimap(Minimap *mm, int screen_w, int screen_h);
+void UpdateMinimap(Minimap *mm, float player_x,
 				   int screen_w, int screen_h, Settings *settings);
-void DrawMinimap(t_minimap *mm, int screen_w, int screen_h);
-void UnloadMinimap(t_minimap *mm);
+void DrawMinimap(Minimap *mm, int screen_w, int screen_h);
+void UnloadMinimap(Minimap *mm);
 
 // Secondary mission functions
-void InitMissions(t_mission_list *ml);
-void CheckMissionProgress(t_mission_list *ml, t_inventory *inv,
+void InitMissions(MissionList *ml);
+void CheckMissionProgress(MissionList *ml, Inventory *inv,
 						  int *money);
-void DrawMissionStatus(t_mission_list *ml, Settings *settings);
+void DrawMissionStatus(MissionList *ml, Settings *settings);
 
 // Shop panel functions
-void InitShopPanel(t_shop_panel *sp);
-t_panel_state UpdateShopPanel(t_shop_panel *sp, Settings *settings);
-void DrawShopPanel(t_shop_panel *sp);
-void FreeShopPanel(t_shop_panel *sp);
+void InitShopPanel(ShopPanel *sp);
+PanelState UpdateShopPanel(ShopPanel *sp, Settings *settings);
+void DrawShopPanel(ShopPanel *sp);
+void FreeShopPanel(ShopPanel *sp);
 
 // Settings UI functions
 void InitTheme(Theme *theme);
 void DrawButton(Rectangle r, const char *text, bool survol, Theme theme);
 void DrawCursor(Rectangle bar, float value, Theme theme);
-void InitSettingsUI(t_settings_ui *sui, Settings *settings);
-bool UpdateSettingsUI(t_settings_ui *sui);
-void DrawSettingsUI(t_settings_ui *sui);
-void UnloadSettingsUI(t_settings_ui *sui);
+void InitSettingsUI(SettingsUI *sui, Settings *settings);
+bool UpdateSettingsUI(SettingsUI *sui);
+void DrawSettingsUI(SettingsUI *sui);
+void UnloadSettingsUI(SettingsUI *sui);
 
 // Main menu functions
-void InitMainMenu(t_main_menu *mm);
-void UpdateMainMenu(t_main_menu *mm, float dt, GameState *state, bool *quit);
-void DrawMainMenu(t_main_menu *mm, Font font, int screen_w, int screen_h);
+void InitMainMenu(MainMenu *mm);
+void UpdateMainMenu(MainMenu *mm, float dt, GameState *state, bool *quit);
+void DrawMainMenu(MainMenu *mm, Font font, int screen_w, int screen_h);
 
 #endif

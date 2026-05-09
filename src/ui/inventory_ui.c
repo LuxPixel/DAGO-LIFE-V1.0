@@ -1,6 +1,6 @@
 #include "../../includes/dlf.h"
 
-void InitInventoryUI(t_inventory *inv)
+void InitInventoryUI(Inventory *inv)
 {
 	if (FileExists("assets/images/inventory.png"))
 		inv->slot_texture = LoadTexture("assets/images/inventory.png");
@@ -8,13 +8,13 @@ void InitInventoryUI(t_inventory *inv)
 		inv->slot_texture = (Texture2D){0};
 }
 
-void	UpdateInventoryUI(t_inventory *inv, Settings *settings)
+void	UpdateInventoryUI(Inventory *inv, Settings *settings)
 {
 	if (IsKeyPressed(settings->key_inventory))
 		inv->ui_open = !inv->ui_open;
 }
 
-static void DrawSlotGrid(t_inventory *inv, int start_x, int start_y)
+static void DrawSlotGrid(Inventory *inv, int start_x, int start_y)
 {
 	int slot_size;
 	int padding;
@@ -67,7 +67,7 @@ static void DrawSlotGrid(t_inventory *inv, int start_x, int start_y)
 	}
 }
 
-void DrawInventoryUI(t_inventory *inv)
+void DrawInventoryUI(Inventory *inv)
 {
 	int sw;
 	int sh;
@@ -97,7 +97,7 @@ void DrawInventoryUI(t_inventory *inv)
 		12, GRAY);
 }
 
-void UnloadInventoryUI(t_inventory *inv)
+void UnloadInventoryUI(Inventory *inv)
 {
 	if (inv->slot_texture.id > 0)
 		UnloadTexture(inv->slot_texture);

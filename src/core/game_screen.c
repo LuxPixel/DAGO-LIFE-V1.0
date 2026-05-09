@@ -15,7 +15,7 @@ static void DrawRoad(Texture2D road, int screen_width, int screen_height)
     }
 }
 
-void InitGameScreen(GameScreen *gs, Settings *settings, t_data *data,
+void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 					int screen_width, int screen_height)
 {
 	/* Pointeurs externes */
@@ -52,7 +52,7 @@ void InitGameScreen(GameScreen *gs, Settings *settings, t_data *data,
 	gs->road = LoadTextureFromFile("assets/images/road_00.png");
 }
 
-void UpdateGameScreen(GameScreen *gs, t_res *res, float dt,
+void UpdateGameScreen(GameScreen *gs, Res *res, float dt,
 					  int screen_width, int screen_height)
 {
 	/* Soleil et temps */
@@ -85,7 +85,7 @@ void UpdateGameScreen(GameScreen *gs, t_res *res, float dt,
 		res->current_state = GAME_OVER_MENU;
 }
 
-void DrawGameScreen(const GameScreen *gs, const t_res *res,
+void DrawGameScreen(const GameScreen *gs, const Res *res,
 					int screen_width, int screen_height)
 {
 	DrawSky(gs->time);
@@ -97,7 +97,7 @@ void DrawGameScreen(const GameScreen *gs, const t_res *res,
 	EndMode2D();
 
 	/* Effets météo */
-	DrawWeather((t_weather *)&gs->weather); /* Cast pour enlever le const */
+	DrawWeather((Weather *)&gs->weather); /* Cast pour enlever le const */
 	
 	/* HUD – Vola / heure */
 	DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8, DARKGRAY);
@@ -106,10 +106,10 @@ void DrawGameScreen(const GameScreen *gs, const t_res *res,
 	DrawTime(gs->time);
 
 	/* Modules UI */
-	DrawMinimap((t_minimap *)&gs->minimap, screen_width, screen_height); /* Cast pour enlever le const */
-	DrawInventoryUI((t_inventory *)&gs->inventory);						 /* Cast pour enlever le const */
-	DrawMissionStatus((t_mission_list *)&gs->missions, gs->settings);	 /* Cast pour enlever le const */
-	DrawShopPanel((t_shop_panel *)&gs->shop);							 /* Cast pour enlever le const */
+	DrawMinimap((Minimap *)&gs->minimap, screen_width, screen_height); /* Cast pour enlever le const */
+	DrawInventoryUI((Inventory *)&gs->inventory);						 /* Cast pour enlever le const */
+	DrawMissionStatus((MissionList *)&gs->missions, gs->settings);	 /* Cast pour enlever le const */
+	DrawShopPanel((ShopPanel *)&gs->shop);							 /* Cast pour enlever le const */
 
 	/* Raccourcis clavier affichés en bas */
 	DrawText(TextFormat("[%s] Inventaire  [%s] Missions  [%s] Minimap  [%s] Boutique  [%s] Quitter",

@@ -12,7 +12,7 @@ void InitOver(Over *over)
     over->choice = 0;
 }
 
-void UpdateOver(Over *over, t_res *res, t_main_menu main_menu)
+void UpdateOver(Over *over, Res *res, MainMenu main_menu)
 {
     ChangeSelect(res->mouse_pos, over->buttons, 2, &over->selected_button);
     if (IsKeyPressed(KEY_DOWN))

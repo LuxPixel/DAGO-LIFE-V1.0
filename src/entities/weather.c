@@ -90,7 +90,7 @@ static void DrawSmokeParticle(Vector2 pos, float size, float alpha)
 	DrawCircleV(pos, size * 0.40f, Fade(WHITE, alpha * 0.1f));
 }
 
-static void UpdateSmoke(t_weather *w, float dt)
+static void UpdateSmoke(Weather *w, float dt)
 {
 	int i;
 
@@ -132,7 +132,7 @@ static void UpdateSmoke(t_weather *w, float dt)
 	}
 }
 
-static void DrawSmoke(t_weather *w)
+static void DrawSmoke(Weather *w)
 {
 	int i;
 
@@ -150,7 +150,7 @@ static void DrawSmoke(t_weather *w)
 
 // RAIN
 
-static void InitRain(t_weather *w)
+static void InitRain(Weather *w)
 {
 	int i;
 	int sw;
@@ -170,7 +170,7 @@ static void InitRain(t_weather *w)
 	}
 }
 
-static void UpdateRain(t_weather *w, float dt)
+static void UpdateRain(Weather *w, float dt)
 {
 	int				i;
 	int				sw;
@@ -199,7 +199,7 @@ static void UpdateRain(t_weather *w, float dt)
 	}
 }
 
-static void DrawRain(t_weather *w)
+static void DrawRain(Weather *w)
 {
 	int i;
 
@@ -238,7 +238,7 @@ static void DrawLightning(int posi, int posj, int k)
 	}
 }
 
-static void UpdateThunder(t_weather *w, float dt)
+static void UpdateThunder(Weather *w, float dt)
 {
 	w->thunder_timer += dt;
 	if (w->thunder_timer > GetRandomValue(3, 6))
@@ -251,7 +251,7 @@ static void UpdateThunder(t_weather *w, float dt)
 	}
 }
 
-static void DrawThunder(t_weather *w)
+static void DrawThunder(Weather *w)
 {
 	int sw;
 
@@ -268,9 +268,9 @@ static void DrawThunder(t_weather *w)
 
 // PUBLIC API
 
-void InitWeather(t_weather *w)
+void InitWeather(Weather *w)
 {
-	memset(w, 0, sizeof(t_weather));
+	memset(w, 0, sizeof(Weather));
 	w->fog_active = false;
 	w->smoke_active = false;
 	w->rain_active = true;
@@ -288,7 +288,7 @@ void InitWeather(t_weather *w)
 	}
 }
 
-void UpdateWeather(t_weather *w, float dt)
+void UpdateWeather(Weather *w, float dt)
 {
 	if (w->fog_active)
 	{
@@ -302,7 +302,7 @@ void UpdateWeather(t_weather *w, float dt)
 		UpdateThunder(w, dt);
 }
 
-void DrawWeather(t_weather *w)
+void DrawWeather(Weather *w)
 {
 	if (w->rain_active)
 		DrawRain(w);
@@ -316,7 +316,7 @@ void DrawWeather(t_weather *w)
 		DrawThunder(w);
 }
 
-void UnloadWeather(t_weather *w)
+void UnloadWeather(Weather *w)
 {
 	if (w->thunder_sound_loaded)
 		UnloadSound(w->thunder_sound);

@@ -72,7 +72,7 @@ typedef struct s_weather
 	bool lightning_draw;
 	Sound thunder_sound;
 	bool thunder_sound_loaded;
-} t_weather;
+} Weather;
 
 void sleep_sec(double sec);
 void InitTimeCycle(t_time *times, t_sun *sun, int screen_width, int screen_height);

@@ -18,7 +18,7 @@ typedef struct
 } Intro;
 
 void InitIntro(Intro *intro);
-void UpdateIntro(Intro *intro, t_res *res, t_main_menu *main_menu, float dt);
+void UpdateIntro(Intro *intro, Res *res, MainMenu *main_menu, float dt);
 void DrawIntro(Intro intro);
 void UnloadIntro(Intro *intro);
 

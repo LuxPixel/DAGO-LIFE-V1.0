@@ -6,15 +6,15 @@
 
 typedef struct
 {
-	t_themes theme;
+	Themes theme;
 	bool is_redefining_left;
 	bool is_redefining_right;
 	bool exit_requested;
-} t_settings_menu;
+} Settings_menu;
 
-void InitSettingsMenu(t_settings_menu *menu);
-void UpdateSettingsMenu(t_settings_menu *menu, t_settings *settings);
-void DrawSettingsMenu(const t_settings_menu *menu, const t_settings *settings);
-void CloseSettingsMenu(t_settings_menu *menu);
+void InitSettingsMenu(Settings_menu *menu);
+void UpdateSettingsMenu(Settings_menu *menu, Settings *settings);
+void DrawSettingsMenu(const Settings_menu *menu, const Settings *settings);
+void CloseSettingsMenu(Settings_menu *menu);
 
 #endif

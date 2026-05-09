@@ -1,6 +1,6 @@
 #include "../../includes/dlf.h"
 
-void InitInventory(t_inventory *inv, int capacity)
+void InitInventory(Inventory *inv, int capacity)
 {
 	inv->items = NULL;
 	inv->nb_items = 0;
@@ -25,7 +25,7 @@ Item *NewInvItem(int id, const char *nom, int prix, int qty)
 	return (item);
 }
 
-void AddInvItem(t_inventory *inv, Item *item)
+void AddInvItem(Inventory *inv, Item *item)
 {
 	Item *curr;
 
@@ -59,7 +59,7 @@ void AddInvItem(t_inventory *inv, Item *item)
 		free(item);
 }
 
-bool BuyItem(t_inventory *inv, int *money, int id,
+bool BuyItem(Inventory *inv, int *money, int id,
 			 const char *nom, int prix, int qty)
 {
 	Item *item;
@@ -74,7 +74,7 @@ bool BuyItem(t_inventory *inv, int *money, int id,
 	return (true);
 }
 
-bool SellItem(t_inventory *inv, int *money, int id, int qty)
+bool SellItem(Inventory *inv, int *money, int id, int qty)
 {
 	Item *curr;
 	Item *prev;
@@ -108,7 +108,7 @@ bool SellItem(t_inventory *inv, int *money, int id, int qty)
 	return (false);
 }
 
-void FreeInventory(t_inventory *inv)
+void FreeInventory(Inventory *inv)
 {
 	Item *curr;
 	Item *tmp;

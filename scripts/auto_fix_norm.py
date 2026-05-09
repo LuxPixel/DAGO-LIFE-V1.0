@@ -7,8 +7,8 @@ import sys
 EXCLUDES = {
     "Texture2D", "Vector2", "Color", "KeyboardKey", "MouseButton", "Music", 
     "Sound", "Image", "Rectangle", "Font", "GameState", "IntroState", 
-    "PlayerState", "t_player", "t_settings", "t_themes", "t_button", "t_resolution", 
-    "t_res", "t_data", "t_time", "t_sky", "t_sun", "CheckKeyName", 
+    "PlayerState", "t_player", "Settings", "Themes", "t_button", "Resolution", 
+    "Res", "Data", "t_time", "t_sky", "t_sun", "CheckKeyName", 
     "InitPlayer", "UpdatePlayer", "DrawPlayer", "LoadResources", 
     "UnloadResources", "LoadData", "SaveData", "LoadTextureFromFile", 
     "ChangeSelect", "MousePressed", "CenterTextPositionX", "CenterTextPositionY", 

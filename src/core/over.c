@@ -1,14 +1,12 @@
 #include "../../includes/dlf.h"
 
-void InitOver(Over *over, int vw, int vh)
+void InitOver(Over *over)
 {
-    float btn_w = vw * 0.15f;
-    float btn_h = vh * 0.055f;
-    float btn_x = (vw - btn_w) * 0.5f;
-
     over->game_over_image = LoadTextureFromFile("assets/images/game_over.png");
-    over->buttons[0] = (Button){(Rectangle){btn_x, vh * 0.52f, btn_w, btn_h}, "Hiverina"};
-    over->buttons[1] = (Button){(Rectangle){btn_x, vh * 0.52f + btn_h + 10, btn_w, btn_h}, "Hiala"};
+
+    over->buttons[0] = (Button){(Rectangle){300, 400, 200, 50}, "Hiverina"};
+    over->buttons[1] = (Button){(Rectangle){300, 460, 200, 50}, "Hiala"};
+
     over->selected_button = 0;
     over->clicked = 0;
     over->choice = 0;

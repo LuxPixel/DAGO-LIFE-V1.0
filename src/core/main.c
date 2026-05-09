@@ -52,7 +52,7 @@ int main(void)
 
 	InitLogoScreen(&logo_screen);
 	InitIntro(&intro);
-	InitOver(&over, VIRTUAL_WIDTH, VIRTUAL_HEIGHT);
+	InitOver(&over);
 
 	/* Init menu principal */
 	InitMainMenu(&main_menu);
@@ -96,8 +96,7 @@ int main(void)
 		{
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
 		}
-		if (res.audio_initialized && res.music_manager)
-			SetMusicVolume(res.music_manager->musics[res.music_manager->current_id], 0.3f);
+		SetMusicVolume(res.music_manager->musics[res.music_manager->current_id], 0.3);
 		switch (res.current_state)
 		{
 		case LOGO_SCREEN:
@@ -149,7 +148,7 @@ int main(void)
 			DrawLogoScreen(logo_screen);
 			break;
 		case INTRO:
-			DrawIntro(intro, VIRTUAL_WIDTH, VIRTUAL_HEIGHT);
+			DrawIntro(intro);
 			break;
 		case MAIN_MENU:
 			DrawMainMenu(&main_menu, GetFontDefault(), VIRTUAL_WIDTH, VIRTUAL_HEIGHT);
@@ -182,11 +181,9 @@ int main(void)
 	UnloadIntro(&intro);
 	UnloadOver(&over);
 	UnloadGameScreen(&game_screen);
+	UnloadResources(&res);
 	if (res.audio_initialized)
-	{
-		UnloadAllAudios(res.music_manager); // streams d'abord
-		CloseAudioDevice();					// device ensuite
-	}
+		CloseAudioDevice();
 	CloseWindow();
 	return (0);
 }

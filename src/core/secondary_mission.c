@@ -54,21 +54,28 @@ void CheckMissionProgress(t_mission_list *ml, t_inventory *inv,
 	}
 }
 
-void DrawMissionStatus(t_mission_list *ml, Settings *settings, int vw, int vh)
+void	DrawMissionStatus(t_mission_list *ml, Settings *settings)
 {
-    int panel_w = vw * 0.28f;   // ~540px sur 1920
-    int panel_h = vh * 0.06f + ml->count * (int)(vh * 0.065f);
-    int px = (vw - panel_w) / 2;
-    int py = (int)(vh * 0.06f);
 	int i;
 	int y;
+	int sw;
+	int panel_w;
+	int panel_h;
+	int px;
+	int py;
 	Color c;
 
 	if (IsKeyPressed(settings->key_mission))
 		ml->ui_open = !ml->ui_open;
 	if (!ml->ui_open)
 		return;
-    DrawRectangle(0, 0, vw, vh, (Color){0, 0, 0, 120});
+	sw = GetScreenWidth();
+	panel_w = 400;
+	panel_h = 50 + ml->count * 60;
+	px = (sw - panel_w) / 2;
+	py = 60;
+	DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(),
+				  (Color){0, 0, 0, 120});
 	DrawRectangleRounded((Rectangle){px, py, panel_w, panel_h},
 						 0.05f, 8, (Color){40, 40, 50, 230});
 	DrawRectangleRoundedLinesEx((Rectangle){px, py, panel_w, panel_h},

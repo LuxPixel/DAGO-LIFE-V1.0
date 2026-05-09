@@ -13,8 +13,8 @@ void UpdateIntro(Intro *intro, t_res *res, t_main_menu *main_menu, float dt)
 	switch (intro->current_substate)
 	{
 	case PLAYER_WALK:
-		if (intro->player_x <= VIRTUAL_WIDTH * 0.5)
-			intro->player_x += ((VIRTUAL_WIDTH * 0.5) / 5) * dt;
+		if (intro->player_x <= GetScreenWidth() * 0.5)
+			intro->player_x += ((GetScreenWidth() * 0.5) / 5) * dt;
 		else
 			intro->current_substate = GAME_NAME_ZOOM;
 		break;

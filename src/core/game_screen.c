@@ -15,17 +15,18 @@ static void DrawRoad(Texture2D road, int screen_width, int screen_height)
     }
 }
 
-void InitGameScreen(GameScreen *gs, Settings *settings, t_data *data)
+void InitGameScreen(GameScreen *gs, Settings *settings, t_data *data,
+					int screen_width, int screen_height)
 {
 	/* Pointeurs externes */
 	gs->settings = settings;
 	gs->data = data;
 
 	/* Cycle jour/nuit et soleil */
-	InitTimeCycle(&gs->time, &gs->sun, VIRTUAL_WIDTH, VIRTUAL_HEIGHT);
+	InitTimeCycle(&gs->time, &gs->sun, screen_width, screen_height);
 
 	/* Joueur – dépend des settings pour les touches */
-	InitPlayer(&gs->player, VIRTUAL_WIDTH, VIRTUAL_HEIGHT);
+	InitPlayer(&gs->player, screen_width, screen_height);
 
 	/* Météo */
 	InitWeather(&gs->weather);
@@ -35,7 +36,7 @@ void InitGameScreen(GameScreen *gs, Settings *settings, t_data *data)
 	InitInventoryUI(&gs->inventory); /* La fonction n'accepte qu'un seul argument */
 
 	/* Mini‑carte */
-	InitMinimap(&gs->minimap, VIRTUAL_WIDTH, VIRTUAL_HEIGHT);
+	InitMinimap(&gs->minimap, screen_width, screen_height);
 
 	/* Missions */
 	InitMissions(&gs->missions);
@@ -51,21 +52,22 @@ void InitGameScreen(GameScreen *gs, Settings *settings, t_data *data)
 	gs->road = LoadTextureFromFile("assets/images/road_00.png");
 }
 
-void UpdateGameScreen(GameScreen *gs, t_res *res, float dt)
+void UpdateGameScreen(GameScreen *gs, t_res *res, float dt,
+					  int screen_width, int screen_height)
 {
 	/* Soleil et temps */
 	UpdateTime(&gs->time, dt);
-	UpdateSun(&gs->sun, gs->time, VIRTUAL_WIDTH, VIRTUAL_HEIGHT); /* Passage par valeur, pas par pointeur */
+	UpdateSun(&gs->sun, gs->time, screen_width, screen_height); /* Passage par valeur, pas par pointeur */
 
 	/* Joueur */
-	UpdatePlayer(&gs->player, VIRTUAL_WIDTH, *gs->settings);
+	UpdatePlayer(&gs->player, screen_width, *gs->settings);
 
 	/* Modules additionnels */
 	UpdateWeather(&gs->weather, dt);
 	UpdateInventoryUI(&gs->inventory, gs->settings);
 	UpdateMinimap(&gs->minimap, gs->player.position.x,
-				  VIRTUAL_WIDTH, VIRTUAL_HEIGHT, gs->settings);
-	UpdateShopPanel(&gs->shop, gs->settings, *res);
+				  screen_width, screen_height, gs->settings);
+	UpdateShopPanel(&gs->shop, gs->settings);
 	CheckMissionProgress(&gs->missions, &gs->inventory, &gs->data->money);
 
 	/* Touches météo F1‑F4 */
@@ -83,13 +85,14 @@ void UpdateGameScreen(GameScreen *gs, t_res *res, float dt)
 		res->current_state = GAME_OVER_MENU;
 }
 
-void DrawGameScreen(const GameScreen *gs, const t_res *res)
+void DrawGameScreen(const GameScreen *gs, const t_res *res,
+					int screen_width, int screen_height)
 {
 	DrawSky(gs->time);
 	DrawSun(gs->sun);
 	BeginMode2D(res->camera);
 	/* Fond du décor */
-	DrawRoad(gs->road, VIRTUAL_WIDTH, VIRTUAL_HEIGHT);
+	DrawRoad(gs->road, screen_width, screen_height);
 	DrawPlayer(gs->player);	
 	EndMode2D();
 
@@ -103,7 +106,7 @@ void DrawGameScreen(const GameScreen *gs, const t_res *res)
 	DrawTime(gs->time);
 
 	/* Modules UI */
-	DrawMinimap((t_minimap *)&gs->minimap, VIRTUAL_WIDTH, VIRTUAL_HEIGHT); /* Cast pour enlever le const */
+	DrawMinimap((t_minimap *)&gs->minimap, screen_width, screen_height); /* Cast pour enlever le const */
 	DrawInventoryUI((t_inventory *)&gs->inventory);						 /* Cast pour enlever le const */
 	DrawMissionStatus((t_mission_list *)&gs->missions, gs->settings);	 /* Cast pour enlever le const */
 	DrawShopPanel((t_shop_panel *)&gs->shop);							 /* Cast pour enlever le const */
@@ -115,7 +118,7 @@ void DrawGameScreen(const GameScreen *gs, const t_res *res)
 						CheckKeyName(gs->settings->key_minimap),
 						CheckKeyName(gs->settings->key_shop),
 						CheckKeyName(gs->settings->key_quit)),
-			 10, VIRTUAL_HEIGHT - 18, 12, (Color){200, 200, 200, 150});
+			 10, screen_height - 18, 12, (Color){200, 200, 200, 150});
 }
 
 void UnloadGameScreen(GameScreen *gs)

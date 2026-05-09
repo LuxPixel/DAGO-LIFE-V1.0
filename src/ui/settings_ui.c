@@ -51,9 +51,10 @@ void InitSettingsUI(t_settings_ui *sui, Settings *settings) {
     sui->applied          = false;
 }
 
-bool UpdateSettingsUI(t_settings_ui *sui, t_res res) {
+bool UpdateSettingsUI(t_settings_ui *sui) {
     int width  = GetScreenWidth();
     int height = GetScreenHeight();
+    Vector2 mouse_pos = GetMousePosition();
 
     Rectangle panel        = {(float)width*0.12f, (float)height*0.10f,
                                (float)width*0.76f, (float)height*0.78f};
@@ -62,8 +63,8 @@ bool UpdateSettingsUI(t_settings_ui *sui, t_res res) {
     Rectangle right_arrow  = {resolution_rec.x + resolution_rec.width + 10,
                                resolution_rec.y, 40, 34};
 
-    bool left_sur  = CheckCollisionPointRec(res.mouse_pos, left_arrow);
-    bool right_sur = CheckCollisionPointRec(res.mouse_pos, right_arrow);
+    bool left_sur  = CheckCollisionPointRec(mouse_pos, left_arrow);
+    bool right_sur = CheckCollisionPointRec(mouse_pos, right_arrow);
 
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
         if (left_sur)  sui->settings->resolution_id = (sui->settings->resolution_id + 2) % 3;
@@ -72,8 +73,8 @@ bool UpdateSettingsUI(t_settings_ui *sui, t_res res) {
 
     Rectangle bar_volume = {panel.x + 220, panel.y + 220, panel.width*0.45f, 20};
     if (IsMouseButtonDown(MOUSE_LEFT_BUTTON) &&
-        CheckCollisionPointRec(res.mouse_pos, bar_volume)) {
-        float t = (res.mouse_pos.x - bar_volume.x) / bar_volume.width;
+        CheckCollisionPointRec(mouse_pos, bar_volume)) {
+        float t = (mouse_pos.x - bar_volume.x) / bar_volume.width;
         if (t < 0) t = 0;
         if (t > 1) t = 1;
         sui->settings->volume = t;
@@ -133,7 +134,7 @@ bool UpdateSettingsUI(t_settings_ui *sui, t_res res) {
     }
 
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
-        if (CheckCollisionPointRec(res.mouse_pos, apply_button)) {
+        if (CheckCollisionPointRec(mouse_pos, apply_button)) {
             /* Appliquer : sauvegarder ET redimensionner la fenêtre */
             SaveSettings(sui->settings);
 
@@ -163,28 +164,28 @@ bool UpdateSettingsUI(t_settings_ui *sui, t_res res) {
             }
             sui->applied = true;
             sui->done    = true;
-        } else if (CheckCollisionPointRec(res.mouse_pos, back_button)) {
+        } else if (CheckCollisionPointRec(mouse_pos, back_button)) {
             sui->done = true;
-        } else if (CheckCollisionPointRec(res.mouse_pos, left_touch_rec)) {
+        } else if (CheckCollisionPointRec(mouse_pos, left_touch_rec)) {
             sui->is_redefining_left = true;
-        } else if (CheckCollisionPointRec(res.mouse_pos, right_touch_rec)) {
+        } else if (CheckCollisionPointRec(mouse_pos, right_touch_rec)) {
             sui->is_redefining_right = true;
-        } else if (CheckCollisionPointRec(res.mouse_pos, inv_touch_rec)) {
+        } else if (CheckCollisionPointRec(mouse_pos, inv_touch_rec)) {
             sui->is_redefining_inventory = true;
-        } else if (CheckCollisionPointRec(res.mouse_pos, map_touch_rec)) {
+        } else if (CheckCollisionPointRec(mouse_pos, map_touch_rec)) {
             sui->is_redefining_minimap = true;
-        } else if (CheckCollisionPointRec(res.mouse_pos, shop_touch_rec)) {
+        } else if (CheckCollisionPointRec(mouse_pos, shop_touch_rec)) {
             sui->is_redefining_shop = true;
-        } else if (CheckCollisionPointRec(res.mouse_pos, miss_touch_rec)) {
+        } else if (CheckCollisionPointRec(mouse_pos, miss_touch_rec)) {
             sui->is_redefining_mission = true;
-        } else if (CheckCollisionPointRec(res.mouse_pos, quit_touch_rec)) {
+        } else if (CheckCollisionPointRec(mouse_pos, quit_touch_rec)) {
             sui->is_redefining_quit = true;
         }
         /* Fullscreen toggles */
-        if (CheckCollisionPointRec(res.mouse_pos,
+        if (CheckCollisionPointRec(mouse_pos,
             (Rectangle){panel.x + 220, panel.y + 150, 22, 22}))
             sui->settings->is_fullscreen = true;
-        if (CheckCollisionPointRec(res.mouse_pos,
+        if (CheckCollisionPointRec(mouse_pos,
             (Rectangle){panel.x + 405, panel.y + 150, 22, 22}))
             sui->settings->is_fullscreen = false;
     }
@@ -196,11 +197,12 @@ bool UpdateSettingsUI(t_settings_ui *sui, t_res res) {
     return sui->done;
 }
 
-void DrawSettingsUI(t_settings_ui *sui, t_res res) {
+void DrawSettingsUI(t_settings_ui *sui) {
     int width  = GetScreenWidth();
     int height = GetScreenHeight();
     Theme theme = sui->theme;
     Settings *s = sui->settings;
+    Vector2 mouse_pos = GetMousePosition();
 
     Rectangle panel        = {(float)width*0.12f, (float)height*0.10f,
                                (float)width*0.76f, (float)height*0.78f};
@@ -213,10 +215,10 @@ void DrawSettingsUI(t_settings_ui *sui, t_res res) {
     Rectangle apply_button = {panel.x + panel.width - 320, panel.y + panel.height - 80, 140, 50};
     Rectangle back_button  = {panel.x + panel.width - 160, panel.y + panel.height - 80, 140, 50};
 
-    bool left_sur    = CheckCollisionPointRec(res.mouse_pos, left_arrow);
-    bool right_sur   = CheckCollisionPointRec(res.mouse_pos, right_arrow);
-    bool survol_apply = CheckCollisionPointRec(res.mouse_pos, apply_button);
-    bool survol_back  = CheckCollisionPointRec(res.mouse_pos, back_button);
+    bool left_sur    = CheckCollisionPointRec(mouse_pos, left_arrow);
+    bool right_sur   = CheckCollisionPointRec(mouse_pos, right_arrow);
+    bool survol_apply = CheckCollisionPointRec(mouse_pos, apply_button);
+    bool survol_back  = CheckCollisionPointRec(mouse_pos, back_button);
 
     ClearBackground(theme.bg);
     DrawRectangleRounded(panel, 0.02f, 4, Fade(theme.panel, 0.95f));

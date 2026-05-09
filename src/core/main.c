@@ -39,16 +39,17 @@ int main(void)
 	}
 	else
 	{
-		InitWindow(screen_width, screen_height, GAME_TITLE);
+		InitWindow(screen_width, screen_height, "DAGO LIFE");
 	}
 
-	RenderTexture2D canvas = LoadRenderTexture(VIRTUAL_WIDTH, VIRTUAL_HEIGHT);
-	SetTextureFilter(canvas.texture, TEXTURE_FILTER_BILINEAR); // lissage
+	/* Get mouse position globally */
+	res.mouse_pos = GetMousePosition();
 
-	LoadResources(&res);
+	LoadResources(&res, screen_width, screen_height);
 	LoadData(&data);
 
-	InitGameScreen(&game_screen, &settings, &data);
+	InitGameScreen(&game_screen, &settings, &data,
+				   screen_width, screen_height);
 
 	InitLogoScreen(&logo_screen);
 	InitIntro(&intro);
@@ -64,39 +65,20 @@ int main(void)
 	}
 	quit_game = false;
 
-	float scale = 1.0f;
-	Vector2 virtualMouse = {0};
-
 	SetTargetFPS(60);
 	while (!WindowShouldClose() && !quit_game)
 	{
 		screen_width = GetScreenWidth();
 		screen_height = GetScreenHeight();
 		dt = GetFrameTime();
-
-		// Calcule l'échelle pour que le canvas rentre sans déformation
-		scale = fminf((float)screen_width / VIRTUAL_WIDTH,
-					  (float)screen_height / VIRTUAL_HEIGHT);
-
-		// Offset de centrage pour l'affichage
-		float offsetX = (screen_width - VIRTUAL_WIDTH * scale) * 0.5f;
-		float offsetY = (screen_height - VIRTUAL_HEIGHT * scale) * 0.5f;
-
-		// Conversion souris : position écran → position virtuelle
-		Vector2 rawMouse = GetMousePosition();
-		virtualMouse = (Vector2){
-			(rawMouse.x - offsetX) / scale,
-			(rawMouse.y - offsetY) / scale};
-
-		// Remplacer l'ancienne affectation pour que tout le monde utilise la souris virtuelle
-		res.mouse_pos = virtualMouse;
-
 		res.camera.target.x = game_screen.player.position.x;
+		res.camera.target.y = screen_height / 2;
 		if (res.audio_initialized)
 		{
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
 		}
 		SetMusicVolume(res.music_manager->musics[res.music_manager->current_id], 0.3);
+		res.mouse_pos = GetMousePosition();
 		switch (res.current_state)
 		{
 		case LOGO_SCREEN:
@@ -106,7 +88,7 @@ int main(void)
 			UpdateIntro(&intro, &res, &main_menu, dt);
 			break;
 		case MAIN_MENU:
-			UpdateMainMenu(&main_menu, dt, &res.current_state, &quit_game, res);
+			UpdateMainMenu(&main_menu, dt, &res.current_state, &quit_game);
 			if (res.current_state == GAME_SCREEN)
 			{
 				game_screen.player.position.x = intro.player_x;
@@ -117,7 +99,7 @@ int main(void)
 			}
 			break;
 		case SETTINGS_SCREEN:
-			if (UpdateSettingsUI(&settings_ui, res))
+			if (UpdateSettingsUI(&settings_ui))
 			{
 				/* Retour au menu principal */
 				UnloadSettingsUI(&settings_ui);
@@ -126,21 +108,14 @@ int main(void)
 			}
 			break;
 		case GAME_SCREEN:
-			UpdateGameScreen(&game_screen, &res, dt);
+			UpdateGameScreen(&game_screen, &res, dt,
+							 screen_width, screen_height);
 			break;
 		case GAME_OVER_MENU:
 			UpdateOver(&over, &res, main_menu);
 			break;
 		}
-		BeginTextureMode(canvas);
-		// La caméra doit maintenant être pensée dans l'espace virtuel
-		// On la recadre à chaque frame (car l'offset doit correspondre à la texture virtuelle)
-		res.camera.offset = (Vector2){VIRTUAL_WIDTH / 2.0f, VIRTUAL_HEIGHT / 2.0f};
-		res.camera.zoom = 1.0f; // on ne touche pas au zoom, tout est en pixels virtuels
-
-		// Le target.x suit le joueur, target.y doit être une coordonnée monde, PAS screen_height
-		// Ici, centre vertical fixe dans le monde. Tu peux le laisser à 0 ou ajuster.
-		res.camera.target = (Vector2){game_screen.player.position.x, 0};
+		BeginDrawing();
 		ClearBackground(BLACK);
 		switch (res.current_state)
 		{
@@ -151,13 +126,14 @@ int main(void)
 			DrawIntro(intro);
 			break;
 		case MAIN_MENU:
-			DrawMainMenu(&main_menu, GetFontDefault(), VIRTUAL_WIDTH, VIRTUAL_HEIGHT);
+			DrawMainMenu(&main_menu, GetFontDefault(), screen_width, screen_height);
 			break;
 		case SETTINGS_SCREEN:
-			DrawSettingsUI(&settings_ui, res);
+			DrawSettingsUI(&settings_ui);
 			break;
 		case GAME_SCREEN:
-			DrawGameScreen(&game_screen, &res);
+			DrawGameScreen(&game_screen, &res,
+						   screen_width, screen_height);
 			break;
 		case GAME_OVER_MENU:
 			DrawOver(over);
@@ -166,13 +142,6 @@ int main(void)
 		default:
 			break;
 		}
-		EndTextureMode();
-		// --- AFFICHAGE DE LA TEXTURE SUR L'ÉCRAN RÉEL ---
-		BeginDrawing();
-		ClearBackground(BLACK); // ou une couleur de fond pour les bandes
-		Rectangle src = {0, 0, (float)canvas.texture.width, -(float)canvas.texture.height};
-		Rectangle dst = {offsetX, offsetY, VIRTUAL_WIDTH * scale, VIRTUAL_HEIGHT * scale};
-		DrawTexturePro(canvas.texture, src, dst, (Vector2){0, 0}, 0.0f, WHITE);
 		EndDrawing();
 	}
 

@@ -4,7 +4,7 @@ int main(void)
 {
 	SetTraceLogLevel(LOG_WARNING);
 
-	Res res;
+		Res res;
 	GameScreen game_screen;
 	LogoScreen logo_screen;
 	Intro intro;
@@ -18,38 +18,37 @@ int main(void)
 
 	LoadSettings(&settings);
 
-	int screen_width = resolutions[settings.resolution_id].width;
-	int screen_height = resolutions[settings.resolution_id].height;
+	res.screen.width = resolutions[settings.resolution_id].width;
+	res.screen.height = resolutions[settings.resolution_id].height;
 
 	InitAudioDevice();
 
 	if (settings.is_fullscreen)
 	{
 		SetConfigFlags(FLAG_WINDOW_HIDDEN);
-		InitWindow(screen_width, screen_height, GAME_TITLE);
+		InitWindow(res.screen.width, res.screen.height, GAME_TITLE);
 
 		int monitor = GetCurrentMonitor();
-		screen_width = GetMonitorWidth(monitor);
-		screen_height = GetMonitorHeight(monitor);
+		res.screen.width = GetMonitorWidth(monitor);
+		res.screen.height = GetMonitorHeight(monitor);
 
 		CloseWindow();
 
-		InitWindow(screen_width, screen_height, GAME_TITLE);
+		InitWindow(res.screen.width, res.screen.height, GAME_TITLE);
 		ToggleFullscreen();
 	}
 	else
 	{
-		InitWindow(screen_width, screen_height, "DAGO LIFE");
+		InitWindow(res.screen.width, res.screen.height, "DAGO LIFE");
 	}
 
 	/* Get mouse position globally */
 	res.mouse_pos = GetMousePosition();
 
-	LoadResources(&res, screen_width, screen_height);
+	LoadResources(&res);
 	LoadData(&data);
 
-	InitGameScreen(&game_screen, &settings, &data,
-				   screen_width, screen_height);
+	InitGameScreen(&game_screen, &settings, &data, res.screen);
 
 	InitLogoScreen(&logo_screen);
 	InitIntro(&intro);
@@ -68,11 +67,11 @@ int main(void)
 	SetTargetFPS(60);
 	while (!WindowShouldClose() && !quit_game)
 	{
-		screen_width = GetScreenWidth();
-		screen_height = GetScreenHeight();
+		res.screen.width = GetScreenWidth();
+		res.screen.height = GetScreenHeight();
 		dt = GetFrameTime();
 		res.camera.target.x = game_screen.player.position.x;
-		res.camera.target.y = screen_height / 2;
+		res.camera.target.y = res.screen.height / 2;
 		if (res.audio_initialized)
 		{
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
@@ -108,8 +107,7 @@ int main(void)
 			}
 			break;
 		case GAME_SCREEN:
-			UpdateGameScreen(&game_screen, &res, dt,
-							 screen_width, screen_height);
+			UpdateGameScreen(&game_screen, &res, dt, res.screen);
 			break;
 		case GAME_OVER_MENU:
 			UpdateOver(&over, &res, main_menu);
@@ -126,14 +124,13 @@ int main(void)
 			DrawIntro(intro);
 			break;
 		case MAIN_MENU:
-			DrawMainMenu(&main_menu, GetFontDefault(), screen_width, screen_height);
+			DrawMainMenu(&main_menu, GetFontDefault(), res.screen);
 			break;
 		case SETTINGS_SCREEN:
 			DrawSettingsUI(&settings_ui);
 			break;
 		case GAME_SCREEN:
-			DrawGameScreen(&game_screen, &res,
-						   screen_width, screen_height);
+			DrawGameScreen(&game_screen, &res, res.screen);
 			break;
 		case GAME_OVER_MENU:
 			DrawOver(over);

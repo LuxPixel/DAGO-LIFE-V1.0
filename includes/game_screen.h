@@ -21,11 +21,9 @@ typedef struct
 } GameScreen;
 
 void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
-					int screen_width, int screen_height);
-void UpdateGameScreen(GameScreen *gs, Res *res, float dt,
-					  int screen_width, int screen_height);
-void DrawGameScreen(const GameScreen *gs, const Res *res,
-					int screen_width, int screen_height);
+					Screen screen);
+void UpdateGameScreen(GameScreen *gs, Res *res, float dt, Screen screen);
+void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen);
 void UnloadGameScreen(GameScreen *gs);
 
 #endif

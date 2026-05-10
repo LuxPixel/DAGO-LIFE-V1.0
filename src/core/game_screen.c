@@ -1,32 +1,32 @@
 #include "../../includes/dlf.h"
 
-static void DrawRoad(Texture2D road, int screen_width, int screen_height)
+static void DrawRoad(Texture2D road, Screen screen)
 {
-    int roadHeight = screen_height * 0.36f;
+    int roadHeight = screen.height * 0.35f;
     
     // Calculer combien de textures entières tiennent à l'écran + 1
-    int texturesNeeded = (screen_width / road.width) + 2;  // +2 pour sécurité
+    int texturesNeeded = (screen.width / road.width) + 2;  // +2 pour sécurité
     
     for (int i = 0; i < texturesNeeded; i++)
     {
-        Rectangle dst = {i * road.width, screen_height - roadHeight, road.width, roadHeight};
+        Rectangle dst = {i * road.width, screen.height - roadHeight, road.width, roadHeight};
         DrawTexturePro(road, (Rectangle){0, 0, road.width, road.height}, 
                        dst, (Vector2){0, 0}, 0, WHITE);
     }
 }
 
 void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
-					int screen_width, int screen_height)
+					Screen screen)
 {
 	/* Pointeurs externes */
 	gs->settings = settings;
 	gs->data = data;
 
 	/* Cycle jour/nuit et soleil */
-	InitTimeCycle(&gs->time, &gs->sun, screen_width, screen_height);
+	InitTimeCycle(&gs->time, &gs->sun, screen.width, screen.height);
 
 	/* Joueur – dépend des settings pour les touches */
-	InitPlayer(&gs->player, screen_width, screen_height);
+	InitPlayer(&gs->player, screen.width, screen.height);
 
 	/* Météo */
 	InitWeather(&gs->weather);
@@ -36,7 +36,7 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 	InitInventoryUI(&gs->inventory); /* La fonction n'accepte qu'un seul argument */
 
 	/* Mini‑carte */
-	InitMinimap(&gs->minimap, screen_width, screen_height);
+	InitMinimap(&gs->minimap, screen.width, screen.height);
 
 	/* Missions */
 	InitMissions(&gs->missions);
@@ -52,21 +52,20 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 	gs->road = LoadTextureFromFile("assets/images/road_00.png");
 }
 
-void UpdateGameScreen(GameScreen *gs, Res *res, float dt,
-					  int screen_width, int screen_height)
+void UpdateGameScreen(GameScreen *gs, Res *res, float dt, Screen screen)
 {
 	/* Soleil et temps */
 	UpdateTime(&gs->time, dt);
-	UpdateSun(&gs->sun, gs->time, screen_width, screen_height); /* Passage par valeur, pas par pointeur */
+	UpdateSun(&gs->sun, gs->time, screen.width, screen.height); /* Passage par valeur, pas par pointeur */
 
 	/* Joueur */
-	UpdatePlayer(&gs->player, screen_width, *gs->settings);
+	UpdatePlayer(&gs->player, screen.width, *gs->settings);
 
 	/* Modules additionnels */
 	UpdateWeather(&gs->weather, dt);
 	UpdateInventoryUI(&gs->inventory, gs->settings);
 	UpdateMinimap(&gs->minimap, gs->player.position.x,
-				  screen_width, screen_height, gs->settings);
+				  screen.width, screen.height, gs->settings);
 	UpdateShopPanel(&gs->shop, gs->settings);
 	CheckMissionProgress(&gs->missions, &gs->inventory, &gs->data->money);
 
@@ -85,14 +84,13 @@ void UpdateGameScreen(GameScreen *gs, Res *res, float dt,
 		res->current_state = GAME_OVER_MENU;
 }
 
-void DrawGameScreen(const GameScreen *gs, const Res *res,
-					int screen_width, int screen_height)
+void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 {
 	DrawSky(gs->time);
 	DrawSun(gs->sun);
 	BeginMode2D(res->camera);
 	/* Fond du décor */
-	DrawRoad(gs->road, screen_width, screen_height);
+	DrawRoad(gs->road, screen);
 	DrawPlayer(gs->player);	
 	EndMode2D();
 
@@ -106,7 +104,7 @@ void DrawGameScreen(const GameScreen *gs, const Res *res,
 	DrawTime(gs->time);
 
 	/* Modules UI */
-	DrawMinimap((Minimap *)&gs->minimap, screen_width, screen_height); /* Cast pour enlever le const */
+	DrawMinimap((Minimap *)&gs->minimap, screen.width, screen.height); /* Cast pour enlever le const */
 	DrawInventoryUI((Inventory *)&gs->inventory);						 /* Cast pour enlever le const */
 	DrawMissionStatus((MissionList *)&gs->missions, gs->settings);	 /* Cast pour enlever le const */
 	DrawShopPanel((ShopPanel *)&gs->shop);							 /* Cast pour enlever le const */
@@ -118,7 +116,7 @@ void DrawGameScreen(const GameScreen *gs, const Res *res,
 						CheckKeyName(gs->settings->key_minimap),
 						CheckKeyName(gs->settings->key_shop),
 						CheckKeyName(gs->settings->key_quit)),
-			 10, screen_height - 18, 12, (Color){200, 200, 200, 150});
+			 10, screen.height - 18, 12, (Color){200, 200, 200, 150});
 }
 
 void UnloadGameScreen(GameScreen *gs)

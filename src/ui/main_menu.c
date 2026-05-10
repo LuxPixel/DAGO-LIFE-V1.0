@@ -83,19 +83,19 @@ void UpdateMainMenu(MainMenu *mm, float dt, GameState *state, bool *quit) {
     }
 }
 
-void DrawMainMenu(MainMenu *mm, Font font, int screen_w, int screen_h) {
-    DrawRectangleGradientV(0, 0, screen_w, screen_h,
+void DrawMainMenu(MainMenu *mm, Font font, Screen screen) {
+    DrawRectangleGradientV(0, 0, screen.width, screen.height,
         (Color){10, 10, 25, 255}, (Color){20, 10, 40, 255});
 
-    DrawRectangle(screen_w / 2 - BTN_W / 2 - 18, 0, 3, screen_h,
+    DrawRectangle(screen.width / 2 - BTN_W / 2 - 18, 0, 3, screen.height,
         Fade((Color){200, 0, 50, 255}, 0.25f));
 
     const char *title    = "DAGO LIFE";
     const char *subtitle = "La vie de Dago";
     int   title_size     = 72;
     int   sub_size       = 22;
-    float title_x        = (screen_w - MeasureText(title, title_size)) / 2.0f;
-    float title_y        = screen_h * 0.15f;
+    float title_x        = (screen.width - MeasureText(title, title_size)) / 2.0f;
+    float title_y        = screen.height * 0.15f;
 
  
     DrawText(title, (int)title_x + 4, (int)title_y + 4, title_size,
@@ -104,18 +104,18 @@ void DrawMainMenu(MainMenu *mm, Font font, int screen_w, int screen_h) {
     DrawText(title, (int)title_x, (int)title_y, title_size,
         Fade(WHITE, mm->title_alpha));
   
-    float sub_x = (screen_w - MeasureText(subtitle, sub_size)) / 2.0f;
+    float sub_x = (screen.width - MeasureText(subtitle, sub_size)) / 2.0f;
     DrawTextEx(font, subtitle,
         (Vector2){sub_x, title_y + title_size + 8}, sub_size, 1,
         Fade((Color){200, 160, 100, 255}, mm->title_alpha));
 
     float sep_w = 260;
-    DrawRectangle((screen_w - sep_w) / 2, (int)(title_y + title_size + 38),
+    DrawRectangle((screen.width - sep_w) / 2, (int)(title_y + title_size + 38),
         sep_w, 2, Fade((Color){200, 0, 50, 255}, mm->title_alpha));
 
    
     for (int i = 0; i < MENU_BTN_COUNT; i++) {
-        Rectangle r = MenuButtonRect(i, screen_w, screen_h);
+        Rectangle r = MenuButtonRect(i, screen.width, screen.height);
         float h     = mm->hover_anim[i];
         bool  sel   = (i == mm->selected);
 
@@ -157,11 +157,11 @@ void DrawMainMenu(MainMenu *mm, Font font, int screen_w, int screen_h) {
 
     const char *hint = "[HAUT/BAS] Naviguer   [ENTREE] Confirmer";
     int hint_size = 16;
-    float hint_x  = (screen_w - MeasureText(hint, hint_size)) / 2.0f;
-    DrawText(hint, (int)hint_x, screen_h - 30, hint_size,
+    float hint_x  = (screen.width - MeasureText(hint, hint_size)) / 2.0f;
+    DrawText(hint, (int)hint_x, screen.height - 30, hint_size,
         Fade((Color){150, 150, 170, 255}, mm->btn_alpha * 0.8f));
 
 
-    DrawText("v1.0", screen_w - 50, screen_h - 24, 14,
+    DrawText("v1.0", screen.width - 50, screen.height - 24, 14,
         Fade((Color){100, 100, 120, 255}, 0.7f));
 }

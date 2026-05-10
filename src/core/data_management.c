@@ -40,7 +40,7 @@ void SaveData(Data *data)
 	fclose(file);
 }
 
-void LoadResources(Res *res, int screen_width, int screen_height)
+void LoadResources(Res *res)
 {
 	memset(res, 0, sizeof(Res));
 
@@ -48,8 +48,8 @@ void LoadResources(Res *res, int screen_width, int screen_height)
 
 	// Camera initialization
 	res->camera = (Camera2D){0};
-	res->camera.offset = (Vector2){screen_width / 2, screen_height / 2};
-	res->camera.target = (Vector2){screen_width / 2, screen_height / 2};
+	res->camera.offset = (Vector2){res->screen.width / 2, res->screen.height / 2};
+	res->camera.target = (Vector2){res->screen.width / 2, res->screen.height / 2};
 	res->camera.zoom = 1.0f;
 
 	res->audio_initialized = IsAudioDeviceReady();

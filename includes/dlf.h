@@ -29,7 +29,7 @@ void UpdatePlayer(Player *p, int screen_width, Settings settings);
 void DrawPlayer(Player p);
 
 // Resources management
-void LoadResources(Res *res, int screen_width, int screen_height);
+void LoadResources(Res *res);
 void UnloadResources(Res *res);
 void LoadData(Data *data);
 void SaveData(Data *data);
@@ -108,6 +108,6 @@ void UnloadSettingsUI(SettingsUI *sui);
 // Main menu functions
 void InitMainMenu(MainMenu *mm);
 void UpdateMainMenu(MainMenu *mm, float dt, GameState *state, bool *quit);
-void DrawMainMenu(MainMenu *mm, Font font, int screen_w, int screen_h);
+void DrawMainMenu(MainMenu *mm, Font font, Screen screen);
 
 #endif

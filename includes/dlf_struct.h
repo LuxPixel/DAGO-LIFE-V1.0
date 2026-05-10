@@ -4,12 +4,18 @@
 #include "raylib.h"
 #include "settings.h"
 
-typedef struct s_resolution
+typedef struct
 {
 	int width;
 	int height;
 	const char *name;
 } Resolution;
+
+typedef struct
+{
+	int width;
+	int height;
+} Screen;
 
 typedef enum
 {
@@ -51,7 +57,7 @@ typedef enum
 	RUN
 } PlayerState;
 
-typedef struct s_music_manager
+typedef struct
 {
 	Music *musics;
 	int musics_count;
@@ -63,8 +69,9 @@ typedef struct s_music_manager
 	float transition_duration;
 } MusicManager;
 
-typedef struct s_res
+typedef struct
 {
+	Screen screen;
 	Camera2D camera;
 
 	Vector2 mouse_pos;
@@ -74,7 +81,7 @@ typedef struct s_res
 	MusicManager *music_manager;
 } Res;
 
-typedef struct s_data
+typedef struct
 {
 	int life;
 	int money;

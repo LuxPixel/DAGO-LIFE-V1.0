@@ -2,9 +2,9 @@
 
 int main(void)
 {
-	SetTraceLogLevel(LOG_WARNING);
+	// SetTraceLogLevel(LOG_WARNING);
 
-		Res res;
+	Res res;
 	GameScreen game_screen;
 	LogoScreen logo_screen;
 	Intro intro;
@@ -52,7 +52,7 @@ int main(void)
 
 	InitLogoScreen(&logo_screen);
 	InitIntro(&intro);
-	InitOver(&over);
+	InitOver(&over, res);
 
 	/* Init menu principal */
 	InitMainMenu(&main_menu);
@@ -133,7 +133,7 @@ int main(void)
 			DrawGameScreen(&game_screen, &res, res.screen);
 			break;
 		case GAME_OVER_MENU:
-			DrawOver(over);
+			DrawOver(over, res);
 			break;
 
 		default:

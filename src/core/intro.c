@@ -3,7 +3,7 @@
 void InitIntro(Intro *intro)
 {
 	intro->current_substate = PLAYER_WALK;
-	intro->cover_image = LoadTextureFromFile("assets/images/dago_life_cover.png");
+	intro->cover_image = LoadTextureFromFile("assets/images/cover_image.png");
 	intro->player_x = 0.0f;
 	intro->cover_scale = 0.0f;
 }
@@ -26,7 +26,7 @@ void UpdateIntro(Intro *intro, Res *res, MainMenu *main_menu, float dt)
 			intro->current_substate = GAME_READY_TO_START;
 		break;
 	case GAME_READY_TO_START:
-		if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE))
+		if (IsKeyPressed(KEY_ENTER))
 		{
 			res->current_state = MAIN_MENU;
 			InitMainMenu(main_menu);

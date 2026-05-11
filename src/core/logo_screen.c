@@ -15,6 +15,7 @@ void DrawLogoScreen(LogoScreen logo_screen)
 {
     DrawTextureEx(logo_screen.lux_company_logo, (Vector2){(GetScreenWidth() - (logo_screen.lux_company_logo.width * 0.5f)) / 2, (GetScreenHeight() - (logo_screen.lux_company_logo.height * 0.5f)) / 2}, 0.0f, 0.5f,
                   Fade(WHITE, logo_screen.alpha));
+    DrawTextureEx(logo_screen.raylib_logo, (Vector2) {10, GetScreenHeight() - logo_screen.raylib_logo.height - 10}, 0.0f, 1.0f, Fade(WHITE, logo_screen.alpha));
 }
 void UnloadLogoScreen(LogoScreen *logo_screen)
 {

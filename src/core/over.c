@@ -1,8 +1,10 @@
 #include "../../includes/dlf.h"
 
-void InitOver(Over *over)
+void InitOver(Over *over, Res res)
 {
-    over->game_over_image = LoadTextureFromFile("assets/images/game_over.png");
+    over->over_image = LoadTextureFromFile("assets/images/game_over.png");
+    over->src = (Rectangle){0.0f, 0.0f, (float)over->over_image.width, (float)over->over_image.height};
+    over->dest = (Rectangle){0.0f, 0.0f, (float)res.screen.width, (float)res.screen.height};
 
     over->buttons[0] = (Button){(Rectangle){300, 400, 200, 50}, "Hiverina"};
     over->buttons[1] = (Button){(Rectangle){300, 460, 200, 50}, "Hiala"};
@@ -34,9 +36,10 @@ void UpdateOver(Over *over, Res *res, MainMenu main_menu)
     }
 }
 
-void DrawOver(Over over)
+void DrawOver(Over over, Res res)
 {
-    DrawTexture(over.game_over_image, 0, 0, WHITE);
+    (void)res;
+    DrawTexturePro(over.over_image, over.src, over.dest, (Vector2){0.0f, 0.0f}, 0.0f, WHITE);
     for (int i = 0; i < 2; i++)
     {
         DrawRectangleRounded(over.buttons[i].rect, 0.60, 12,
@@ -53,5 +56,5 @@ void DrawOver(Over over)
 
 void UnloadOver(Over *over)
 {
-	UnloadTexture(over->game_over_image);
+    UnloadTexture(over->over_image);
 }

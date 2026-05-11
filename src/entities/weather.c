@@ -119,12 +119,12 @@ static void UpdateSmoke(Weather *w, float dt)
 	{
 		if (w->smoke[i].active)
 		{
-			w->smoke[i].wobble += 0.05f;
-			w->smoke[i].position.x += sinf(w->smoke[i].wobble) * 0.3f;
-			w->smoke[i].position.x += w->smoke[i].velocity.x;
-			w->smoke[i].position.y += w->smoke[i].velocity.y;
-			w->smoke[i].size += 0.015f;
-			w->smoke[i].alpha *= 0.992f;
+			w->smoke[i].wobble += 0.05f * dt;
+			w->smoke[i].position.x += sinf(w->smoke[i].wobble) * 0.3f * dt;
+			w->smoke[i].position.x += w->smoke[i].velocity.x * dt;
+			w->smoke[i].position.y += w->smoke[i].velocity.y * dt;
+			w->smoke[i].size += 0.015f * dt;
+			w->smoke[i].alpha *= 0.992f * dt;
 			if (w->smoke[i].alpha <= 0.005f)
 				w->smoke[i].active = false;
 		}
@@ -192,11 +192,13 @@ static void UpdateRain(Weather *w, float dt)
 		i++;
 	}
 	actual = GetTime();
-	if (!IsSoundPlaying(w->rain_sound) || (actual - time_since_begin) > 13)
+	if (w->rain_active && (!IsSoundPlaying(w->rain_sound) || (actual - time_since_begin) > 13))
 	{
 		PlaySound(w->rain_sound);
 		time_since_begin = actual;
 	}
+	if (!w->rain_active)
+		StopSound(w->rain_sound);
 }
 
 static void DrawRain(Weather *w)
@@ -320,4 +322,5 @@ void UnloadWeather(Weather *w)
 {
 	if (w->thunder_sound_loaded)
 		UnloadSound(w->thunder_sound);
+	UnloadSound(w->rain_sound);
 }

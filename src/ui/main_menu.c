@@ -58,7 +58,7 @@ void UpdateMainMenu(MainMenu *mm, float dt, GameState *state, bool *quit) {
     }
 
     /* Confirmation */
-    bool confirmed = IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE);
+    bool confirmed = IsKeyPressed(KEY_ENTER);
     for (int i = 0; i < MENU_BTN_COUNT; i++) {
         Rectangle r = MenuButtonRect(i, screen_w, screen_h);
         if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) &&

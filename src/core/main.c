@@ -2,7 +2,7 @@
 
 int main(void)
 {
-	// SetTraceLogLevel(LOG_WARNING);
+	SetTraceLogLevel(LOG_WARNING);
 
 	Res res;
 	GameScreen game_screen;
@@ -70,8 +70,6 @@ int main(void)
 		res.screen.width = GetScreenWidth();
 		res.screen.height = GetScreenHeight();
 		dt = GetFrameTime();
-		res.camera.target.x = game_screen.player.position.x;
-		res.camera.target.y = res.screen.height / 2;
 		if (res.audio_initialized)
 		{
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
@@ -107,6 +105,10 @@ int main(void)
 			}
 			break;
 		case GAME_SCREEN:
+			res.camera.target.x = game_screen.player.position.x;
+			res.camera.target.y = game_screen.player.position.y;
+			res.camera.offset.x = res.screen.width / 2;
+			res.camera.offset.y = res.screen.height / 2;
 			UpdateGameScreen(&game_screen, &res, dt, res.screen);
 			break;
 		case GAME_OVER_MENU:

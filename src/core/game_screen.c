@@ -1,15 +1,16 @@
 #include "../../includes/dlf.h"
 
-static void DrawRoad(Texture2D road, Screen screen)
+// Version améliorée pour une route "infinie" ou longue
+static void DrawRoad(Texture2D road, Screen screen, float playerX)
 {
-    int roadHeight = screen.height * 0.35f;
+    int roadHeight = screen.height * 0.3f;
+    // On commence à dessiner un peu avant le joueur
+    int startX = ((int)playerX / road.width) - 5; 
     
-    // Calculer combien de textures entières tiennent à l'écran + 1
-    int texturesNeeded = (screen.width / road.width) + 2;  // +2 pour sécurité
-    
-    for (int i = 0; i < texturesNeeded; i++)
+    for (int i = 0; i < 15; i++) // Dessine 15 segments autour du joueur
     {
-        Rectangle dst = {i * road.width, screen.height - roadHeight, road.width, roadHeight};
+        float posX = (startX + i) * road.width;
+        Rectangle dst = {posX, screen.height - roadHeight, road.width, roadHeight};
         DrawTexturePro(road, (Rectangle){0, 0, road.width, road.height}, 
                        dst, (Vector2){0, 0}, 0, WHITE);
     }
@@ -90,7 +91,7 @@ void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 	DrawSun(gs->sun);
 	BeginMode2D(res->camera);
 	/* Fond du décor */
-	DrawRoad(gs->road, screen);
+	DrawRoad(gs->road, screen, gs->player.position.x);
 	DrawPlayer(gs->player);	
 	EndMode2D();
 

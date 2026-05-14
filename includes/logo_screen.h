@@ -8,6 +8,8 @@ typedef struct
     float alpha;
     Texture2D lux_company_logo;
     Texture2D raylib_logo;
+    char *made_text;
+    int made_text_width;
 } LogoScreen;
 
 void InitLogoScreen(LogoScreen *logo_screen);

@@ -74,7 +74,7 @@ int main(void)
 		{
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
 		}
-		SetMusicVolume(res.music_manager->musics[res.music_manager->current_id], 0.3);
+		SetMusicVolume(res.music_manager->musics[res.music_manager->current_id], settings.volume);
 		res.mouse_pos = GetMousePosition();
 		switch (res.current_state)
 		{

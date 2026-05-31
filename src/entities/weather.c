@@ -124,7 +124,7 @@ static void UpdateSmoke(Weather *w, float dt)
 			w->smoke[i].position.x += w->smoke[i].velocity.x * dt;
 			w->smoke[i].position.y += w->smoke[i].velocity.y * dt;
 			w->smoke[i].size += 0.015f * dt;
-			w->smoke[i].alpha *= 0.992f * dt;
+			w->smoke[i].alpha -= 0.5f * dt;
 			if (w->smoke[i].alpha <= 0.005f)
 				w->smoke[i].active = false;
 		}

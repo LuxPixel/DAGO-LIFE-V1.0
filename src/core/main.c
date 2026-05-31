@@ -112,7 +112,7 @@ int main(void)
 			UpdateGameScreen(&game_screen, &res, dt, res.screen);
 			break;
 		case GAME_OVER_MENU:
-			UpdateOver(&over, &res, main_menu);
+			UpdateOver(&over, &res, &main_menu);
 			break;
 		}
 		BeginDrawing();

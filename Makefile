@@ -11,12 +11,12 @@ BUILD_DIR = .
 OBJ_DIR = ./objs
 
 TARGET_DAGO = $(BUILD_DIR)/dago_life
-SRC_DAGO = src/core/data_management.c src/core/main.c src/entities/player.c src/ui/mouse_func.c \
-			src/utils/raylib_utils.c src/ui/text_func.c src/core/settings_manager.c \
-			src/entities/timecycle.c src/core/transition_behaviour.c src/core/music_manager.c\
+SRC_DAGO = src/core/resource_manager.c src/core/data_persistence.c src/core/main.c src/entities/player.c src/utils/mouse_func.c \
+			src/utils/raylib_utils.c src/utils/text_func.c src/core/settings_manager.c \
+			src/entities/timecycle.c src/utils/transition_behaviour.c src/core/music_manager.c\
 			src/entities/weather.c src/core/inventory.c src/ui/inventory_ui.c \
 			src/core/secondary_mission.c src/ui/sellnbuy_panel.c src/ui/minimap.c \
-			src/ui/settings_ui.c src/ui/main_menu.c src/ui/key_management.c \
+			src/ui/settings_ui.c src/ui/main_menu.c src/utils/key_management.c \
 			src/core/game_screen.c src/core/logo_screen.c src/core/intro.c src/core/over.c
 
 # Générer la liste des fichiers objets

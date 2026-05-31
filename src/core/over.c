@@ -14,7 +14,7 @@ void InitOver(Over *over, Res res)
     over->choice = 0;
 }
 
-void UpdateOver(Over *over, Res *res, MainMenu main_menu)
+void UpdateOver(Over *over, Res *res, MainMenu *main_menu)
 {
     ChangeSelect(res->mouse_pos, over->buttons, 2, &over->selected_button);
     if (IsKeyPressed(KEY_DOWN))
@@ -27,10 +27,10 @@ void UpdateOver(Over *over, Res *res, MainMenu main_menu)
         over->choice = (over->clicked >= 0) ? over->clicked : over->selected_button;
         if (over->choice == 0)
             res->current_state = GAME_SCREEN;
-        else
+        if (over->choice == 1)
         {
             /* Retour au menu principal plutôt que quitter */
-            InitMainMenu(&main_menu);
+            InitMainMenu(main_menu);
             res->current_state = MAIN_MENU;
         }
     }

@@ -1,18 +1,14 @@
 #include "../../includes/dlf.h"
 
 // Version améliorée pour une route "infinie" ou longue
-static void DrawRoad(Texture2D road, Screen screen, float playerX)
-{
-    int roadHeight = screen.height * 0.3f;
-    // On commence à dessiner un peu avant le joueur
-    int startX = ((int)playerX / road.width) - 5; 
-    
-    for (int i = 0; i < 15; i++) // Dessine 15 segments autour du joueur
-    {
+static void DrawRoad(Texture2D road, Screen screen, float playerX) {
+    float roadHeight = screen.height * 0.3f;
+    float groundY = screen.height * 0.75f; // ou passer la position Y du joueur
+    int startX = ((int)playerX / road.width) - 5;
+    for (int i = 0; i < 15; i++) {
         float posX = (startX + i) * road.width;
-        Rectangle dst = {posX, screen.height - roadHeight, road.width, roadHeight};
-        DrawTexturePro(road, (Rectangle){0, 0, road.width, road.height}, 
-                       dst, (Vector2){0, 0}, 0, WHITE);
+        Rectangle dst = {posX, groundY - roadHeight, road.width, roadHeight};
+        DrawTexturePro(road, (Rectangle){0,0,road.width,road.height}, dst, (Vector2){0,0}, 0, WHITE);
     }
 }
 
@@ -67,7 +63,12 @@ void UpdateGameScreen(GameScreen *gs, Res *res, float dt, Screen screen)
 	UpdateInventoryUI(&gs->inventory, gs->settings);
 	UpdateMinimap(&gs->minimap, gs->player.position.x,
 				  screen.width, screen.height, gs->settings);
-	UpdateShopPanel(&gs->shop, gs->settings);
+	PanelState state = UpdateShopPanel(&gs->shop, gs->settings);
+	if (state == PANEL_BUY) {
+		// Ouvrir un sous‑menu d’achat (à implémenter)
+	} else if (state == PANEL_SELL) {
+		// Ouvrir un sous‑menu de vente
+	}
 	CheckMissionProgress(&gs->missions, &gs->inventory, &gs->data->money);
 
 	/* Touches météo F1‑F4 */

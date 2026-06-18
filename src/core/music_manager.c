@@ -12,6 +12,11 @@ MusicManager *InitAudioManager(const char **files, int nb_files)
     music_manager->is_playing = false;
 
     music_manager->musics = malloc(nb_files * sizeof(Music));
+    if (!music_manager->musics)
+    {
+        free(music_manager);
+        return NULL;
+    }
     for (int i = 0; i < nb_files; ++i)
     {
         music_manager->musics[i] = LoadMusicStream(files[i]);

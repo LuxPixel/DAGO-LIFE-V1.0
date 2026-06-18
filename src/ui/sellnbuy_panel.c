@@ -73,9 +73,9 @@ PanelState	UpdateShopPanel(ShopPanel *sp, Settings *settings)
 	return (sp->current_state);
 }
 
-void DrawShopPanel(ShopPanel *sp)
+void DrawShopPanel(const ShopPanel *sp)
 {
-	PanelButton *curr;
+	const PanelButton *curr;
 	int text_len;
 	int text_x;
 	int text_y;

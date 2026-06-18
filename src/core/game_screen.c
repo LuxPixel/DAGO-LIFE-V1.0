@@ -1,15 +1,29 @@
 #include "../../includes/dlf.h"
 
-// Version améliorée pour une route "infinie" ou longue
-static void DrawRoad(Texture2D road, Screen screen, float playerX) {
-    float roadHeight = screen.height * 0.3f;
-    float groundY = screen.height * 0.75f; // ou passer la position Y du joueur
-    int startX = ((int)playerX / road.width) - 5;
-    for (int i = 0; i < 15; i++) {
-        float posX = (startX + i) * road.width;
-        Rectangle dst = {posX, groundY - roadHeight, road.width, roadHeight};
-        DrawTexturePro(road, (Rectangle){0,0,road.width,road.height}, dst, (Vector2){0,0}, 0, WHITE);
-    }
+/* Draw a long tiled road around the player camera target. */
+static void DrawRoad(Texture2D road, Screen screen, float player_x)
+{
+	float road_height;
+	float ground_y;
+	int start_x;
+	int i;
+
+	road_height = screen.height * 0.3f;
+	ground_y = screen.height * 0.75f;
+	start_x = ((int)player_x / road.width) - 5;
+	i = 0;
+	while (i < 15)
+	{
+		float pos_x;
+		Rectangle dst;
+
+		pos_x = (start_x + i) * road.width;
+		dst = (Rectangle){pos_x, ground_y - road_height,
+						  road.width, road_height};
+		DrawTexturePro(road, (Rectangle){0, 0, road.width, road.height},
+					   dst, (Vector2){0, 0}, 0, WHITE);
+		i++;
+	}
 }
 
 void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
@@ -63,6 +77,7 @@ void UpdateGameScreen(GameScreen *gs, Res *res, float dt, Screen screen)
 	UpdateInventoryUI(&gs->inventory, gs->settings);
 	UpdateMinimap(&gs->minimap, gs->player.position.x,
 				  screen.width, screen.height, gs->settings);
+	UpdateMissionStatus(&gs->missions, gs->settings);
 	PanelState state = UpdateShopPanel(&gs->shop, gs->settings);
 	if (state == PANEL_BUY) {
 		// Ouvrir un sous‑menu d’achat (à implémenter)
@@ -106,10 +121,10 @@ void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 	DrawTime(gs->time);
 
 	/* Modules UI */
-	DrawMinimap((Minimap *)&gs->minimap, screen.width, screen.height); /* Cast pour enlever le const */
-	DrawInventoryUI((Inventory *)&gs->inventory);						 /* Cast pour enlever le const */
-	DrawMissionStatus((MissionList *)&gs->missions, gs->settings);	 /* Cast pour enlever le const */
-	DrawShopPanel((ShopPanel *)&gs->shop);							 /* Cast pour enlever le const */
+	DrawMinimap(&gs->minimap, screen.width, screen.height);
+	DrawInventoryUI(&gs->inventory);
+	DrawMissionStatus(&gs->missions);
+	DrawShopPanel(&gs->shop);
 
 	/* Raccourcis clavier affichés en bas */
 	DrawText(TextFormat("[%s] Inventaire  [%s] Missions  [%s] Minimap  [%s] Boutique  [%s] Quitter",

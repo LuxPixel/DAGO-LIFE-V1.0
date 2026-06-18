@@ -19,7 +19,8 @@ void UpdateIntro(Intro *intro, Res *res, MainMenu *main_menu, float dt)
 			intro->current_substate = GAME_NAME_ZOOM;
 		break;
 	case GAME_NAME_ZOOM:
-		NextMusic(res->music_manager);
+		if (res->audio_initialized && res->music_manager)
+			NextMusic(res->music_manager);
 		if (intro->cover_scale <= 0.5)
 			intro->cover_scale += 0.5 * dt;
 		else

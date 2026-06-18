@@ -8,11 +8,15 @@ const Resolution resolutions[3] = {
 
 void LoadResources(Res *res)
 {
+	Screen screen;
+
+	screen = res->screen;
 	memset(res, 0, sizeof(Res));
+	res->screen = screen;
 
 	res->current_state = LOGO_SCREEN;
 
-	// Camera initialization
+	/* Camera initialization */
 	res->camera = (Camera2D){0};
 	res->camera.offset = (Vector2){res->screen.width / 2, res->screen.height / 2};
 	res->camera.target = (Vector2){res->screen.width / 2, res->screen.height / 2};
@@ -31,6 +35,6 @@ void LoadResources(Res *res)
 
 void UnloadResources(Res *res)
 {
-	if (res->audio_initialized)
+	if (res->music_manager)
 		UnloadAllAudios(res->music_manager);
 }

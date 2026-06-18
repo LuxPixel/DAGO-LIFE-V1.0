@@ -14,7 +14,7 @@ void	UpdateInventoryUI(Inventory *inv, Settings *settings)
 		inv->ui_open = !inv->ui_open;
 }
 
-static void DrawSlotGrid(Inventory *inv, int start_x, int start_y)
+static void DrawSlotGrid(const Inventory *inv, int start_x, int start_y)
 {
 	int slot_size;
 	int padding;
@@ -22,7 +22,7 @@ static void DrawSlotGrid(Inventory *inv, int start_x, int start_y)
 	int i;
 	int x;
 	int y;
-	Item *item;
+	const Item *item;
 
 	slot_size = 64;
 	padding = 5;
@@ -67,7 +67,7 @@ static void DrawSlotGrid(Inventory *inv, int start_x, int start_y)
 	}
 }
 
-void DrawInventoryUI(Inventory *inv)
+void DrawInventoryUI(const Inventory *inv)
 {
 	int sw;
 	int sh;

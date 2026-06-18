@@ -57,7 +57,7 @@ int main(void)
 	/* Init menu principal */
 	InitMainMenu(&main_menu);
 
-	if (res.audio_initialized)
+	if (res.audio_initialized && res.music_manager)
 	{
 		PlayMusicStream(res.music_manager->musics[res.music_manager->current_id]);
 		res.music_manager->is_playing = true;
@@ -70,11 +70,13 @@ int main(void)
 		res.screen.width = GetScreenWidth();
 		res.screen.height = GetScreenHeight();
 		dt = GetFrameTime();
-		if (res.audio_initialized)
+		if (res.audio_initialized && res.music_manager)
 		{
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
+			res.music_manager->volume = settings.volume;
+			SetMusicVolume(res.music_manager->musics[res.music_manager->current_id],
+						   settings.volume);
 		}
-		SetMusicVolume(res.music_manager->musics[res.music_manager->current_id], settings.volume);
 		res.mouse_pos = GetMousePosition();
 		switch (res.current_state)
 		{

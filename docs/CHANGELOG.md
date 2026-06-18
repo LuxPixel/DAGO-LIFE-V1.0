@@ -32,3 +32,10 @@
 - [NEW] Ajout de commande (make fix-norm) pour auto-correction.
 - [NEW] Creation workflow  pour qu a chaque  git push, GitHub ira compiler votre jeu et vérifier la norme automatiquement !
 - [STABLE] Creation des dossiers necessaires pour que le code soit modulable
+
+## Milestone 4
+
+- [FIX] Conservation de la resolution pendant le chargement des ressources.
+- [FIX] Securisation des acces au gestionnaire de musique.
+- [BUILD] Alignement du workflow de release avec la sortie `dago_life` du Makefile.
+- [REFACTOR] Separation des mises a jour UI et du rendu pour missions, inventaire, minimap et boutique.

@@ -54,7 +54,13 @@ void CheckMissionProgress(MissionList *ml, Inventory *inv,
 	}
 }
 
-void	DrawMissionStatus(MissionList *ml, Settings *settings)
+void	UpdateMissionStatus(MissionList *ml, Settings *settings)
+{
+	if (IsKeyPressed(settings->key_mission))
+		ml->ui_open = !ml->ui_open;
+}
+
+void	DrawMissionStatus(const MissionList *ml)
 {
 	int i;
 	int y;
@@ -65,8 +71,6 @@ void	DrawMissionStatus(MissionList *ml, Settings *settings)
 	int py;
 	Color c;
 
-	if (IsKeyPressed(settings->key_mission))
-		ml->ui_open = !ml->ui_open;
 	if (!ml->ui_open)
 		return;
 	sw = GetScreenWidth();

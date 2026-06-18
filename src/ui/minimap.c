@@ -38,7 +38,7 @@ void	UpdateMinimap(Minimap *mm, float player_x,
 	(void)screen_h;
 }
 
-void DrawMinimap(Minimap *mm, int screen_w, int screen_h)
+void DrawMinimap(const Minimap *mm, int screen_w, int screen_h)
 {
 	int bar_y;
 

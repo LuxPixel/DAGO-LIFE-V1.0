@@ -74,26 +74,27 @@ void FreeInventory(Inventory *inv);
 // Inventory UI functions
 void InitInventoryUI(Inventory *inv);
 void UpdateInventoryUI(Inventory *inv, Settings *settings);
-void DrawInventoryUI(Inventory *inv);
+void DrawInventoryUI(const Inventory *inv);
 void UnloadInventoryUI(Inventory *inv);
 
 // Minimap functions
 void InitMinimap(Minimap *mm, int screen_w, int screen_h);
 void UpdateMinimap(Minimap *mm, float player_x,
 				   int screen_w, int screen_h, Settings *settings);
-void DrawMinimap(Minimap *mm, int screen_w, int screen_h);
+void DrawMinimap(const Minimap *mm, int screen_w, int screen_h);
 void UnloadMinimap(Minimap *mm);
 
 // Secondary mission functions
 void InitMissions(MissionList *ml);
 void CheckMissionProgress(MissionList *ml, Inventory *inv,
 						  int *money);
-void DrawMissionStatus(MissionList *ml, Settings *settings);
+void UpdateMissionStatus(MissionList *ml, Settings *settings);
+void DrawMissionStatus(const MissionList *ml);
 
 // Shop panel functions
 void InitShopPanel(ShopPanel *sp);
 PanelState UpdateShopPanel(ShopPanel *sp, Settings *settings);
-void DrawShopPanel(ShopPanel *sp);
+void DrawShopPanel(const ShopPanel *sp);
 void FreeShopPanel(ShopPanel *sp);
 
 // Settings UI functions

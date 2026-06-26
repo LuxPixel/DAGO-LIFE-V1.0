@@ -46,7 +46,7 @@ fclean: clean
 rebuild: clean all
 
 # Démarrer le jeu 
-run: $(TARGET_DAGO)
+run:
 	$(TARGET_DAGO)
 
 # Vérifier la norme (Check coding norms)

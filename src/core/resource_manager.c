@@ -31,6 +31,8 @@ void LoadResources(Res *res)
 		res->music_manager = InitAudioManager(playlist, 3);
 	else
 		TraceLog(LOG_WARNING, "AUDIO: Device initialization failed. Running without audio.");
+	
+	res->dt = 0;
 }
 
 void UnloadResources(Res *res)

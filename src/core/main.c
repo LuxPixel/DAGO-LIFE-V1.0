@@ -13,7 +13,6 @@ int main(void)
 	Data data;
 	MainMenu main_menu;
 	SettingsUI settings_ui;
-	float dt;
 	bool quit_game;
 
 	LoadSettings(&settings);
@@ -69,7 +68,7 @@ int main(void)
 	{
 		res.screen.width = GetScreenWidth();
 		res.screen.height = GetScreenHeight();
-		dt = GetFrameTime();
+		res.dt = GetFrameTime();
 		if (res.audio_initialized && res.music_manager)
 		{
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
@@ -81,13 +80,13 @@ int main(void)
 		switch (res.current_state)
 		{
 		case LOGO_SCREEN:
-			UpdateLogoScreen(&logo_screen, &res, dt);
+			UpdateLogoScreen(&logo_screen, &res);
 			break;
 		case INTRO:
-			UpdateIntro(&intro, &res, &main_menu, dt);
+			UpdateIntro(&intro, &res, &main_menu);
 			break;
 		case MAIN_MENU:
-			UpdateMainMenu(&main_menu, dt, &res.current_state, &quit_game);
+			UpdateMainMenu(&main_menu, res.dt, &res.current_state, &quit_game);
 			if (res.current_state == GAME_SCREEN)
 			{
 				game_screen.player.position.x = intro.player_x;
@@ -111,7 +110,7 @@ int main(void)
 			res.camera.target.y = game_screen.player.position.y;
 			res.camera.offset.x = res.screen.width / 2;
 			res.camera.offset.y = res.screen.height / 2;
-			UpdateGameScreen(&game_screen, &res, dt, res.screen);
+			UpdateGameScreen(&game_screen, &res, res.screen);
 			break;
 		case GAME_OVER_MENU:
 			UpdateOver(&over, &res, &main_menu);

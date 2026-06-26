@@ -71,14 +71,16 @@ typedef struct
 
 typedef struct
 {
-	Screen screen;
-	Camera2D camera;
+	Screen screen; // store of screen size
+	Camera2D camera; // init main camera
 
-	Vector2 mouse_pos;
-	GameState current_state;
+	Vector2 mouse_pos; // Store mouse position
+	GameState current_state; // Store game current state
 
-	bool audio_initialized;
-	MusicManager *music_manager;
+	bool audio_initialized; // audio checker
+	MusicManager *music_manager; // Store all musics manager
+
+	float dt; // Delta time
 } Res;
 
 typedef struct

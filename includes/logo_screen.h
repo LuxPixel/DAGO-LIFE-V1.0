@@ -13,7 +13,7 @@ typedef struct
 } LogoScreen;
 
 void InitLogoScreen(LogoScreen *logo_screen);
-void UpdateLogoScreen(LogoScreen *logo_screen, Res *res, float dt);
+void UpdateLogoScreen(LogoScreen *logo_screen, Res *res);
 void DrawLogoScreen(LogoScreen logo_screen);
 void UnloadLogoScreen(LogoScreen *logo_screen);
 

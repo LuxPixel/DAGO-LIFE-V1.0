@@ -63,17 +63,17 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 	gs->road = LoadTextureFromFile("assets/images/road_00.png");
 }
 
-void UpdateGameScreen(GameScreen *gs, Res *res, float dt, Screen screen)
+void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen)
 {
 	/* Soleil et temps */
-	UpdateTime(&gs->time, dt);
+	UpdateTime(&gs->time, res->dt);
 	UpdateSun(&gs->sun, gs->time, screen.width, screen.height); /* Passage par valeur, pas par pointeur */
 
 	/* Joueur */
 	UpdatePlayer(&gs->player, screen.width, *gs->settings);
 
 	/* Modules additionnels */
-	UpdateWeather(&gs->weather, dt);
+	UpdateWeather(&gs->weather, res->dt);
 	UpdateInventoryUI(&gs->inventory, gs->settings);
 	UpdateMinimap(&gs->minimap, gs->player.position.x,
 				  screen.width, screen.height, gs->settings);

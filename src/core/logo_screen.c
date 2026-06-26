@@ -8,9 +8,9 @@ void InitLogoScreen(LogoScreen *logo_screen)
     logo_screen->made_text = "Made with";
     logo_screen->made_text_width = MeasureText(logo_screen->made_text, 10);
 }
-void UpdateLogoScreen(LogoScreen *logo_screen, Res *res, float dt)
+void UpdateLogoScreen(LogoScreen *logo_screen, Res *res)
 {
-    if (AlphaFadingValue(0, 1, dt, 2, &logo_screen->alpha))
+    if (AlphaFadingValue(0, 1, res->dt, 2, &logo_screen->alpha))
         res->current_state = INTRO;
 }
 void DrawLogoScreen(LogoScreen logo_screen)

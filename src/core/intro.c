@@ -8,13 +8,13 @@ void InitIntro(Intro *intro)
 	intro->cover_scale = 0.0f;
 }
 
-void UpdateIntro(Intro *intro, Res *res, MainMenu *main_menu, float dt)
+void UpdateIntro(Intro *intro, Res *res, MainMenu *main_menu)
 {
 	switch (intro->current_substate)
 	{
 	case PLAYER_WALK:
 		if (intro->player_x <= GetScreenWidth() * 0.5)
-			intro->player_x += ((GetScreenWidth() * 0.5) / 5) * dt;
+			intro->player_x += ((GetScreenWidth() * 0.5) / 5) * res->dt;
 		else
 			intro->current_substate = GAME_NAME_ZOOM;
 		break;
@@ -22,7 +22,7 @@ void UpdateIntro(Intro *intro, Res *res, MainMenu *main_menu, float dt)
 		if (res->audio_initialized && res->music_manager)
 			NextMusic(res->music_manager);
 		if (intro->cover_scale <= 0.5)
-			intro->cover_scale += 0.5 * dt;
+			intro->cover_scale += 0.5 * res->dt;
 		else
 			intro->current_substate = GAME_READY_TO_START;
 		break;

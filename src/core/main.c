@@ -17,9 +17,8 @@ int main(void)
 
 	LoadSettings(&settings);
 
-	res.screen.width = resolutions[settings.resolution_id].width;
-	res.screen.height = resolutions[settings.resolution_id].height;
-
+	res.screen = (Screen){resolutions[settings.resolution_id].width,
+				resolutions[settings.resolution_id].height};
 	InitAudioDevice();
 
 	if (settings.is_fullscreen)

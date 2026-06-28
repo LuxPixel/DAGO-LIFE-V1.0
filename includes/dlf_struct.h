@@ -1,6 +1,8 @@
 #ifndef DLF_STRUCT_H
 #define DLF_STRUCT_H
 
+#define TARGET_FPS 60
+
 #include "raylib.h"
 #include "settings.h"
 

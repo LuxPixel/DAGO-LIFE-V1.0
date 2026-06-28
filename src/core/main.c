@@ -62,18 +62,22 @@ int main(void)
 	}
 	quit_game = false;
 
-	SetTargetFPS(60);
+	SetTargetFPS(TARGET_FPS);
 	while (!WindowShouldClose() && !quit_game)
 	{
-		res.screen.width = GetScreenWidth();
-		res.screen.height = GetScreenHeight();
+		if (IsWindowResized()) {
+			res.screen.width = GetScreenWidth();
+			res.screen.height = GetScreenHeight();
+		}
 		res.dt = GetFrameTime();
 		if (res.audio_initialized && res.music_manager)
 		{
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
-			res.music_manager->volume = settings.volume;
-			SetMusicVolume(res.music_manager->musics[res.music_manager->current_id],
+			if (res.music_manager->volume != settings.volume) {
+				res.music_manager->volume = settings.volume;
+				SetMusicVolume(res.music_manager->musics[res.music_manager->current_id],
 						   settings.volume);
+			}
 		}
 		res.mouse_pos = GetMousePosition();
 		switch (res.current_state)

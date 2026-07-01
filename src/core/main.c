@@ -37,7 +37,7 @@ int main(void)
 	}
 	else
 	{
-		InitWindow(res.screen.width, res.screen.height, "DAGO LIFE");
+		InitWindow(res.screen.width, res.screen.height, GAME_TITLE);
 	}
 
 	/* Get mouse position globally */

@@ -21,7 +21,7 @@ extern const Resolution resolutions[3];
 
 // Player functions
 void InitPlayer(Player *p, int screen_width, int screen_height);
-void UpdatePlayer(Player *p, int screen_width, Settings settings);
+void UpdatePlayer(Player *p, Settings settings);
 void DrawPlayer(Player p);
 
 // Resources management

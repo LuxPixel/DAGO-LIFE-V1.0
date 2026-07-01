@@ -9,8 +9,14 @@
 
 #define TARGET_FPS 60
 
+#define AUDIO_TEXT_WARNING "AUDIO: Device initialization failed. Running without audio."
+
+#define PLAYER_WALK_SPEED 200
+
 #define INTRO_MAX_SCALE 0.5
 #define GAME_READY_TEXT "Tsindrio ny <ENTREE> raha hanomboka"
+
+#define TIME_FORMAT 24.0f
 
 #define FOG_CLOUDS_COUNT 6
 #define MAX_SMOKE_PARTICLES 200

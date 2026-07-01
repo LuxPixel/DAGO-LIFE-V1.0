@@ -26,7 +26,7 @@ void UpdateTime(t_time *time, float dt)
 		{
 			time->hours += 1;
 			time->minutes = 0;
-			if (time->hours > 23)
+			if (time->hours > TIME_FORMAT - 1)
 			{
 				time->hours = 0;
 			}
@@ -38,7 +38,7 @@ void UpdateTime(t_time *time, float dt)
 		time->secondes = 0;
 	}
 	time->time = time->hours + ((float)time->minutes / 60) + ((float)time->secondes / 3600);
-	if (time->time >= 24.0f)
+	if (time->time >= TIME_FORMAT)
 		time->time = 0.0f;
 }
 
@@ -71,18 +71,18 @@ void DrawSky(t_time time)
 {
 	Color sky_top, sky_bottom;
 
-	if (time.time < 6.0f) // NIGHT TO DAWN
+	if (time.time < 6.0f)
 	{
 		sky_top = ColorFromHSV(220, 0.4f, 0.1f + 0.15f * (time.time / 6.0f));
 		sky_bottom = ColorFromHSV(230, 0.5f, 0.5f + 0.25f * (time.time / 6.0f));
 	}
-	else if (time.time <= 18.0f) // DAYTIME
+	else if (time.time <= 18.0f)
 	{
 		float day_factor = (time.time - 6.0f) / 12.0f;
 		sky_top = ColorFromHSV(210, 0.6f, 0.6f + 0.3f * sinf(day_factor * PI));
 		sky_bottom = ColorFromHSV(205, 0.5f, 0.7f + 0.2f * sinf(day_factor * PI));
 	}
-	else // DUSK TO NIGHT
+	else
 	{
 		float dusk_factor = (time.time - 18.0f) / 6.0f;
 		sky_top = ColorFromHSV(10, 0.8f, 0.3f + 0.4f * (1.0f - dusk_factor)); // warm orange to dark

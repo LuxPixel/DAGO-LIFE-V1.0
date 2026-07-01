@@ -70,7 +70,7 @@ void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen)
 	UpdateSun(&gs->sun, gs->time, screen.width, screen.height); /* Passage par valeur, pas par pointeur */
 
 	/* Joueur */
-	UpdatePlayer(&gs->player, screen.width, *gs->settings);
+	UpdatePlayer(&gs->player, *gs->settings);
 
 	/* Modules additionnels */
 	UpdateWeather(&gs->weather, res->dt);

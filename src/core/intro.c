@@ -21,7 +21,7 @@ void UpdateIntro(Intro *intro, Res *res, MainMenu *main_menu)
 	case GAME_NAME_ZOOM:
 		if (res->audio_initialized && res->music_manager)
 			NextMusic(res->music_manager);
-		if (intro->cover_scale <= 0.5)
+		if (intro->cover_scale <= INTRO_MAX_SCALE)
 			intro->cover_scale += 0.5 * res->dt;
 		else
 			intro->current_substate = GAME_READY_TO_START;
@@ -44,8 +44,8 @@ void DrawIntro(Intro intro)
 	}
 	DrawRectangle(intro.player_x, GetScreenHeight() - 100 - 40, 30, 80, RED);
 	if (intro.current_substate == GAME_READY_TO_START && (int)(GetTime() * 2) % 2 == 0)
-		DrawText("Tsindrio ny <ENTREE> raha hanomboka",
-				 CenterTextPositionX("Tsindrio ny <ENTREE> raha hanomboka", 20, GetScreenWidth()),
+		DrawText(GAME_READY_TEXT,
+				 CenterTextPositionX(GAME_READY_TEXT, 20, GetScreenWidth()),
 				 GetScreenHeight() - 20, 20, WHITE);
 }
 

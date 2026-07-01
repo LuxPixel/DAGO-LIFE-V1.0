@@ -6,10 +6,6 @@
 #include <time.h>
 #include <stdlib.h>
 
-#define FOG_CLOUDS_COUNT 6
-#define MAX_SMOKE_PARTICLES 200
-#define MAX_RAIN_DROPS 350
-
 typedef struct s_time
 {
 	time_t nonformated_time;

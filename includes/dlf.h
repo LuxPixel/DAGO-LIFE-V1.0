@@ -2,6 +2,7 @@
 #define DLF_H
 
 #include "raylib.h"
+#include "constant.h"
 #include "dlf_struct.h"
 #include "timecycle.h"
 #include "settings.h"
@@ -15,11 +16,6 @@
 #include <string.h>
 #include <time.h>
 #include <stdlib.h>
-
-#define GAME_TITLE "DAGO LIFE"
-
-#define CONFIG_PATH "assets/data/settings.cfg"
-#define DATA_PATH "assets/data/save.dlf"
 
 extern const Resolution resolutions[3];
 

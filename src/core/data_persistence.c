@@ -5,8 +5,8 @@ void LoadData(Data *data)
 	FILE *file = fopen(DATA_PATH, "rb");
 	if (!file)
 	{
-		data->life = 100;
-		data->money = 1500;
+		data->life = DEFAULT_LIFE;
+		data->money = DEFAULT_MONEY;
 
 		SaveData(data);
 		return;

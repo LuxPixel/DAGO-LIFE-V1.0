@@ -32,7 +32,7 @@ void CheckMissionProgress(MissionList *ml, Inventory *inv,
 				while (item)
 				{
 					if (item->id == 1)
-						total_items += item->quantite;
+						total_items += item->quantity;
 					item = item->next;
 				}
 				if (total_items >= ml->missions[i].required_quantity)
@@ -93,7 +93,7 @@ void	DrawMissionStatus(const MissionList *ml)
 			c = GREEN;
 		else
 			c = WHITE;
-		DrawText(TextFormat("%s %s", ml->missions[i].completed ? "[x]" : "[ ]", ml->missions[i].nom),
+		DrawText(TextFormat("%s %s", ml->missions[i].completed ? "[x]" : "[ ]", ml->missions[i].name),
 				 px + 15, y, 16, c);
 		DrawText(ml->missions[i].description,
 				 px + 35, y + 20, 12, LIGHTGRAY);

@@ -71,16 +71,16 @@ typedef struct
 
 typedef struct
 {
-	Screen screen; // store of screen size
-	Camera2D camera; // init main camera
+	Screen screen; 
+	Camera2D camera; 
 
-	Vector2 mouse_pos; // Store mouse position
-	GameState current_state; // Store game current state
+	Vector2 mouse_pos;
+	GameState current_state;
 
-	bool audio_initialized; // audio checker
-	MusicManager *music_manager; // Store all musics manager
+	bool audio_initialized;
+	MusicManager *music_manager;
 
-	float dt; // Delta time
+	float dt;
 } Res;
 
 typedef struct
@@ -110,9 +110,9 @@ typedef struct
 typedef struct Item
 {
 	int id;
-	char nom[50];
-	int prix;
-	int quantite;
+	char name[50];
+	int price;
+	int quantity;
 	Texture2D image;
 	struct Item *next;
 } Item;
@@ -141,7 +141,7 @@ typedef struct
 
 typedef struct {
 	int id;
-	char nom[100];
+	char name[100];
 	char description[256];
 	bool completed;
 	int reward;

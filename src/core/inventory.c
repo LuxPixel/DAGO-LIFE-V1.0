@@ -8,7 +8,7 @@ void InitInventory(Inventory *inv, int capacity)
 	inv->ui_open = false;
 }
 
-Item *NewInvItem(int id, const char *nom, int prix, int qty)
+Item *NewInvItem(int id, const char *name, int price, int qty)
 {
 	Item *item;
 
@@ -16,10 +16,10 @@ Item *NewInvItem(int id, const char *nom, int prix, int qty)
 	if (!item)
 		return (NULL);
 	item->id = id;
-	strncpy(item->nom, nom, 49);
-	item->nom[49] = '\0';
-	item->prix = prix;
-	item->quantite = qty;
+	strncpy(item->name, name, 49);
+	item->name[49] = '\0';
+	item->price = price;
+	item->quantity = qty;
 	item->image = (Texture2D){0};
 	item->next = NULL;
 	return (item);
@@ -42,7 +42,7 @@ void AddInvItem(Inventory *inv, Item *item)
 	{
 		if (curr->id == item->id)
 		{
-			curr->quantite += item->quantite;
+			curr->quantity += item->quantity;
 			free(item);
 			return;
 		}
@@ -60,17 +60,17 @@ void AddInvItem(Inventory *inv, Item *item)
 }
 
 bool BuyItem(Inventory *inv, int *money, int id,
-			 const char *nom, int prix, int qty)
+			 const char *name, int price, int qty)
 {
 	Item *item;
 
-	if (*money < prix)
+	if (*money < price)
 		return (false);
-	item = NewInvItem(id, nom, prix, qty);
+	item = NewInvItem(id, name, price, qty);
 	if (!item)
 		return (false);
 	AddInvItem(inv, item);
-	*money -= prix;
+	*money -= price;
 	return (true);
 }
 
@@ -78,7 +78,7 @@ bool SellItem(Inventory *inv, int *money, int id, int qty)
 {
 	Item *curr;
 	Item *prev;
-	int prix_vente;
+	int sell_price;
 
 	prev = NULL;
 	curr = inv->items;
@@ -86,12 +86,12 @@ bool SellItem(Inventory *inv, int *money, int id, int qty)
 	{
 		if (curr->id == id)
 		{
-			if (curr->quantite < qty)
+			if (curr->quantity < qty)
 				return (false);
-			prix_vente = (curr->prix * qty) / 2;
-			*money += prix_vente;
-			curr->quantite -= qty;
-			if (curr->quantite == 0)
+			sell_price = (curr->price * qty) / 2;
+			*money += sell_price;
+			curr->quantity -= qty;
+			if (curr->quantity == 0)
 			{
 				if (prev)
 					prev->next = curr->next;

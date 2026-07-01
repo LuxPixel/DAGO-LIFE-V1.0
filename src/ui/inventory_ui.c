@@ -57,10 +57,10 @@ static void DrawSlotGrid(const Inventory *inv, int start_x, int start_y)
 		}
 		else
 		{
-			DrawText(item->nom, x + 4, y + 4, 10, WHITE);
+			DrawText(item->name, x + 4, y + 4, 10, WHITE);
 		}
-		if (item->quantite > 1)
-			DrawText(TextFormat("x%d", item->quantite),
+		if (item->quantity > 1)
+			DrawText(TextFormat("x%d", item->quantity),
 					 x + slot_size - 25, y + slot_size - 14, 12, YELLOW);
 		item = item->next;
 		i++;

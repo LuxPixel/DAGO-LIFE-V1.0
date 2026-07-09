@@ -70,15 +70,15 @@ int main(void)
 			res.screen.height = GetScreenHeight();
 		}
 		res.dt = GetFrameTime();
-		if (res.audio_initialized && res.music_manager)
-		{
-			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
-			if (res.music_manager->volume != settings.volume) {
-				res.music_manager->volume = settings.volume;
-				SetMusicVolume(res.music_manager->musics[res.music_manager->current_id],
-						   settings.volume);
-			}
-		}
+		// if (res.audio_initialized && res.music_manager)
+		// {
+		// 	UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
+		// 	if (res.music_manager->volume != settings.volume) {
+		// 		res.music_manager->volume = settings.volume;
+		// 		SetMusicVolume(res.music_manager->musics[res.music_manager->current_id],
+		// 				   settings.volume);
+		// 	}
+		// }
 		res.mouse_pos = GetMousePosition();
 		switch (res.current_state)
 		{
@@ -109,10 +109,10 @@ int main(void)
 			}
 			break;
 		case GAME_SCREEN:
-			res.camera.target.x = game_screen.player.position.x;
-			res.camera.target.y = game_screen.player.position.y;
-			res.camera.offset.x = res.screen.width / 2;
-			res.camera.offset.y = res.screen.height / 2;
+			// res.camera.target.x = game_screen.player.position.x;
+			// res.camera.target.y = game_screen.player.position.y;
+			// res.camera.offset.x = res.screen.width / 2;
+			// res.camera.offset.y = res.screen.height / 2;
 			UpdateGameScreen(&game_screen, &res, res.screen);
 			break;
 		case GAME_OVER_MENU:

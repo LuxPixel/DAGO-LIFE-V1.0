@@ -2,7 +2,7 @@
 
 void InitPlayer(Player *p, int screen_width, int screen_height)
 {
-    p->position = (Vector2){screen_width / 2, screen_height * 0.75};
+    p->position = (Vector2){screen_width / 2, screen_height * 0.8};
     p->state = IDLE;
     p->speed = PLAYER_WALK_SPEED;
     p->direction = 1;
@@ -23,7 +23,6 @@ void UpdatePlayer(Player *p, Settings settings)
     float dt = GetFrameTime();
     bool moving = false;
 
-    // Utilisation des touches personnalisées (Using custom keys)
     if (IsKeyDown(settings.right_touch))
     {
         p->position.x += p->speed * dt;

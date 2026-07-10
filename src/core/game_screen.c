@@ -1,6 +1,5 @@
 #include "../../includes/dlf.h"
 
-/* Draw a long tiled road around the player camera target. */
 // static void DrawRoad(Texture2D road, Screen screen, float player_x)
 // {
 // 	float road_height;
@@ -29,17 +28,18 @@
 void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 					Screen screen)
 {
+	(void)screen;
 	gs->settings = settings;
 	gs->data = data;
-	InitTimeCycle(&gs->time, &gs->sun, screen.width, screen.height);
+	//	InitTimeCycle(&gs->time, &gs->sun, screen.width, screen.height);
 	InitPlayer(&gs->player, screen.width, screen.height);
-
-	InitWeather(&gs->weather);
-	InitInventory(&gs->inventory, 10);
-	InitInventoryUI(&gs->inventory); /* La fonction n'accepte qu'un seul argument */
-	InitMinimap(&gs->minimap, screen.width, screen.height);
-	InitMissions(&gs->missions);
-	InitShopPanel(&gs->shop);
+	//
+	//	InitWeather(&gs->weather);
+	//	InitInventory(&gs->inventory, 10);
+	//	InitInventoryUI(&gs->inventory);
+	//	InitMinimap(&gs->minimap, screen.width, screen.height);
+	// InitMissions(&gs->missions);
+	// InitShopPanel(&gs->shop);
 	// AddInvItem(&gs->inventory, NewInvItem(1, "Vary", 500, 2));
 	// AddInvItem(&gs->inventory, NewInvItem(2, "Hena", 700, 1));
 	// AddInvItem(&gs->inventory, NewInvItem(4, "Legume", 400, 1));
@@ -48,10 +48,9 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 
 void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen)
 {
+	(void)screen;
 	// UpdateTime(&gs->time, res->dt);
-	// UpdateSun(&gs->sun, gs->time, screen.width, screen.height); /* Passage par valeur, pas par pointeur */
-	DrawRectangle(0, 0, screen.width, screen.height, SKYBLUE);
-	DrawRectangle(0, screen.height*0.8, screen.width, screen.height*0.2, BLACK);
+	// UpdateSun(&gs->sun, gs->time, screen.width, screen.height);
 
 	UpdatePlayer(&gs->player, *gs->settings);
 
@@ -84,12 +83,18 @@ void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen)
 void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 {
 	(void)res;
-	(void)screen;
 	// DrawSky(gs->time);
 	// DrawSun(gs->sun);
 	// BeginMode2D(res->camera);
 	// DrawRoad(gs->road, screen, gs->player.position.x);
 	// EndMode2D();
+	DrawRectangle(0, 0, screen.width, screen.height, SKYBLUE);
+	DrawRectangle(0, screen.height*0.8, screen.width, screen.height*0.3, DARKGRAY);
+
+	for (int i = -1; i < 15;i++) {
+		DrawRectangle(i*100, (screen.height*0.9)-5, 50, 10, WHITE);
+	}
+	
 	DrawPlayer(gs->player);	
 
 	// DrawWeather((Weather *)&gs->weather); /* Cast pour enlever le const */
@@ -115,12 +120,12 @@ void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 
 void UnloadGameScreen(GameScreen *gs)
 {
-	FreeShopPanel(&gs->shop);
-	FreeInventory(&gs->inventory);
-	UnloadInventoryUI(&gs->inventory);
-	UnloadMinimap(&gs->minimap);
-	UnloadWeather(&gs->weather);
-	UnloadTexture(gs->road);
+	// FreeShopPanel(&gs->shop);
+	// FreeInventory(&gs->inventory);
+	// UnloadInventoryUI(&gs->inventory);
+	// UnloadMinimap(&gs->minimap);
+	// UnloadWeather(&gs->weather);
+	// UnloadTexture(gs->road);
 	gs->settings = NULL;
 	gs->data = NULL;
 }

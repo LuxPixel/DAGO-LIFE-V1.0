@@ -106,10 +106,6 @@ int main(void)
 			}
 			break;
 		case GAME_SCREEN:
-			// res.camera.target.x = game_screen.player.position.x;
-			// res.camera.target.y = game_screen.player.position.y;
-			// res.camera.offset.x = res.screen.width / 2;
-			// res.camera.offset.y = res.screen.height / 2;
 			UpdateGameScreen(&game_screen, &res, res.screen, res.dt);
 			break;
 		case GAME_OVER_MENU:

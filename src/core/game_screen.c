@@ -91,13 +91,13 @@ void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 	DrawRectangle(0, 0, screen.width, screen.height, SKYBLUE);
 	DrawRectangle(0, screen.height*0.8, screen.width, screen.height*0.3, DARKGRAY);
 
-	for (int i = -1; i < 15;i++) {
+	for (int i = -1; i < MAP_WIDTH; i++) {
 		DrawRectangle(i*100, (screen.height*0.9)-5, 50, 10, WHITE);
 	}
 	
 	DrawPlayer(gs->player);	
 
-	// DrawWeather((Weather *)&gs->weather); /* Cast pour enlever le const */
+	// DrawWeather((Weather *)&gs->weather);
 	
 	// DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8, DARKGRAY);
 	// DrawRectangleRounded((Rectangle){20, 10, 100, 20}, 0.8f, 8, GREEN);

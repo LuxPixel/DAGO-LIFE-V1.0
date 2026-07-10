@@ -3,6 +3,7 @@
 void InitPlayer(Player *p, Screen screen)
 {
     p->position = (Vector2){screen.width / 2, screen.height * 0.8};
+    p->global_pos = (Vector2){screen.width / 2, screen.height * 0.8};
     p->state = IDLE;
     p->speed = PLAYER_WALK_SPEED;
     p->direction = 1;

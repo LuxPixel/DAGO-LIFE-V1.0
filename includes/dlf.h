@@ -1,9 +1,17 @@
 #ifndef DLF_H
 #define DLF_H
 
+
 #include "raylib.h"
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
+#include <time.h>
+#include <stdlib.h>
+
 #include "constant.h"
 #include "dlf_struct.h"
+#include "player.h"
 #include "timecycle.h"
 #include "settings.h"
 #include "game_screen.h"
@@ -11,18 +19,8 @@
 #include "logo_screen.h"
 #include "intro.h"
 #include "over.h"
-#include <math.h>
-#include <stdio.h>
-#include <string.h>
-#include <time.h>
-#include <stdlib.h>
 
 extern const Resolution resolutions[3];
-
-// Player functions
-void InitPlayer(Player *p, int screen_width, int screen_height);
-void UpdatePlayer(Player *p, Settings settings);
-void DrawPlayer(Player p);
 
 // Resources management
 void LoadResources(Res *res);

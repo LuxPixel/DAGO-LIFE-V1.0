@@ -11,6 +11,10 @@
 
 #define AUDIO_TEXT_WARNING "AUDIO: Device initialization failed. Running without audio."
 
+#define MAP_WIDTH 10000
+
+#define PLAYER_BASE_WIDTH 20
+#define PLAYER_BASE_HEIGHT 60
 #define PLAYER_WALK_SPEED 200
 
 #define INTRO_MAX_SCALE 0.5

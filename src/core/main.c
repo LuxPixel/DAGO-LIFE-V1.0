@@ -40,7 +40,6 @@ int main(void)
 		InitWindow(res.screen.width, res.screen.height, GAME_TITLE);
 	}
 
-	/* Get mouse position globally */
 	res.mouse_pos = GetMousePosition();
 
 	LoadResources(&res);
@@ -52,7 +51,6 @@ int main(void)
 	InitIntro(&intro);
 	InitOver(&over, res);
 
-	/* Init menu principal */
 	InitMainMenu(&main_menu);
 
 	if (res.audio_initialized && res.music_manager)
@@ -102,7 +100,6 @@ int main(void)
 		case SETTINGS_SCREEN:
 			if (UpdateSettingsUI(&settings_ui))
 			{
-				/* Retour au menu principal */
 				UnloadSettingsUI(&settings_ui);
 				InitMainMenu(&main_menu);
 				res.current_state = MAIN_MENU;
@@ -113,7 +110,7 @@ int main(void)
 			// res.camera.target.y = game_screen.player.position.y;
 			// res.camera.offset.x = res.screen.width / 2;
 			// res.camera.offset.y = res.screen.height / 2;
-			UpdateGameScreen(&game_screen, &res, res.screen);
+			UpdateGameScreen(&game_screen, &res, res.screen, res.dt);
 			break;
 		case GAME_OVER_MENU:
 			UpdateOver(&over, &res, &main_menu);
@@ -148,7 +145,6 @@ int main(void)
 		EndDrawing();
 	}
 
-	/* Cleanup */
 	UnloadLogoScreen(&logo_screen);
 	UnloadIntro(&intro);
 	UnloadOver(&over);

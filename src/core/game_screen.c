@@ -32,7 +32,7 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 	gs->settings = settings;
 	gs->data = data;
 	//	InitTimeCycle(&gs->time, &gs->sun, screen.width, screen.height);
-	InitPlayer(&gs->player, screen.width, screen.height);
+	InitPlayer(&gs->player, screen);
 	//
 	//	InitWeather(&gs->weather);
 	//	InitInventory(&gs->inventory, 10);
@@ -46,13 +46,13 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 	// gs->road = LoadTextureFromFile("assets/images/road_00.png");
 }
 
-void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen)
+void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
 {
 	(void)screen;
 	// UpdateTime(&gs->time, res->dt);
 	// UpdateSun(&gs->sun, gs->time, screen.width, screen.height);
 
-	UpdatePlayer(&gs->player, *gs->settings);
+	UpdatePlayer(&gs->player, *gs->settings, dt);
 
 	// UpdateWeather(&gs->weather, res->dt);
 	// UpdateInventoryUI(&gs->inventory, gs->settings);

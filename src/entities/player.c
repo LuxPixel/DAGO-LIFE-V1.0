@@ -1,8 +1,8 @@
 #include "../../includes/dlf.h"
 
-void InitPlayer(Player *p, int screen_width, int screen_height)
+void InitPlayer(Player *p, Screen screen)
 {
-    p->position = (Vector2){screen_width / 2, screen_height * 0.8};
+    p->position = (Vector2){screen.width / 2, screen.height * 0.8};
     p->state = IDLE;
     p->speed = PLAYER_WALK_SPEED;
     p->direction = 1;
@@ -12,15 +12,13 @@ void InitPlayer(Player *p, int screen_width, int screen_height)
 
 void DrawPlayer(Player p)
 {
-    float base_height = 80;
-    float base_width = 30;
-
-    DrawRectangle(p.position.x - base_width / 2, p.position.y - base_height / 2, base_width, base_height, RED);
+    DrawRectangle(p.position.x - PLAYER_BASE_WIDTH / 2,
+					p.position.y - PLAYER_BASE_HEIGHT / 2,
+					PLAYER_BASE_WIDTH, PLAYER_BASE_HEIGHT , RED);
 }
 
-void UpdatePlayer(Player *p, Settings settings)
+void UpdatePlayer(Player *p, Settings settings, float dt)
 {
-    float dt = GetFrameTime();
     bool moving = false;
 
     if (IsKeyDown(settings.right_touch))
@@ -36,7 +34,6 @@ void UpdatePlayer(Player *p, Settings settings)
         moving = true;
     }
 
-    // Etat
     if (moving)
     {
         p->state = WALK;

@@ -50,13 +50,6 @@ typedef struct
 	bool applied; // true si l'utilisateur a cliqué Appliquer
 } SettingsUI;
 
-typedef enum
-{
-	IDLE,
-	WALK,
-	RUN
-} PlayerState;
-
 typedef struct
 {
 	Music *musics;
@@ -88,16 +81,6 @@ typedef struct
 	int life;
 	int money;
 } Data;
-
-typedef struct
-{
-	Vector2 position;
-	PlayerState state;
-	float speed;
-	int direction;
-	float anim_timer;
-	float anim_period;
-} Player;
 
 typedef struct
 {

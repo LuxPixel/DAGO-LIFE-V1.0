@@ -22,7 +22,7 @@ typedef struct
 
 void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 					Screen screen);
-void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen);
+void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt);
 void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen);
 void UnloadGameScreen(GameScreen *gs);
 

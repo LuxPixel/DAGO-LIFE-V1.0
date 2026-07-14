@@ -5,6 +5,11 @@
 
 typedef struct
 {
+	Settings *settings;
+	Data *data;
+	
+	Camera2D camera;
+
 	t_time time;
 	t_sun sun;
 	Player player;
@@ -13,11 +18,6 @@ typedef struct
 	Minimap minimap;
 	MissionList missions;
 	ShopPanel shop;
-
-	Settings *settings;
-	Data *data;
-
-	Texture2D road;
 } GameScreen;
 
 void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,

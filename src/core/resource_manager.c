@@ -16,11 +16,6 @@ void LoadResources(Res *res)
 
 	res->current_state = GAME_SCREEN;
 
-	res->camera = (Camera2D){0};
-	res->camera.target = (Vector2){screen.width / 2, screen.height * 0.8};
-	res->camera.offset = (Vector2){screen.width / 2, screen.height / 2};
-	res->camera.zoom = 1.0f;
-
 	res->audio_initialized = IsAudioDeviceReady();
 	const char *playlist[] = {
 		"assets/music/music_0.mp3",

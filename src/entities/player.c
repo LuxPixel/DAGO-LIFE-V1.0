@@ -13,9 +13,14 @@ void InitPlayer(Player *p, Screen screen)
 
 void DrawPlayer(Player p)
 {
+
     DrawRectangle(p.position.x - PLAYER_BASE_WIDTH / 2,
 					p.position.y - PLAYER_BASE_HEIGHT / 2,
-					PLAYER_BASE_WIDTH, PLAYER_BASE_HEIGHT , RED);
+					PLAYER_BASE_WIDTH, PLAYER_BASE_HEIGHT, RED);
+	if (p.direction == 1)
+    	DrawRectangle(p.position.x + 5, p.position.y - PLAYER_BASE_HEIGHT / 3, 10, 5, BLACK);
+	else if (p.direction == -1)
+    	DrawRectangle(p.position.x - 15, p.position.y - PLAYER_BASE_HEIGHT / 3, 10, 5, BLACK);
 }
 
 void UpdatePlayer(Player *p, Settings settings, float dt)

@@ -65,7 +65,6 @@ typedef struct
 typedef struct
 {
 	Screen screen; 
-	Camera2D camera; 
 
 	Vector2 mouse_pos;
 	GameState current_state;

@@ -53,11 +53,11 @@ int main(void)
 
 	InitMainMenu(&main_menu);
 
-	if (res.audio_initialized && res.music_manager)
-	{
-		PlayMusicStream(res.music_manager->musics[res.music_manager->current_id]);
-		res.music_manager->is_playing = true;
-	}
+	// if (res.audio_initialized && res.music_manager)
+	// {
+	// 	PlayMusicStream(res.music_manager->musics[res.music_manager->current_id]);
+	// 	res.music_manager->is_playing = true;
+	// }
 	quit_game = false;
 
 	SetTargetFPS(TARGET_FPS);

@@ -1,39 +1,15 @@
 #include "../../includes/dlf.h"
 
-// static void DrawRoad(Texture2D road, Screen screen, float player_x)
-// {
-// 	float road_height;
-// 	float ground_y;
-// 	int start_x;
-// 	int i;
-
-// 	road_height = screen.height * 0.3f;
-// 	ground_y = screen.height * 0.75f;
-// 	start_x = ((int)player_x / road.width) - 5;
-// 	i = 0;
-// 	while (i < 15)
-// 	{
-// 		float pos_x;
-// 		Rectangle dst;
-
-// 		pos_x = (start_x + i) * road.width;
-// 		dst = (Rectangle){pos_x, ground_y - road_height,
-// 						  road.width, road_height};
-// 		DrawTexturePro(road, (Rectangle){0, 0, road.width, road.height},
-// 					   dst, (Vector2){0, 0}, 0, WHITE);
-// 		i++;
-// 	}
-// }
-
 void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 					Screen screen)
 {
-	(void)screen;
 	gs->settings = settings;
 	gs->data = data;
 	//	InitTimeCycle(&gs->time, &gs->sun, screen.width, screen.height);
+	gs->camera = (Camera2D){0};
+	gs->camera.target = (Vector2){screen.width / 2, screen.height * 0.8};
+	gs->camera.offset = (Vector2){screen.width / 2, screen.height / 2};
 	InitPlayer(&gs->player, screen);
-	//
 	//	InitWeather(&gs->weather);
 	//	InitInventory(&gs->inventory, 10);
 	//	InitInventoryUI(&gs->inventory);
@@ -85,10 +61,9 @@ void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 	(void)res;
 	// DrawSky(gs->time);
 	// DrawSun(gs->sun);
-	// BeginMode2D(res->camera);
-	// DrawRoad(gs->road, screen, gs->player.position.x);
-	// EndMode2D();
 	DrawRectangle(0, 0, screen.width, screen.height, SKYBLUE);
+	
+	
 	DrawRectangle(0, screen.height*0.8, screen.width, screen.height*0.3, DARKGRAY);
 
 	for (int i = -1; i < MAP_WIDTH; i++) {

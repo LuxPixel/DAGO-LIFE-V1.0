@@ -11,7 +11,6 @@ typedef enum
 typedef struct
 {
 	Vector2 position;
-	Vector2 global_pos;
 	PlayerState state;
 	float speed;
 	int direction;

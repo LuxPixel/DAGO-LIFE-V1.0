@@ -6,14 +6,12 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 	gs->settings = settings;
 	gs->data = data;
 	//	InitTimeCycle(&gs->time, &gs->sun, screen.width, screen.height);
-	gs->camera = (Camera2D){0};
-	gs->camera.target = (Vector2){screen.width / 2, screen.height * 0.8};
-	gs->camera.offset = (Vector2){screen.width / 2, screen.height / 2};
 	InitPlayer(&gs->player, screen);
-	//	InitWeather(&gs->weather);
-	//	InitInventory(&gs->inventory, 10);
-	//	InitInventoryUI(&gs->inventory);
-	//	InitMinimap(&gs->minimap, screen.width, screen.height);
+	InitCamera2D(&gs->camera, gs->player, screen);
+	// InitWeather(&gs->weather);
+	// InitInventory(&gs->inventory, 10);
+	// InitInventoryUI(&gs->inventory);
+	// InitMinimap(&gs->minimap, screen.width, screen.height);
 	// InitMissions(&gs->missions);
 	// InitShopPanel(&gs->shop);
 	// AddInvItem(&gs->inventory, NewInvItem(1, "Vary", 500, 2));
@@ -24,11 +22,11 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 
 void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
 {
-	(void)screen;
 	// UpdateTime(&gs->time, res->dt);
 	// UpdateSun(&gs->sun, gs->time, screen.width, screen.height);
 
 	UpdatePlayer(&gs->player, *gs->settings, dt);
+	UpdateCamera2D(&gs->camera, gs->player, screen);	
 
 	// UpdateWeather(&gs->weather, res->dt);
 	// UpdateInventoryUI(&gs->inventory, gs->settings);
@@ -59,18 +57,22 @@ void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
 void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 {
 	(void)res;
+	(void)screen;
 	// DrawSky(gs->time);
 	// DrawSun(gs->sun);
-	DrawRectangle(0, 0, screen.width, screen.height, SKYBLUE);
+	DrawRectangle(0, 0, MAP_WIDTH, MAP_HEIGHT, SKYBLUE);
 	
-	
-	DrawRectangle(0, screen.height*0.8, screen.width, screen.height*0.3, DARKGRAY);
+	BeginMode2D(gs->camera);
+
+	DrawRectangle(0, MAP_HEIGHT*0.8, MAP_WIDTH, MAP_HEIGHT - MAP_HEIGHT*0.8, DARKGRAY);
 
 	for (int i = -1; i < MAP_WIDTH; i++) {
-		DrawRectangle(i*100, (screen.height*0.9)-5, 50, 10, WHITE);
+		DrawRectangle(i*100, (MAP_HEIGHT*0.9), 50, 10, WHITE);
 	}
 	
-	DrawPlayer(gs->player);	
+	DrawPlayer(gs->player);
+
+	EndMode2D();
 
 	// DrawWeather((Weather *)&gs->weather);
 	

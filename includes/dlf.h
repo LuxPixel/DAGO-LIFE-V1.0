@@ -1,7 +1,6 @@
 #ifndef DLF_H
 #define DLF_H
 
-
 #include "raylib.h"
 #include <math.h>
 #include <stdio.h>
@@ -12,6 +11,7 @@
 #include "constant.h"
 #include "dlf_struct.h"
 #include "player.h"
+#include "camera.h"
 #include "timecycle.h"
 #include "settings.h"
 #include "game_screen.h"

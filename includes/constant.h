@@ -12,7 +12,7 @@
 #define AUDIO_TEXT_WARNING "AUDIO: Device initialization failed. Running without audio."
 
 #define MAP_WIDTH 10000
-#define MAP_HEIGHT 5000
+#define MAP_HEIGHT 1080
 
 #define DEAD_ZONE_X 200
 #define DEAD_ZONE_y 150

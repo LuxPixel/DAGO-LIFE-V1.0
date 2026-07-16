@@ -14,7 +14,7 @@
 #define MAP_WIDTH 10000
 #define MAP_HEIGHT 1080
 
-#define DEAD_ZONE_X 200
+#define DEAD_ZONE_X 600
 #define DEAD_ZONE_y 150
 
 #define PLAYER_BASE_WIDTH 20

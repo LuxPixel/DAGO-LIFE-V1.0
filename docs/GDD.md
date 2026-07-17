@@ -70,4 +70,4 @@ Hany ka tsy maintsy nitady asa hafa indray [Petit boulot].
     - *Makefile*
     - README.md
 
-*Date de sortie* : 1 mois après la finition pour les sessions de tests (prévue pour Juillet 2026: 2ème Anniversaire de *Lux Company*)
+*Date de sortie* : 1 mois après la finition pour les sessions de tests 

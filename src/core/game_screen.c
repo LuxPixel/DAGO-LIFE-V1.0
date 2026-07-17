@@ -17,7 +17,6 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 	// AddInvItem(&gs->inventory, NewInvItem(1, "Vary", 500, 2));
 	// AddInvItem(&gs->inventory, NewInvItem(2, "Hena", 700, 1));
 	// AddInvItem(&gs->inventory, NewInvItem(4, "Legume", 400, 1));
-	// gs->road = LoadTextureFromFile("assets/images/road_00.png");
 }
 
 void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)

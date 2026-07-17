@@ -2,6 +2,7 @@
 #define DLF_H
 
 #include "raylib.h"
+#include "raymath.h"
 #include <math.h>
 #include <stdio.h>
 #include <string.h>

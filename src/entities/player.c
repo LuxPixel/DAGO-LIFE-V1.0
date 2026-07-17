@@ -2,9 +2,9 @@
 
 void InitPlayer(Player *p, Screen screen)
 {
-    p->position = (Vector2){screen.width / 2, MAP_HEIGHT*0.8};
+	(void)screen;
+    p->position = (Vector2){MAP_WIDTH / 2, MAP_HEIGHT*0.8};
     p->state = IDLE;
-    p->speed = PLAYER_WALK_SPEED;
     p->direction = 1;
     p->anim_timer = 0;
     p->anim_period = 0.15f;
@@ -14,22 +14,25 @@ void UpdatePlayer(Player *p, Settings settings, float dt)
 {
     bool moving = false;
 
-    if (IsKeyDown(settings.right_touch))
+    if (IsKeyDown(settings.right_touch) && p->position.x < MAP_WIDTH - PLAYER_BASE_WIDTH / 2)
     {
-        p->position.x += p->speed * dt;
+		if (IsKeyDown(KEY_LEFT_SHIFT)) p->position.x += PLAYER_RUN_SPEED * dt;
+        else p->position.x += PLAYER_WALK_SPEED * dt;
         p->direction = 1;
         moving = true;
     }
-    if (IsKeyDown(settings.left_touch))
+    if (IsKeyDown(settings.left_touch) && p->position.x > PLAYER_BASE_WIDTH / 2)
     {
-        p->position.x -= p->speed * dt;
+		if (IsKeyDown(KEY_LEFT_SHIFT)) p->position.x -= PLAYER_RUN_SPEED * dt;
+        else p->position.x -= PLAYER_WALK_SPEED * dt;
         p->direction = -1;
         moving = true;
     }
 
     if (moving)
     {
-        p->state = WALK;
+		if (IsKeyDown(KEY_LEFT_SHIFT)) p->state = RUN;
+        else p->state = WALK;
         p->anim_timer += dt;
     }
     else

@@ -1,6 +1,12 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+#define PLAYER_BASE_WIDTH 20
+#define PLAYER_BASE_HEIGHT 60
+
+#define PLAYER_WALK_SPEED 150
+#define PLAYER_RUN_SPEED 250
+
 typedef enum
 {
 	IDLE,
@@ -12,7 +18,6 @@ typedef struct
 {
 	Vector2 position;
 	PlayerState state;
-	float speed;
 	int direction;
 	float anim_timer;
 	float anim_period;

@@ -88,3 +88,14 @@
 ### 20. Marketing
 ### 21. Post-Launch
 ### 22. Appendices
+## 1. Executive Summary
+### 1.1 Game Overview
+- **Game Title** : DAGO LIFE
+- **Genre** : Aventure
+- **Target Platform(s)** : PC (Windows/Linux)
+- **Target Audience** : Malagasy
+- **Age Rating** : 10+
+- **Camera** :
+- **Game Mode** : 
+- **Engine** : Raylib 5.0
+- **Programming Language** : C

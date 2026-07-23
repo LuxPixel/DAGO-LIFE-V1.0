@@ -5,7 +5,7 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 {
 	gs->settings = settings;
 	gs->data = data;
-	//	InitTimeCycle(&gs->time, &gs->sun, screen.width, screen.height);
+	InitTime(&gs->time, &gs->sun, screen);
 	InitPlayer(&gs->player, screen);
 	InitCamera2D(&gs->camera, gs->player, screen);
 	// InitWeather(&gs->weather);
@@ -21,7 +21,7 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 
 void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
 {
-	// UpdateTime(&gs->time, res->dt);
+	UpdateTime(&gs->time, res->dt);
 	// UpdateSun(&gs->sun, gs->time, screen.width, screen.height);
 
 	UpdatePlayer(&gs->player, *gs->settings, dt);
@@ -78,7 +78,7 @@ void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 	// DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8, DARKGRAY);
 	// DrawRectangleRounded((Rectangle){20, 10, 100, 20}, 0.8f, 8, GREEN);
 	// DrawText(TextFormat("Vola : %d Ar", gs->data->money), 20, 40, 20, YELLOW);
-	// DrawTime(gs->time);
+	DrawTime(gs->time);
 
 	// DrawMinimap(&gs->minimap, screen.width, screen.height);
 	// DrawInventoryUI(&gs->inventory);

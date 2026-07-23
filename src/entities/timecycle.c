@@ -1,19 +1,16 @@
 #include "../../includes/dlf.h"
 
-void InitTimeCycle(t_time *times, t_sun *sun, int screen_width, int screen_height)
+void InitTime(t_time *times, t_sun *sun, Screen screen)
 {
 	time(&times->nonformated_time);
-	times->elapsed_second = localtime(&times->nonformated_time);
-	strftime(times->h, sizeof(times->h), "%H", times->elapsed_second);
-	strftime(times->min, sizeof(times->min), "%M", times->elapsed_second);
-	strftime(times->sec, sizeof(times->sec), "%S", times->elapsed_second);
-	times->secondes = atoi(times->sec);
-	times->minutes = atoi(times->min);
-	times->hours = atoi(times->h);
-	times->time = times->hours + ((float)times->minutes / 60) + ((float)times->secondes / 3600);
+	times->time_info = localtime(&times->nonformated_time);
+	times->secondes = times->time_info->tm_sec;
+	times->minutes = times->time_info->tm_min;
+	times->hours = times->time_info->tm_hour;
+	times->time = 0.0f;
 
-	sun->radius = (screen_width * 0.70f) > (screen_height * 0.90f) ? screen_height * 0.90f : screen_width * 0.70f;
-	sun->center = (Vector2){screen_width / 2, screen_height};
+	sun->radius = (screen.width * 0.70f) > (screen.height * 0.90f) ? screen.height * 0.90f : screen.width * 0.70f;
+	sun->center = (Vector2){screen.width / 2, screen.height};
 	sun->angle = 0.0f;
 }
 
@@ -54,15 +51,10 @@ void DrawTime(t_time time)
 	int pos_x = 10;
 	int pos_y = GetScreenHeight() - box_height - 10;
 
-	// Rectangle de fond légèrement transparent pour meilleure lisibilité
 	DrawRectangleRec((Rectangle){pos_x, pos_y, box_width, box_height},
 					 (Color){0, 0, 0, 150});
-
-	// Bordure du rectangle
 	DrawRectangleLinesEx((Rectangle){pos_x, pos_y, box_width, box_height},
 						 2.0f, RAYWHITE);
-
-	// Texte centré dans le rectangle
 	DrawText(time_text, pos_x + (box_width - text_width) / 2,
 			 pos_y + 5, font_size, RAYWHITE);
 }
@@ -92,9 +84,9 @@ void DrawSky(t_time time)
 	DrawRectangleGradientV(0, 0, GetScreenWidth(), GetScreenHeight(), sky_top, sky_bottom);
 }
 
-void UpdateSun(t_sun *sun, t_time time, int screen_width, int screen_height)
+void UpdateSun(t_sun *sun, t_time time, Screen screen)
 {
-	float a = atanf((screen_height / 2) / (screen_width / 2));
+	float a = atanf((screen.height / 2) / (screen.width / 2));
 	float angle_start = -PI + a;
 	float angle_end = -(2 * PI) - a;
 

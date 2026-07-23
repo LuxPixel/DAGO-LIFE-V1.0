@@ -1,18 +1,13 @@
 #ifndef TIMECYCLE_H
 #define TIMECYCLE_H
 
-// including header
 #include "raylib.h"
 #include <time.h>
-#include <stdlib.h>
 
 typedef struct s_time
 {
 	time_t nonformated_time;
-	struct tm *elapsed_second;
-	char h[3];
-	char min[3];
-	char sec[3];
+	struct tm *time_info;
 	int secondes;
 	int minutes;
 	int hours;
@@ -71,9 +66,9 @@ typedef struct s_weather
 } Weather;
 
 void sleep_sec(double sec);
-void InitTimeCycle(t_time *times, t_sun *sun, int screen_width, int screen_height);
+void InitTime(t_time *times, t_sun *sun, Screen screen);
 void UpdateTime(t_time *time, float dt);
-void UpdateSun(t_sun *sun, t_time time, int screen_width, int screen_height);
+void UpdateSun(t_sun *sun, t_time time, Screen screen);
 void DrawTime(t_time time);
 void DrawSky(t_time time);
 void DrawSun(t_sun sun);

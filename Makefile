@@ -11,8 +11,8 @@ BUILD_DIR = .
 OBJ_DIR = ./objs
 
 TARGET_DAGO = $(BUILD_DIR)/dago_life
-SRC_DAGO = src/core/resource_manager.c src/core/data_persistence.c src/core/main.c src/entities/player.c \
-			src/utils/mouse_func.c \
+SRC_DAGO = src/core/dago_life.c src/core/resource_manager.c src/core/data_persistence.c \
+			src/entities/player.c src/utils/mouse_func.c \
 			src/utils/raylib_utils.c src/utils/text_func.c src/core/settings_manager.c \
 			src/entities/timecycle.c src/utils/transition_behaviour.c src/core/music_manager.c\
 			src/entities/weather.c src/core/inventory.c src/ui/inventory_ui.c \

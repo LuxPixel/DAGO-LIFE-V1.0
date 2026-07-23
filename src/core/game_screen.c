@@ -55,8 +55,7 @@ void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
 
 void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 {
-	(void)res;
-	(void)screen;
+	(void)res;	
 	// DrawSky(gs->time);
 	// DrawSun(gs->sun);
 	DrawRectangle(0, 0, MAP_WIDTH, MAP_HEIGHT, SKYBLUE);
@@ -78,7 +77,7 @@ void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 	// DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8, DARKGRAY);
 	// DrawRectangleRounded((Rectangle){20, 10, 100, 20}, 0.8f, 8, GREEN);
 	// DrawText(TextFormat("Vola : %d Ar", gs->data->money), 20, 40, 20, YELLOW);
-	DrawTime(gs->time);
+	DrawTime(gs->time, screen);
 
 	// DrawMinimap(&gs->minimap, screen.width, screen.height);
 	// DrawInventoryUI(&gs->inventory);

@@ -39,7 +39,7 @@ void UpdateTime(t_time *time, float dt)
 		time->time = 0.0f;
 }
 
-void DrawTime(t_time time)
+void DrawTime(t_time time, Screen screen)
 {
 	const int font_size = 30;
 	const char *time_text = TextFormat("%02d:%02d", time.hours, time.minutes);
@@ -49,7 +49,7 @@ void DrawTime(t_time time)
 	int box_height = font_size + 10;
 
 	int pos_x = 10;
-	int pos_y = GetScreenHeight() - box_height - 10;
+	int pos_y = screen.height - box_height - 10;
 
 	DrawRectangleRec((Rectangle){pos_x, pos_y, box_width, box_height},
 					 (Color){0, 0, 0, 150});

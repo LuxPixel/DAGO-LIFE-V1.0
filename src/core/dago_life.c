@@ -19,7 +19,7 @@ int main(void)
 
 	res.screen = (Screen){resolutions[settings.resolution_id].width,
 				resolutions[settings.resolution_id].height};
-	InitAudioDevice();
+	// InitAudioDevice();
 
 	if (settings.is_fullscreen)
 	{
@@ -146,8 +146,8 @@ int main(void)
 	UnloadOver(&over);
 	UnloadGameScreen(&game_screen);
 	UnloadResources(&res);
-	if (res.audio_initialized)
-		CloseAudioDevice();
+	// if (res.audio_initialized)
+	//		CloseAudioDevice();
 	CloseWindow();
 	return (0);
 }

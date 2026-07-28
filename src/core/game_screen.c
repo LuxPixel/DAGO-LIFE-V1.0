@@ -56,9 +56,8 @@ void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
 void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 {
 	(void)res;	
-	// DrawSky(gs->time);
 	// DrawSun(gs->sun);
-	DrawRectangle(0, 0, MAP_WIDTH, MAP_HEIGHT, SKYBLUE);
+	DrawSky(gs->time, screen);
 	
 	BeginMode2D(gs->camera);
 

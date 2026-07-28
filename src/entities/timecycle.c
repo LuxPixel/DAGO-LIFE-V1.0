@@ -59,7 +59,7 @@ void DrawTime(t_time time, Screen screen)
 			 pos_y + 5, font_size, RAYWHITE);
 }
 
-void DrawSky(t_time time)
+void DrawSky(t_time time, Screen screen)
 {
 	Color sky_top, sky_bottom;
 
@@ -81,7 +81,7 @@ void DrawSky(t_time time)
 		sky_bottom = ColorFromHSV(20, 0.9f, 0.2f + 0.5f * (1.0f - dusk_factor));
 	}
 
-	DrawRectangleGradientV(0, 0, GetScreenWidth(), GetScreenHeight(), sky_top, sky_bottom);
+	DrawRectangleGradientV(0, 0, screen.width, screen.height, sky_top, sky_bottom);
 }
 
 void UpdateSun(t_sun *sun, t_time time, Screen screen)

@@ -70,7 +70,7 @@ void InitTime(t_time *times, t_sun *sun, Screen screen);
 void UpdateTime(t_time *time, float dt);
 void UpdateSun(t_sun *sun, t_time time, Screen screen);
 void DrawTime(t_time time, Screen screen);
-void DrawSky(t_time time);
+void DrawSky(t_time time, Screen screen);
 void DrawSun(t_sun sun);
 
 #endif

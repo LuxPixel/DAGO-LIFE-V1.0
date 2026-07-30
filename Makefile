@@ -45,7 +45,7 @@ clean:
 fclean: clean
 	rm -f $(TARGET_DAGO)
 
-rebuild: clean all
+rebuild: fclean all
 
 # Démarrer le jeu 
 run:

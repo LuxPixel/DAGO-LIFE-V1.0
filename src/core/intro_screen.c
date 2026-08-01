@@ -3,7 +3,7 @@
 void InitIntro(Intro *intro)
 {
 	intro->current_substate = PLAYER_WALK;
-	intro->cover_image = LoadTextureFromFile("assets/images/cover_image.png");
+	intro->cover_image = LoadTextureFromFile("assets/images/dago_life_dark.png");
 	intro->player_x = 0.0f;
 	intro->cover_scale = 0.0f;
 }

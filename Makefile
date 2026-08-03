@@ -4,8 +4,6 @@ ifeq ($(OS),Windows_NT)
     CC = gcc
     CFLAGS = -Wall -Wextra -Werror -std=c99 -O2 -D_POSIX_C_SOURCE=200809L
     LIBS = -lraylib -lopengl32 -lgdi32 -lwinmm -mwindows
-    # Pour une compilation sans fenêtre console (optionnel)
-    # LIBS = -lraylib -lopengl32 -lgdi32 -lwinmm -mwindows -Wl,-subsystem,windows
     
     # Pour la distribution sur Windows
     DISTCFLAGS = -I$(RAYLIB_PATH)/include -O2
@@ -18,6 +16,9 @@ ifeq ($(OS),Windows_NT)
     MKDIR = mkdir
     CP = copy
     TAR = 7z a -tzip
+    SHELL = cmd
+    # Déterminer le chemin de Raylib par défaut
+    RAYLIB_PATH ?= C:/raylib
 else
     # Linux / Unix
     CC = gcc
@@ -34,6 +35,8 @@ else
     MKDIR = mkdir -p
     CP = cp
     TAR = tar -czf
+    SHELL = sh
+    RAYLIB_PATH ?= /usr/local
 endif
 
 # Variables communes
@@ -51,30 +54,52 @@ SRC_DAGO = src/core/dago_life.c src/core/resource_manager.c src/core/data_persis
 			src/core/game_screen.c src/core/logo_screen.c src/core/intro_screen.c src/core/over_screen.c \
 			src/entities/camera.c
 
-# Générer la liste des fichiers objets
-OBJ_DAGO = $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC_DAGO))
+# Générer la liste des fichiers objets avec séparateur Windows
+ifeq ($(OS),Windows_NT)
+    OBJ_DAGO = $(patsubst src/%.c,$(OBJ_DIR)\%.o,$(SRC_DAGO))
+else
+    OBJ_DAGO = $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC_DAGO))
+endif
 
 # Cibles principales
-all: $(TARGET_DAGO)
+all: $(OBJ_DIR) $(TARGET_DAGO)
 
 # Règles de compilation des exécutables
 $(TARGET_DAGO): $(OBJ_DAGO)
 	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
 
 # Règle générique pour compiler les .c en .o
-$(OBJ_DIR)/%.o: src/%.c
+ifeq ($(OS),Windows_NT)
+    $(OBJ_DIR)\%.o: src\%.c
+	@if not exist "$(dir $@)" $(MKDIR) "$(dir $@)"
+	$(CC) $(CFLAGS) -c $< -o $@
+else
+    $(OBJ_DIR)/%.o: src/%.c
 	@$(MKDIR) $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
+endif
 
 $(OBJ_DIR):
+ifeq ($(OS),Windows_NT)
+	@if not exist "$(OBJ_DIR)" $(MKDIR) "$(OBJ_DIR)"
+else
 	$(MKDIR) $(OBJ_DIR)
+endif
 
 clean:
+ifeq ($(OS),Windows_NT)
+	@if exist "$(OBJ_DIR)" $(RMDIR) "$(OBJ_DIR)"
+else
 	$(RM) $(OBJ_DIR)/*.o
 	$(RMDIR) $(OBJ_DIR)
+endif
 
 fclean: clean
+ifeq ($(OS),Windows_NT)
+	@if exist "$(TARGET_DAGO)" $(RM) "$(TARGET_DAGO)"
+else
 	$(RM) $(TARGET_DAGO)
+endif
 
 rebuild: fclean all
 
@@ -94,16 +119,27 @@ fix-norm:
 dist: all
 	@echo "Création de l'archive de distribution..."
 	@echo "Compilation en mode statique..."
+ifeq ($(OS),Windows_NT)
+	$(CC) $(DISTCFLAGS) -o $(TARGET_DAGO) $(SRC_DAGO) $(LDFLAGS) $(DISTLIBS)
+	@if not exist "release" $(MKDIR) release
+	$(CP) "$(TARGET_DAGO)" release\
+	@echo "Copie des DLL..."
+	@if exist "$(RAYLIB_PATH)/bin/*.dll" $(CP) "$(RAYLIB_PATH)/bin/*.dll" release\
+	@if exist "assets" $(CP) assets release\
+	@if exist "docs/NORM.md" $(CP) docs/NORM.md release\
+	@if exist "README.md" $(CP) README.md release\
+	@echo "Compression de l'archive..."
+	@if exist "C:\Program Files\7-Zip\7z.exe" ( \
+		"C:\Program Files\7-Zip\7z.exe" a -tzip dago_life_dist.zip release\ \
+	) else ( \
+		echo "7-Zip non trouvé, création d'un simple zip..." \
+		powershell Compress-Archive -Path release\* -DestinationPath dago_life_dist.zip \
+	)
+else
 	$(CC) $(DISTCFLAGS) -o $(TARGET_DAGO) $(SRC_DAGO) $(LDFLAGS) $(DISTLIBS)
 	@echo "Compilation réussie"
 	@$(MKDIR) release/
 	@$(CP) $(TARGET_DAGO) release/
-ifeq ($(OS),Windows_NT)
-	# Sur Windows, copier les DLL nécessaires
-	@echo "Copie des DLL..."
-	@$(CP) $(RAYLIB_PATH)/bin/*.dll release/ 2>nul || echo "Aucune DLL trouvée"
-else
-	# Sur Linux, copier libraylib.so
 	@RAYLIB_PATH=$$(ldd $(TARGET_DAGO) | grep libraylib.so | awk '{print $$3}'); \
 	if [ -n "$$RAYLIB_PATH" ] && [ -f "$$RAYLIB_PATH" ]; then \
 		echo "Copie de $$RAYLIB_PATH vers release/lib/"; \
@@ -112,34 +148,17 @@ else
 	else \
 		echo "Avertissement: impossible de trouver libraylib.so. Veuillez vérifier votre installation."; \
 	fi
-endif
 	@$(CP) -r assets release/
-	@$(CP) docs/NORM.md release/ 2>nul || echo "docs/NORM.md non trouvé"
-	@$(CP) README.md release/ 2>nul || echo "README.md non trouvé"
-ifeq ($(OS),Windows_NT)
-	# Compression avec 7-Zip (si installé)
-	@if exist "C:\Program Files\7-Zip\7z.exe" ( \
-		"C:\Program Files\7-Zip\7z.exe" a -tzip dago_life_dist.zip release/ \
-	) else ( \
-		echo "7-Zip non trouvé, création d'un simple zip avec tar..."; \
-		tar -czf dago_life_dist.tar.gz release/ \
-	)
-else
+	@$(CP) docs/NORM.md release/ 2>/dev/null || echo "docs/NORM.md non trouvé"
+	@$(CP) README.md release/ 2>/dev/null || echo "README.md non trouvé"
 	@$(TAR) dago_life_dist.tar.gz release/
 endif
+	@echo "Nettoyage..."
+ifeq ($(OS),Windows_NT)
+	@if exist "release" $(RMDIR) release
+else
 	@$(RMDIR) release
-	@echo "Archive créée : dago_life_dist.tar.gz"
+endif
+	@echo "Archive créée avec succès !"
 
 package: dist
-
-# Pour spécifier le chemin de Raylib sur Windows
-# Définissez RAYLIB_PATH dans l'environnement ou en ligne de commande
-# Exemple: make RAYLIB_PATH=C:/raylib
-ifeq ($(RAYLIB_PATH),)
-    ifeq ($(OS),Windows_NT)
-        # Chemin par défaut pour Raylib sur Windows
-        RAYLIB_PATH ?= C:/raylib
-    else
-        RAYLIB_PATH ?= /usr/local
-    endif
-endif

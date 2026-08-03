@@ -16,15 +16,15 @@ void LoadResources(Res *res)
 
 	res->current_state = GAME_SCREEN;
 
-	res->audio_initialized = IsAudioDeviceReady();
-	const char *playlist[] = {
-		"assets/music/music_0.mp3",
-		"assets/music/music_1.mp3",
-		"assets/music/music_2.mp3"};
-	if (res->audio_initialized)
-		res->music_manager = InitAudioManager(playlist, 3);
-	else
-		TraceLog(LOG_WARNING, AUDIO_TEXT_WARNING);
+	// res->audio_initialized = IsAudioDeviceReady();
+	// const char *playlist[] = {
+	// 	"assets/music/music_0.mp3",
+	// 	"assets/music/music_1.mp3",
+	// 	"assets/music/music_2.mp3"};
+	// if (res->audio_initialized)
+	// 	res->music_manager = InitAudioManager(playlist, 3);
+	// else
+	//	TraceLog(LOG_WARNING, AUDIO_TEXT_WARNING);
 	
 	res->dt = 0;
 }

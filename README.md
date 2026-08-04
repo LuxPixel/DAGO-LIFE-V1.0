@@ -20,7 +20,7 @@ make
 ./settings # run settings
 ```
 
-![Cover photo](https://github.com/LuxPixel/DAGO-LIFE-V1.0/blob/develop/docs/dago_life.png)
+![Cover photo](https://github.com/LuxPixel/DAGO-LIFE-V1.0/blob/develop/docs/dago_life_dark.png)
 
 
 I → Inventaire | 

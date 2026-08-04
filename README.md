@@ -15,9 +15,14 @@ Developpement avec le _langage C_ et le framework _Raylib 5.5_
 ### dago_life
 
 ```bash
-make
-./dago_life # run Dago Life
-./settings # run settings
+make # compile
+make run # run binary
+make clean # remove objects
+make fclean # remove objects and binaries
+make rebuild # recompile
+make norm # check norm
+make fix-norm # auto-fix norm
+make dist # create release package
 ```
 
 ![Cover photo](https://github.com/LuxPixel/DAGO-LIFE-V1.0/blob/develop/docs/dago_life_dark.png)

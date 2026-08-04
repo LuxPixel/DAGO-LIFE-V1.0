@@ -36,17 +36,17 @@ jobs:
     
     - name: Verify build
       run: |
-        if [ ! -f "build/dago_life" ]; then
+        if [ ! -f "dago_life" ]; then
           echo "Error: Binary not found!"
           exit 1
         fi
         echo "Build successful!"
-        ls -lh build/
+        ls -lh dago_life
     
     - name: Package release
       run: |
         mkdir -p release
-        cp build/dago_life release/
+        cp dago_life release/
         cp -r assets release/ || true
         cp README.md release/ || true
         cd release

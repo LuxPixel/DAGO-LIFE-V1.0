@@ -1,66 +1,180 @@
 #ifndef DLF_STRUCT_H
 #define DLF_STRUCT_H
 
-typedef enum { IDLE, WALK, RUN } PlayerState;
+#include "raylib.h"
+#include "settings.h"
 
-typedef struct {
-    Vector2 position;
-    PlayerState state;
-    float speed;
-    int direction;     
-    float anim_timer;   
-    float anim_period;  
-} Player;
+typedef struct
+{
+	int width;
+	int height;
+	const char *name;
+} Resolution;
 
-typedef struct {
-    Vector2 position;
-    int direction;     
-    float timer;
-    float patrol_range;
-    float speed;
-} NPC;
+typedef struct
+{
+	int width;
+	int height;
+} Screen;
 
-typedef struct {
-    float cloud_offset;
-    float light_level;
-} Background;
+typedef enum
+{
+	LOGO_SCREEN,
+	INTRO,
+	MAIN_MENU,
+	GAME_SCREEN,
+	SETTINGS_SCREEN,
+	GAME_OVER_MENU
+} GameState;
 
+typedef struct
+{
+	int selected;		 // bouton sélectionné (0=Jouer, 1=Options, 2=Quitter)
+	float title_alpha;	 // fade-in du titre
+	float btn_alpha;	 // fade-in des boutons
+	float hover_anim[3]; // animation hover de chaque bouton
+} MainMenu;
 
+typedef struct
+{
+	Theme theme;
+	Settings *settings;
+	bool is_redefining_left;
+	bool is_redefining_right;
+	bool is_redefining_inventory;
+	bool is_redefining_minimap;
+	bool is_redefining_shop;
+	bool is_redefining_mission;
+	bool is_redefining_quit;
+	bool done;
+	bool applied; // true si l'utilisateur a cliqué Appliquer
+} SettingsUI;
 
-typedef struct Button {
+typedef struct
+{
+	Music *musics;
+	int musics_count;
+	int current_id;
+	float volume;
+	bool is_playing;
+	bool in_transition;
+	float transition_time;
+	float transition_duration;
+} MusicManager;
+
+typedef struct
+{
+	Screen screen; 
+
+	Vector2 mouse_pos;
+	GameState current_state;
+
+	bool audio_initialized;
+	MusicManager *music_manager;
+
+	float dt;
+} Res;
+
+typedef struct
+{
+	int life;
+	int money;
+} Data;
+
+typedef struct
+{
 	Rectangle rect;
-	const char* text;
+	const char *text;
 } Button;
 
-typedef enum {
-	LOGO_SCREEN,
-	DAGO_TEXT_ANIMATION,
-	DAGO_TEXT_FADE,
-	LOADING_BAR,
-	READY_TO_START,
-	GAME_SCREEN,
-	GAME_OVER_MENU
-} LoadingState;
+// INVENTORY
 
-typedef struct s_res {
-	// VARIABLES (bool, str, int, ...)
-	Rectangle rec_white;
-	Rectangle rec_red;
-	Rectangle rec_green;
+typedef struct Item
+{
+	int id;
+	char name[50];
+	int price;
+	int quantity;
+	Texture2D image;
+	struct Item *next;
+} Item;
 
-	char text_to_show[20];
+typedef struct
+{
+	Item *items;
+	int nb_items;
+	int capacity;
+	bool ui_open;
+	Texture2D slot_texture;
+} Inventory;
 
-	// state
-	LoadingState	current_state;
+// MINIMAP
 
-	// IMAGES
-	Texture2D lux_company_logo;
-	Texture2D raylib_logo;
-	Texture2D dago_life_image;
-	Texture2D game_over_image;
+typedef struct
+{
+	bool active;
+	Texture2D loc_tex;
+	float loc_x;
+	float loc_y;
+	Color loc_color;
+} Minimap;
 
-	// AUDIOS
-	Music bg_music;
-} t_res;
+// SECONDARY MISSIONS
+
+typedef struct {
+	int id;
+	char name[100];
+	char description[256];
+	bool completed;
+	int reward;
+	int required_item_id;
+	int required_quantity;
+} Mission;
+
+typedef struct
+{
+	Mission missions[10];
+	int count;
+	bool ui_open;
+} MissionList;
+
+// SHOP PANEL
+
+typedef enum
+{
+	PANEL_CLOSED,
+	PANEL_BUY,
+	PANEL_SELL,
+	PANEL_TALK
+} PanelState;
+
+typedef struct PanelButton
+{
+	char *word;
+	Color color;
+	Rectangle rectangle;
+	PanelState state;
+	struct PanelButton *next;
+} PanelButton;
+
+typedef struct
+{
+	bool active;
+	PanelState current_state;
+	PanelButton *buttons;
+	Rectangle bg_rect;
+} ShopPanel;
+
+typedef struct
+{
+	Color bg;
+	Color panel;
+	Color button;
+	Color button_hover;
+	Color text;
+	Color accent;
+	Color shadow;
+	Font font;
+} Themes;
 
 #endif

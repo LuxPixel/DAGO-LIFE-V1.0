@@ -1,7 +1,5 @@
 #ifndef SETTINGS_H
-# define SETTINGS_H
-
-#define FONT_PATH "assets/fonts/Hack-Bold.ttf"
+#define SETTINGS_H
 
 typedef struct {
     Color bg;
@@ -15,14 +13,22 @@ typedef struct {
 } Theme;
 
 typedef struct {
-    float volume;
-    int resolution_id;
-    int left_touch;
-    int right_touch;
+    int     resolution_id;
+    bool    is_fullscreen;
+    float   volume;
+    int     left_touch;
+    int     right_touch;
+    int     key_inventory;
+    int     key_minimap;
+    int     key_shop;
+    int     key_mission;
+    int     key_quit;
 } Settings;
 
 void LoadSettings(Settings *settings);
 void SaveSettings(Settings *settings);
 
-#endif // !SETTINGS_H
+void DrawButton(Rectangle r, const char *text, bool survol, Theme theme);
+void DrawCursor(Rectangle bar, float value, Theme theme);
 
+#endif // !SETTINGS_H

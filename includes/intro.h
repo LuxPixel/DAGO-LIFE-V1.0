@@ -1,0 +1,25 @@
+#ifndef INTRO_H
+#define INTRO_H
+
+#include "dlf.h"
+
+typedef enum {
+	PLAYER_WALK,
+	GAME_NAME_ZOOM,
+	GAME_READY_TO_START,
+} IntroState;
+
+typedef struct
+{
+	IntroState current_substate;
+	Texture2D cover_image;
+	float player_x;
+	float cover_scale;
+} Intro;
+
+void InitIntro(Intro *intro);
+void UpdateIntro(Intro *intro, Res *res, MainMenu *main_menu);
+void DrawIntro(Intro intro);
+void UnloadIntro(Intro *intro);
+
+#endif

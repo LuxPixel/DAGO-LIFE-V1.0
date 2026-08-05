@@ -19,6 +19,8 @@ ifeq ($(OS),Windows_NT)
     SHELL = cmd
     # Déterminer le chemin de Raylib par défaut
     RAYLIB_PATH ?= C:/raylib
+    # Séparateur de chemin pour Windows
+    PATH_SEP = $(strip \)
 else
     # Linux / Unix
     CC = gcc
@@ -37,11 +39,19 @@ else
     TAR = tar -czf
     SHELL = sh
     RAYLIB_PATH ?= /usr/local
+    PATH_SEP = /
 endif
 
 # Variables communes
 BUILD_DIR = .
 OBJ_DIR = ./objs
+
+# Fonction pour convertir les chemins avec le bon séparateur
+ifeq ($(OS),Windows_NT)
+    fixpath = $(subst /,\,$1)
+else
+    fixpath = $1
+endif
 
 TARGET_DAGO = $(BUILD_DIR)/dago_life$(TARGET_EXT)
 SRC_DAGO = src/core/dago_life.c src/core/resource_manager.c src/core/data_persistence.c \
@@ -54,12 +64,8 @@ SRC_DAGO = src/core/dago_life.c src/core/resource_manager.c src/core/data_persis
 			src/core/game_screen.c src/core/logo_screen.c src/core/intro_screen.c src/core/over_screen.c \
 			src/entities/camera.c
 
-# Générer la liste des fichiers objets avec séparateur Windows
-ifeq ($(OS),Windows_NT)
-    OBJ_DAGO = $(patsubst src/%.c,$(OBJ_DIR)\%.o,$(SRC_DAGO))
-else
-    OBJ_DAGO = $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC_DAGO))
-endif
+# Générer la liste des fichiers objets
+OBJ_DAGO = $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC_DAGO))
 
 # Cibles principales
 all: $(OBJ_DIR) $(TARGET_DAGO)
@@ -69,26 +75,24 @@ $(TARGET_DAGO): $(OBJ_DAGO)
 	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
 
 # Règle générique pour compiler les .c en .o
+$(OBJ_DIR)/%.o: src/%.c
 ifeq ($(OS),Windows_NT)
-    $(OBJ_DIR)\%.o: src\%.c
-	@if not exist "$(dir $@)" $(MKDIR) "$(dir $@)"
-	$(CC) $(CFLAGS) -c $< -o $@
+	@if not exist "$(subst /,\,$(dir $@))" $(MKDIR) "$(subst /,\,$(dir $@))"
 else
-    $(OBJ_DIR)/%.o: src/%.c
 	@$(MKDIR) $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
 endif
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(OBJ_DIR):
 ifeq ($(OS),Windows_NT)
-	@if not exist "$(OBJ_DIR)" $(MKDIR) "$(OBJ_DIR)"
+	@if not exist "$(OBJ_DIR)" $(MKDIR) "$(subst /,\,$(OBJ_DIR))"
 else
 	$(MKDIR) $(OBJ_DIR)
 endif
 
 clean:
 ifeq ($(OS),Windows_NT)
-	@if exist "$(OBJ_DIR)" $(RMDIR) "$(OBJ_DIR)"
+	@if exist "$(subst /,\,$(OBJ_DIR))" $(RMDIR) "$(subst /,\,$(OBJ_DIR))"
 else
 	$(RM) $(OBJ_DIR)/*.o
 	$(RMDIR) $(OBJ_DIR)
@@ -96,7 +100,7 @@ endif
 
 fclean: clean
 ifeq ($(OS),Windows_NT)
-	@if exist "$(TARGET_DAGO)" $(RM) "$(TARGET_DAGO)"
+	@if exist "$(subst /,\,$(TARGET_DAGO))" $(RM) "$(subst /,\,$(TARGET_DAGO))"
 else
 	$(RM) $(TARGET_DAGO)
 endif

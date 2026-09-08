@@ -6,3 +6,4 @@ src/compile_commands.json
 objs/
 dago_life
 dago_life.exe
+*.out

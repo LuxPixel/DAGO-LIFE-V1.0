@@ -21,29 +21,9 @@ void DrawConeLight(Rectangle light_src, float coneWidthAtBase, float coneHeight,
     DrawTriangle(topLeft, bottomRight, topRight, lightColorCore);
 
     // Halo adouci à la base du cône (au sol)
-    Vector2 baseCenter = { centerX, topLeft.y + coneHeight };
     Color haloColor = (Color){ lightColorCore.r, lightColorCore.g, lightColorCore.b, (unsigned char)(lightColorCore.a / 2) };
-    DrawCircleGradient(baseCenter, coneWidthAtBase / 2.0f, haloColor, lightColorFade);
+    DrawCircleGradient(centerX, topLeft.y + coneHeight, coneWidthAtBase / 2.0f, haloColor, lightColorFade);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 int main(void) {
     InitWindow(1024, 768, "LIGHTING PROTOTYPE");
@@ -67,13 +47,25 @@ int main(void) {
 
         // 1. MISE À JOUR & RENDU DU MASQUE D'OBSCURITÉ
         BeginTextureMode(lightMask);
-            // Obscurité ambiante de la nuit
             ClearBackground((Color){ 10, 10, 20, 230 });
+	    // Obscurité ambiante de la nuit
+            // Éléments du décor dessinés APRÈS le masque
+            // Lampadaire 1
+            DrawRectangle(50, GetScreenHeight() - 500, 20, 500, RED);
+            DrawRectangle(50, GetScreenHeight() - 520, 150, 20, RED);
+            DrawRectangleRounded(lamp1_src, 0.8f, 4.0f, RAYWHITE);
+            
+	    // Voiture 1
+            DrawRectangle(vehicle_x, GetScreenHeight() - 175, 100, 100, DARKGRAY);
+            DrawRectangle(vehicle_x, GetScreenHeight() - 125, 150, 50, DARKGRAY);
+            DrawCircle(vehicle_x + 37.5, GetScreenHeight() - 75, 28.0f, (Color) { 34, 34, 34, 255 });
+            DrawCircle(vehicle_x + 112.5, GetScreenHeight() - 75, 28.0f, (Color) { 34, 34, 34, 255 });
 
             BeginBlendMode(BLEND_ADDITIVE);
+            
 
                 // Appel de la fonction pour la première lampe
-                DrawConeLight(lamp1_src, 350.0f, 450.0f, (Color){ 255, 240, 180, 180 });
+                DrawConeLight(lamp1_src, 350.0f, 450.0f, (Color){ 255, 240, 180, 160 });
 
             EndBlendMode();
         EndTextureMode();
@@ -94,20 +86,6 @@ int main(void) {
                 WHITE
             );
 
-            // Éléments du décor dessinés APRÈS le masque
-            // Lampadaire 1
-            DrawRectangle(50, GetScreenHeight() - 500, 20, 500, DARKGRAY);
-            DrawRectangle(50, GetScreenHeight() - 520, 150, 20, DARKGRAY);
-            DrawRectangleRounded(lamp1_src, 0.8f, 4.0f, RAYWHITE);
-
-
-            // Voiture 1
-            DrawRectangle(vehicle_x, GetScreenHeight() - 175, 100, 100, DARKGRAY);
-            DrawRectangle(vehicle_x, GetScreenHeight() - 125, 150, 50, DARKGRAY);
-            DrawCircle(vehicle_x + 37.5, GetScreenHeight() - 75, 28.0f, (Color) { 34, 34, 34, 255 });
-            DrawCircle(vehicle_x + 112.5, GetScreenHeight() - 75, 28.0f, (Color) { 34, 34, 34, 255 });
-
-            
         EndDrawing();
     }
 

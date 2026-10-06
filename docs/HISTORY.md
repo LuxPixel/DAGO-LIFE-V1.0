@@ -14,3 +14,10 @@
 - **Audio** : les appels au `MusicManager` sont maintenant proteges pour eviter un crash quand le peripherique audio ou l'allocation echoue.
 - **Workflow GitHub** : le workflow de release cherchait `build/dago_life` alors que le Makefile genere `dago_life` a la racine.
 - **UI** : les fonctions de rendu ne gerent plus les toggles clavier pour les missions, et les rendus UI acceptent des donnees constantes quand ils ne les modifient pas.
+
+## [16-09-2026]
+
+- **Système de PNJ (Personnages Non Joueurs)** : Ajout d'une gestion complète d'entités PNJ autonomes dans `npc.h` et `npc.c`.
+- **Déplacement automatique** : Les PNJ se déplacent aléatoirement dans les 4 directions (*mandroso* / droite, *mihemotra* / gauche, *miakatra* / haut, *midina* / bas) avec pauses (*mijanona*) et détection des limites de zone.
+- **Rendu visuel** : Affichage sous forme de carrés de couleurs variées avec un indicateur visuel d'orientation (yeux / regard).
+- **Intégration moteur** : Initialisation, mise à jour et rendu intégrés dans `game_screen.c` et ajout au `Makefile`.

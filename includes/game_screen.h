@@ -13,6 +13,7 @@ typedef struct
 	t_time time;
 	t_sun sun;
 	Player player;
+	NPCManager npc_manager;
 	Weather weather;
 	Inventory inventory;
 	Minimap minimap;

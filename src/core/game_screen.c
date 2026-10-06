@@ -7,6 +7,7 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 	gs->data = data;
 	InitTime(&gs->time, &gs->sun, screen);
 	InitPlayer(&gs->player, screen);
+	InitNPCManager(&gs->npc_manager);
 	InitCamera2D(&gs->camera, gs->player, screen);
 	// InitWeather(&gs->weather);
 	// InitInventory(&gs->inventory, 10);
@@ -25,6 +26,7 @@ void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
 	// UpdateSun(&gs->sun, gs->time, screen.width, screen.height);
 
 	UpdatePlayer(&gs->player, *gs->settings, dt);
+	UpdateNPCManager(&gs->npc_manager, dt);
 	UpdateCamera2D(&gs->camera, gs->player, screen);	
 
 	// UpdateWeather(&gs->weather, res->dt);
@@ -67,6 +69,7 @@ void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 		DrawRectangle(i*100, (MAP_HEIGHT*0.9), 50, 10, WHITE);
 	}
 	
+	DrawNPCManager(&gs->npc_manager);
 	DrawPlayer(gs->player);
 
 	EndMode2D();

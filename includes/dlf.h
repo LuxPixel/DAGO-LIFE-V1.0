@@ -12,6 +12,7 @@
 #include "constant.h"
 #include "dlf_struct.h"
 #include "player.h"
+#include "npc.h"
 #include "camera.h"
 #include "timecycle.h"
 #include "settings.h"
@@ -105,5 +106,13 @@ void UnloadSettingsUI(SettingsUI *sui);
 void InitMainMenu(MainMenu *mm);
 void UpdateMainMenu(MainMenu *mm, float dt, GameState *state, bool *quit);
 void DrawMainMenu(MainMenu *mm, Font font, Screen screen);
+
+// NPC functions
+void InitNPC(NPC *npc, Vector2 pos, Vector2 size, Color color, Rectangle bounds);
+void InitNPCManager(NPCManager *manager);
+void UpdateNPC(NPC *npc, float dt);
+void UpdateNPCManager(NPCManager *manager, float dt);
+void DrawNPC(const NPC *npc);
+void DrawNPCManager(const NPCManager *manager);
 
 #endif

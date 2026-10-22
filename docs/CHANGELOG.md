@@ -39,3 +39,9 @@
 - [FIX] Securisation des acces au gestionnaire de musique.
 - [BUILD] Alignement du workflow de release avec la sortie `dago_life` du Makefile.
 - [REFACTOR] Separation des mises a jour UI et du rendu pour missions, inventaire, minimap et boutique.
+
+## Milestone 5
+
+- [NEW] Ajout des entites PNJ (Personnages Non Joueurs / NPC) sous forme de carres colores avec indicateur de direction.
+- [NEW] Gestion des deplacements automatiques des PNJ (mandroso, mihemotra, miakatra, midina, mijanona).
+- [NEW] Module de gestion de groupe PNJ (NPCManager) avec zones de patrouille et gestion des collisions avec les limites.

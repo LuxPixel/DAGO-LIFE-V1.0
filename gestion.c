@@ -85,6 +85,66 @@ static bool is_night = true;
 static float global_time = 0;
 static bool jirama_power_outage = false;  // Coupure JIRAMA
 static float power_outage_timer = 0;
+static RenderTexture2D light_mask;
+
+// Dessine un cône directionnel dans le masque (version générique)
+void DrawConeLightMask(Vector2 origin, Vector2 dir, float length, float half_width, Color core)
+{
+    Vector2 n = Vector2Normalize(dir);
+    Vector2 perp = (Vector2){ -n.y, n.x };
+
+    Vector2 tipL = { origin.x + n.x * length - perp.x * half_width,
+                     origin.y + n.y * length - perp.y * half_width };
+    Vector2 tipR = { origin.x + n.x * length + perp.x * half_width,
+                     origin.y + n.y * length + perp.y * half_width };
+
+    // Triangle principal du cône
+    DrawTriangle(origin, tipL, tipR, core);
+
+    // Halo doux à la base (facultatif, pour adoucir)
+    Color fade = { core.r, core.g, core.b, 0 };
+    Color halo = { core.r, core.g, core.b, (unsigned char)(core.a / 3) };
+    DrawCircleGradient(origin.x + n.x * length,
+                       origin.y + n.y * length,
+                       half_width, halo, fade);
+}
+
+void DrawLightMask(void)
+{
+    if (!is_night) return;   // Pas de masque en plein jour
+
+    BeginTextureMode(light_mask);
+        // 1. Obscurité ambiante (nuit)
+        ClearBackground((Color){ 5, 5, 20, 220 });
+
+        // 2. Percer la lumière
+        BeginBlendMode(BLEND_SUBTRACT_COLORS);  // ou BLEND_ALPHA selon l'effet voulu
+        // Astuce : on utilise BLEND_ALPHA avec un gradient blanc→transparent
+        EndBlendMode();
+
+        BeginBlendMode(BLEND_ALPHA);
+        for (int i = 0; i < light_count; i++) {
+            AmbientLight* L = &lights[i];
+            if (L->intensity <= 0.05f) continue;
+
+            unsigned char a = (unsigned char)(255 * L->intensity);
+
+            if (L->is_directional) {
+                // Cône pour phares / lampe torche
+                Color core = { L->color.r, L->color.g, L->color.b, a };
+                float half = tanf(L->cone_angle * 0.5f * DEG2RAD) * L->radius;
+                DrawConeLightMask(L->position, L->direction, L->radius, half, core);
+            } else {
+                // Lumière ronde : gradient blanc centre → transparent bord
+                Color center = { L->color.r, L->color.g, L->color.b, a };
+                Color edge   = { L->color.r, L->color.g, L->color.b, 0 };
+                DrawCircleGradient((int)L->position.x, (int)L->position.y,
+                                   L->radius, center, edge);
+            }
+        }
+        EndBlendMode();
+    EndTextureMode();
+}
 
 // Fonction pour créer une lumière
 int CreateLight(Vector2 pos, LightType type, Color color, float radius, float intensity) {
@@ -452,13 +512,16 @@ void DrawScene() {
             }
         }
     }
-    
-    // Dessiner les effets de lumière (additive blending)
-    BeginBlendMode(BLEND_ADDITIVE);
-    for (int i = 0; i < light_count; i++) {
-        DrawLightEffect(&lights[i]);
-    }
-    EndBlendMode();
+
+// Appliquer le masque de nuit par-dessus la scène
+	DrawLightMask();
+	DrawTextureRec(
+	light_mask.texture,
+    	(Rectangle){ 0, 0, (float)light_mask.texture.width,
+                       -(float)light_mask.texture.height },
+    			(Vector2){ 0, 0 },
+			WHITE
+	);
     
     // Interface
     DrawRectangle(10, 10, 300, 140, (Color){0, 0, 0, 200});
@@ -490,6 +553,7 @@ int main(void) {
     const int screen_height = 800;
     
     InitWindow(screen_width, screen_height, "Gestion Lumières Ambiantes - JIRAMA & Co");
+    light_mask = LoadRenderTexture(screen_width, screen_height);
     SetTargetFPS(60);
     
     // Créer la scène
@@ -601,7 +665,7 @@ cars[0].position.y = GetScreenHeight() - 80 + 30; // milieu de la route
         DrawScene();
         EndDrawing();
     }
-    
+    UnloadRenderTexture(light_mask);
     CloseWindow();
     return 0;
 }

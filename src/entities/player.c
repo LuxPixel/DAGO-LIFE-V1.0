@@ -8,6 +8,10 @@ void InitPlayer(Player *p, Screen screen)
     p->direction = 1;
     p->anim_timer = 0;
     p->anim_period = 0.15f;
+
+    p->velocity_y = 0.0f;
+    p->is_jumping = false;
+    p->on_ground = true;
 }
 
 void UpdatePlayer(Player *p, Settings settings, float dt)
@@ -40,10 +44,43 @@ void UpdatePlayer(Player *p, Settings settings, float dt)
         p->state = IDLE;
         p->anim_timer = 0;
     }
+
+    if (p->on_ground && IsKeyPressed(KEY_SPACE)) {
+        p->velocity_y = -PLAYER_JUMP_SPEED;
+        p->is_jumping = true;
+        p->on_ground  = false;
+    }
+
+        if (p->on_ground && IsKeyPressed(KEY_SPACE)) {
+        p->velocity_y = -PLAYER_JUMP_SPEED;
+        p->is_jumping = true;
+        p->on_ground  = false;
+    }
+
+    if (p->is_jumping) {
+        p->velocity_y += PLAYER_GRAVITY * dt;
+        p->position.y += p->velocity_y * dt;
+
+        // Retour au sol (sol = MAP_HEIGHT * 0.8)
+        float ground_y = MAP_HEIGHT * 0.8f;
+        if (p->position.y >= ground_y) {
+            p->position.y = ground_y;
+            p->velocity_y = 0.0f;
+            p->is_jumping = false;
+            p->on_ground  = true;
+        }
+    }
 }
 
 void DrawPlayer(Player p)
 {
+    float ground_y = MAP_HEIGHT * 0.8f;
+    float height_ratio = 1.0f - (ground_y - p.position.y) / 200.0f;
+    if (height_ratio < 0.3f) height_ratio = 0.3f;
+
+    DrawEllipse(p.position.x, ground_y + PLAYER_BASE_HEIGHT / 2,
+                15 * height_ratio, 5 * height_ratio,
+                Fade(BLACK, 0.3f * height_ratio));
 
     DrawRectangle(p.position.x - PLAYER_BASE_WIDTH / 2,
 					p.position.y - PLAYER_BASE_HEIGHT / 2,

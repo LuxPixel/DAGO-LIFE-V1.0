@@ -91,7 +91,7 @@ void DrawMainMenu(MainMenu *mm, Font font, Screen screen) {
         Fade((Color){200, 0, 50, 255}, 0.25f));
 
     const char *title    = "DAGO LIFE";
-    const char *subtitle = "La vie de Dago";
+    const char *subtitle = "La vie de Fetra";
     int   title_size     = 72;
     int   sub_size       = 22;
     float title_x        = (screen.width - MeasureText(title, title_size)) / 2.0f;

@@ -20,7 +20,7 @@ int main(void)
 	res.screen = (Screen){resolutions[settings.resolution_id].width,
 				resolutions[settings.resolution_id].height};
 
-	// InitAudioDevice();
+	InitAudioDevice();
 
 	if (settings.is_fullscreen)
 	{
@@ -54,11 +54,11 @@ int main(void)
 
 	InitMainMenu(&main_menu);
 
-	// if (res.audio_initialized && res.music_manager)
-	// {
-	// 	PlayMusicStream(res.music_manager->musics[res.music_manager->current_id]);
-	// 	res.music_manager->is_playing = true;
-	// }
+	if (res.audio_initialized && res.music_manager)
+	{
+		PlayMusicStream(res.music_manager->musics[res.music_manager->current_id]);
+		res.music_manager->is_playing = true;
+	}
 	quit_game = false;
 
 	SetTargetFPS(TARGET_FPS);
@@ -69,15 +69,15 @@ int main(void)
 			res.screen.height = GetScreenHeight();
 		}
 		res.dt = GetFrameTime();
-		// if (res.audio_initialized && res.music_manager)
-		// {
-		// 	UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
-		// 	if (res.music_manager->volume != settings.volume) {
-		// 		res.music_manager->volume = settings.volume;
-		// 		SetMusicVolume(res.music_manager->musics[res.music_manager->current_id],
-		// 				   settings.volume);
-		// 	}
-		// }
+		if (res.audio_initialized && res.music_manager)
+		{
+			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
+			if (res.music_manager->volume != settings.volume) {
+				res.music_manager->volume = settings.volume;
+				SetMusicVolume(res.music_manager->musics[res.music_manager->current_id],
+						   settings.volume);
+			}
+		}
 		res.mouse_pos = GetMousePosition();
 		switch (res.current_state)
 		{
@@ -147,8 +147,8 @@ int main(void)
 	UnloadOver(&over);
 	UnloadGameScreen(&game_screen);
 	UnloadResources(&res);
-	// if (res.audio_initialized)
-	//		CloseAudioDevice();
+	if (res.audio_initialized)
+		CloseAudioDevice();
 	CloseWindow();
 	return (0);
 }

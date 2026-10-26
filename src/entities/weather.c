@@ -159,7 +159,10 @@ static void InitRain(Weather *w)
 	sw = GetScreenWidth();
 	sh = GetScreenHeight();
 	i = 0;
-	w->rain_sound = LoadSound("assets/sounds/rain.mp3");
+	w->rain_sound = (Sound){0};
+	if (FileExists("assets/sounds/rain.mp3")) {
+		w->rain_sound = LoadSound("assets/sounds/rain.mp3");
+	}
 	while (i < MAX_RAIN_DROPS)
 	{
 		w->rain[i].pos.x = GetRandomValue(0, sw);
@@ -194,7 +197,9 @@ static void UpdateRain(Weather *w, float dt)
 	actual = GetTime();
 	if (w->rain_active && (!IsSoundPlaying(w->rain_sound) || (actual - time_since_begin) > 13))
 	{
-		PlaySound(w->rain_sound);
+		if (w->rain_sound.frameCount > 0) {
+			PlaySound(w->rain_sound);
+		}
 		time_since_begin = actual;
 	}
 	if (!w->rain_active)
@@ -318,9 +323,7 @@ void DrawWeather(Weather *w)
 		DrawThunder(w);
 }
 
-void UnloadWeather(Weather *w)
-{
-	if (w->thunder_sound_loaded)
-		UnloadSound(w->thunder_sound);
-	UnloadSound(w->rain_sound);
+void UnloadWeather(Weather *w) {
+    if (w->thunder_sound_loaded) UnloadSound(w->thunder_sound);
+    if (w->rain_sound.frameCount > 0) UnloadSound(w->rain_sound);
 }

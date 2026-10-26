@@ -18,14 +18,33 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 	AddInvItem(&gs->inventory, NewInvItem(1, "Vary", 500, 2));
 	AddInvItem(&gs->inventory, NewInvItem(2, "Hena", 700, 1));
 	AddInvItem(&gs->inventory, NewInvItem(4, "Legume", 400, 1));
+
+	InitDialogue(&gs->dialogue);
+	// Dialogue test
+	DialogueLine lines[] = {
+		{ "Bonjour, étranger !", SPEAKER_NPC, false },
+		{ "Tu cherches quelque chose ?", SPEAKER_NPC, false },
+		{ "Oui, je cherche du Vary.", SPEAKER_PLAYER, false },
+	};
+	StartDialogue(&gs->dialogue, lines, 3);
 }
 
 void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
 {
 	UpdateTime(&gs->time, res->dt);
-	 UpdateSun(&gs->sun, gs->time, screen);
+	UpdateSun(&gs->sun, gs->time, screen);
 
-	UpdatePlayer(&gs->player, *gs->settings, dt);
+	// Dialogue
+    UpdateDialogue(&gs->dialogue, dt);
+    if (IsDialogueActive(&gs->dialogue) && IsKeyPressed(KEY_SPACE)) {
+        AdvanceDialogue(&gs->dialogue);
+    }
+
+    // Désactiver les contrôles joueur pendant un dialogue
+    if (!IsDialogueActive(&gs->dialogue)) {
+        UpdatePlayer(&gs->player, *gs->settings, dt);
+    }
+
 	UpdateNPCManager(&gs->npc_manager, dt);
 	UpdateCamera2D(&gs->camera, gs->player, screen);	
 
@@ -58,8 +77,8 @@ void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
 void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 {
 	(void)res;
-	DrawSun(gs->sun);
 	DrawSky(gs->time, screen);
+	DrawSun(gs->sun);
 	
 	BeginMode2D(gs->camera);
 
@@ -72,8 +91,10 @@ void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 	DrawNPCManager(&gs->npc_manager);
 	DrawPlayer(gs->player);
 
+	
 	EndMode2D();
-
+	
+	DrawDialogue(&gs->dialogue, screen.width, screen.height);
 	DrawWeather((Weather *)&gs->weather);
 
 	DrawRectangleRounded((Rectangle){20, 10, 200, 20}, 0.8f, 8, DARKGRAY);

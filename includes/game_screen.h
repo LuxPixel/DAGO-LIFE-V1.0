@@ -2,6 +2,7 @@
 #define GAME_SCREEN_H
 
 #include "dlf.h"
+#include "dialogue.h"
 
 typedef struct
 {
@@ -19,6 +20,7 @@ typedef struct
 	Minimap minimap;
 	MissionList missions;
 	ShopPanel shop;
+	Dialogue dialogue;
 } GameScreen;
 
 void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,

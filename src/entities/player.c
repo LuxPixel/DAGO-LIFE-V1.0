@@ -39,7 +39,7 @@ void UpdatePlayer(Player *p, Settings settings, float dt)
         else p->state = WALK;
         p->anim_timer += dt;
     }
-    else if (is_jumping)
+    else if (p->is_jumping)
     {
         p->state = JUMP;
         p->anim_timer += dt;

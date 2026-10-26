@@ -62,7 +62,7 @@ SRC_DAGO = src/core/dago_life.c src/core/resource_manager.c src/core/data_persis
 			src/entities/secondary_mission.c src/ui/sellnbuy_panel.c src/ui/minimap.c \
 			src/ui/settings_ui.c src/ui/main_menu.c src/utils/key_management.c \
 			src/core/game_screen.c src/core/logo_screen.c src/core/intro_screen.c src/core/over_screen.c \
-			src/entities/camera.c src/entities/npc.c
+			src/entities/camera.c src/entities/npc.c src/ui/dialogue.c
 
 # Générer la liste des fichiers objets
 OBJ_DAGO = $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC_DAGO))

@@ -39,6 +39,11 @@ void UpdatePlayer(Player *p, Settings settings, float dt)
         else p->state = WALK;
         p->anim_timer += dt;
     }
+    else if (is_jumping)
+    {
+        p->state = JUMP;
+        p->anim_timer += dt;
+    }
     else
     {
         p->state = IDLE;
@@ -51,7 +56,7 @@ void UpdatePlayer(Player *p, Settings settings, float dt)
         p->on_ground  = false;
     }
 
-        if (p->on_ground && IsKeyPressed(KEY_SPACE)) {
+    if (p->on_ground && IsKeyPressed(KEY_SPACE)) {
         p->velocity_y = -PLAYER_JUMP_SPEED;
         p->is_jumping = true;
         p->on_ground  = false;

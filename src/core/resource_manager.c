@@ -14,7 +14,7 @@ void LoadResources(Res *res)
 	memset(res, 0, sizeof(Res));
 	res->screen = screen;
 
-	res->current_state = GAME_SCREEN;
+	res->current_state = LOGO_SCREEN;
 
 	res->audio_initialized = IsAudioDeviceReady();
 	const char *playlist[] = {

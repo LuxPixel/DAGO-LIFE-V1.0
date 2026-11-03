@@ -35,7 +35,6 @@ Avant de contribuer ou modifier le code, veuillez consulter les documents suivan
 |---------|-------------|
 | [GDD.md](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/develop/docs/GDD.md) | Game Design Document à lire **impérativement** |
 | [NORM.md](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/develop/docs/NORM.md) | Règles de style et conventions de code |
-| [HISTORY.md](https://github.com/Lux-Company-all-projects/DAGO-LIFE-V1.0/blob/develop/docs/HISTORY.md) | Historique des modifications
 
 ---
 
@@ -43,7 +42,7 @@ Avant de contribuer ou modifier le code, veuillez consulter les documents suivan
 
 ### Prérequis
 - Compilateur C (GCC recommandé)
-- Raylib 5.5 installé
+- Raylib 6.2 installé
 - Make
 
 ### Commandes disponibles

@@ -104,8 +104,8 @@ void DrawConeLightMask(Vector2 origin, Vector2 dir, float length, float half_wid
     // Halo doux à la base (facultatif, pour adoucir)
     Color fade = { core.r, core.g, core.b, 0 };
     Color halo = { core.r, core.g, core.b, (unsigned char)(core.a / 3) };
-    DrawCircleGradient(origin.x + n.x * length,
-                       origin.y + n.y * length,
+    DrawCircleGradient((Vector2){ origin.x + n.x * length,
+                                  origin.y + n.y * length },
                        half_width, halo, fade);
 }
 
@@ -138,8 +138,7 @@ void DrawLightMask(void)
                 // Lumière ronde : gradient blanc centre → transparent bord
                 Color center = { L->color.r, L->color.g, L->color.b, a };
                 Color edge   = { L->color.r, L->color.g, L->color.b, 0 };
-                DrawCircleGradient((int)L->position.x, (int)L->position.y,
-                                   L->radius, center, edge);
+                DrawCircleGradient(L->position, L->radius, center, edge);
             }
         }
         EndBlendMode();
@@ -513,7 +512,8 @@ void DrawScene() {
         }
     }
 
-// Appliquer le masque de nuit par-dessus la scène
+
+    // Appliquer le masque de nuit par-dessus la scène
 	DrawLightMask();
 	DrawTextureRec(
 	light_mask.texture,

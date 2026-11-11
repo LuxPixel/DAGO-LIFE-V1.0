@@ -17,17 +17,18 @@ void InitPlayer(Player *p, Screen screen)
 void UpdatePlayer(Player *p, Settings settings, float dt)
 {
     bool moving = false;
+    bool running = IsKeyDown(KEY_LEFT_SHIFT);
 
     if (IsKeyDown(settings.right_touch) && p->position.x < MAP_WIDTH - PLAYER_BASE_WIDTH / 2)
     {
-		if (IsKeyDown(KEY_LEFT_SHIFT)) p->position.x += PLAYER_RUN_SPEED * dt;
+		if (running) p->position.x += PLAYER_RUN_SPEED * dt;
         else p->position.x += PLAYER_WALK_SPEED * dt;
         p->direction = 1;
         moving = true;
     }
     if (IsKeyDown(settings.left_touch) && p->position.x > PLAYER_BASE_WIDTH / 2)
     {
-		if (IsKeyDown(KEY_LEFT_SHIFT)) p->position.x -= PLAYER_RUN_SPEED * dt;
+		if (running) p->position.x -= PLAYER_RUN_SPEED * dt;
         else p->position.x -= PLAYER_WALK_SPEED * dt;
         p->direction = -1;
         moving = true;
@@ -35,7 +36,7 @@ void UpdatePlayer(Player *p, Settings settings, float dt)
 
     if (moving)
     {
-		if (IsKeyDown(KEY_LEFT_SHIFT)) p->state = RUN;
+		if (running) p->state = RUN;
         else p->state = WALK;
         p->anim_timer += dt;
     }

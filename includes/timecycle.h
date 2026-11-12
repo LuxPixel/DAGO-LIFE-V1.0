@@ -4,6 +4,8 @@
 #include "raylib.h"
 #include <time.h>
 
+#define TIME_SPEED  60.0f
+
 typedef struct s_time
 {
 	time_t nonformated_time;
@@ -13,6 +15,15 @@ typedef struct s_time
 	int hours;
 	float time;
 } t_time;
+
+typedef struct s_sky_keyframe {
+    float hour;         // heure normalisée 0..24
+    Color top;          // couleur zénith
+    Color horizon;      // couleur horizon
+    Color sun_tint;     // teinte du soleil à cette heure
+    float sun_intensity; // 0..1
+    float ambient;      // 0..1 (luminosité globale scène)
+} t_sky_keyframe;
 
 typedef struct s_sun
 {
@@ -70,7 +81,7 @@ void InitTime(t_time *times, t_sun *sun, Screen screen);
 void UpdateTime(t_time *time, float dt);
 void UpdateSun(t_sun *sun, t_time time, Screen screen);
 void DrawTime(t_time time, Screen screen);
-void DrawSky(t_time time, Screen screen);
+void DrawSky(t_time time, Screen screen, t_sun sun);
 void DrawSun(t_sun sun);
 
 #endif

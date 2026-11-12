@@ -77,7 +77,7 @@ void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
 void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 {
 	(void)res;
-	DrawSky(gs->time, screen);
+	DrawSky(gs->time, screen, gs->sun);
 	DrawSun(gs->sun);
 	
 	BeginMode2D(gs->camera);
@@ -117,11 +117,11 @@ void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 
 void UnloadGameScreen(GameScreen *gs)
 {
-	 FreeShopPanel(&gs->shop);
-	 FreeInventory(&gs->inventory);
-	 UnloadInventoryUI(&gs->inventory);
-	 UnloadMinimap(&gs->minimap);
-	 UnloadWeather(&gs->weather);
+	FreeShopPanel(&gs->shop);
+	FreeInventory(&gs->inventory);
+	UnloadInventoryUI(&gs->inventory);
+	UnloadMinimap(&gs->minimap);
+	UnloadWeather(&gs->weather);
 	gs->settings = NULL;
 	gs->data = NULL;
 }

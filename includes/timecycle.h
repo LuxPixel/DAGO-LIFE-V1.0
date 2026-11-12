@@ -4,7 +4,7 @@
 #include "raylib.h"
 #include <time.h>
 
-#define TIME_SPEED  60.0f
+#define TIME_SPEED  3600.0f
 
 typedef struct s_time
 {

@@ -61,6 +61,8 @@ int main(void)
 	}
 	quit_game = false;
 
+	SetExitKey(KEY_NULL);
+
 	SetTargetFPS(TARGET_FPS);
 	while (!WindowShouldClose() && !quit_game)
 	{

@@ -5,15 +5,11 @@ void LoadSettings(Settings *settings)
     int data_size = 0;
     unsigned char *data = LoadFileData(CONFIG_PATH, &data_size);
 
-    const int expected_size =
-        sizeof(float) +      // volume
-        sizeof(int) +        // left_touch
-        sizeof(int);         // right_touch
+    const int expected_size = sizeof(float);
+
+    settings->volume        = 1.0f;
 
     if (data == NULL || data_size < expected_size) {
-        settings->volume = 1.0f;
-        settings->left_touch = KEY_LEFT;
-        settings->right_touch = KEY_RIGHT;
         printf("WARNING: Loading Default settings\n");
         SaveSettings(settings);
         if (data) UnloadFileData(data);
@@ -21,22 +17,21 @@ void LoadSettings(Settings *settings)
     }
 
     int offset = 0;
-    memcpy(&settings->volume,       data + offset, sizeof(float)); offset += sizeof(float);
-    memcpy(&settings->left_touch,   data + offset, sizeof(int));   offset += sizeof(int);
-    memcpy(&settings->right_touch,  data + offset, sizeof(int));   offset += sizeof(int);
+    memcpy(&settings->volume,        data + offset, sizeof(float)); offset += sizeof(float);
+
+    // Garde-fou
+    if (settings->volume < 0.0f) settings->volume = 0.0f;
+    if (settings->volume > 1.0f) settings->volume = 1.0f;
+
     printf("Settings loaded successfully (size=%d)\n", data_size);
     UnloadFileData(data);
 }
 
 void SaveSettings(Settings *settings)
 {
-    unsigned char buffer[
-        sizeof(float) + sizeof(int) + sizeof(int)
-    ];
+    unsigned char buffer[sizeof(float)];
     int offset = 0;
-    memcpy(buffer + offset, &settings->volume,       sizeof(float)); offset += sizeof(float);
-    memcpy(buffer + offset, &settings->left_touch,   sizeof(int));   offset += sizeof(int);
-    memcpy(buffer + offset, &settings->right_touch,  sizeof(int));   offset += sizeof(int);
+    memcpy(buffer + offset, &settings->volume,        sizeof(float)); offset += sizeof(float);
 
     bool success = SaveFileData(CONFIG_PATH, buffer, offset);
     printf(success ? "Settings saved successfully (%d bytes)\n"

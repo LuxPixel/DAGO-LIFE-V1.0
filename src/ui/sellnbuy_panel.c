@@ -59,13 +59,13 @@ void InitShopPanel(ShopPanel *sp)
 												BLUE, PANEL_CLOSED);
 }
 
-PanelState UpdateShopPanel(ShopPanel *sp, Settings *settings)
+PanelState UpdateShopPanel(ShopPanel *sp)
 {
 	Vector2 mouse;
 	PanelButton *curr;
 	Color hover;
 
-	if (IsKeyPressed(settings->key_shop))
+	if (IsKeyPressed(DEFAULT_KEY_SHOP))
 		sp->active = !sp->active;
 	if (!sp->active)
 		return PANEL_CLOSED;

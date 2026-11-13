@@ -54,9 +54,9 @@ void CheckMissionProgress(MissionList *ml, Inventory *inv,
 	}
 }
 
-void	UpdateMissionStatus(MissionList *ml, Settings *settings)
+void	UpdateMissionStatus(MissionList *ml)
 {
-	if (IsKeyPressed(settings->key_mission))
+	if (IsKeyPressed(DEFAULT_KEY_MISSION))
 		ml->ui_open = !ml->ui_open;
 }
 

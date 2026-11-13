@@ -14,19 +14,19 @@ void InitPlayer(Player *p, Screen screen)
     p->on_ground = true;
 }
 
-void UpdatePlayer(Player *p, Settings settings, float dt)
+void UpdatePlayer(Player *p, float dt)
 {
     bool moving = false;
     bool running = IsKeyDown(KEY_LEFT_SHIFT);
 
-    if (IsKeyDown(settings.right_touch) && p->position.x < MAP_WIDTH - PLAYER_BASE_WIDTH / 2)
+    if (IsKeyDown(DEFAULT_KEY_RIGHT) && p->position.x < MAP_WIDTH - PLAYER_BASE_WIDTH / 2)
     {
 		if (running) p->position.x += PLAYER_RUN_SPEED * dt;
         else p->position.x += PLAYER_WALK_SPEED * dt;
         p->direction = 1;
         moving = true;
     }
-    if (IsKeyDown(settings.left_touch) && p->position.x > PLAYER_BASE_WIDTH / 2)
+    if (IsKeyDown(DEFAULT_KEY_LEFT) && p->position.x > PLAYER_BASE_WIDTH / 2)
     {
 		if (running) p->position.x -= PLAYER_RUN_SPEED * dt;
         else p->position.x -= PLAYER_WALK_SPEED * dt;

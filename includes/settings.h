@@ -1,6 +1,15 @@
 #ifndef SETTINGS_H
 #define SETTINGS_H
 
+// Touches par défaut (constantes, non configurables)
+#define DEFAULT_KEY_LEFT      KEY_LEFT
+#define DEFAULT_KEY_RIGHT     KEY_RIGHT
+#define DEFAULT_KEY_INVENTORY KEY_I
+#define DEFAULT_KEY_MINIMAP   KEY_M
+#define DEFAULT_KEY_SHOP      KEY_B
+#define DEFAULT_KEY_MISSION   KEY_J
+#define DEFAULT_KEY_QUIT      KEY_ESCAPE
+
 typedef struct {
     Color bg;
     Color panel;
@@ -13,15 +22,7 @@ typedef struct {
 } Theme;
 
 typedef struct {
-    int     resolution_id;
-    float   volume;
-    int     left_touch;
-    int     right_touch;
-    int     key_inventory;
-    int     key_minimap;
-    int     key_shop;
-    int     key_mission;
-    int     key_quit;
+    float volume;
 } Settings;
 
 void LoadSettings(Settings *settings);
@@ -30,4 +31,4 @@ void SaveSettings(Settings *settings);
 void DrawButton(Rectangle r, const char *text, bool survol, Theme theme);
 void DrawCursor(Rectangle bar, float value, Theme theme);
 
-#endif // !SETTINGS_H
+#endif

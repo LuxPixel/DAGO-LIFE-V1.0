@@ -42,18 +42,18 @@ void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
 
     // Désactiver les contrôles joueur pendant un dialogue
     if (!IsDialogueActive(&gs->dialogue)) {
-        UpdatePlayer(&gs->player, *gs->settings, dt);
+        UpdatePlayer(&gs->player, dt);
     }
 
 	UpdateNPCManager(&gs->npc_manager, dt);
 	UpdateCamera2D(&gs->camera, gs->player, screen);	
 
 	UpdateWeather(&gs->weather, res->dt);
-	UpdateInventoryUI(&gs->inventory, gs->settings);
+	UpdateInventoryUI(&gs->inventory);
 	UpdateMinimap(&gs->minimap, gs->player.position.x,
-				  screen.width, screen.height, gs->settings);
-	UpdateMissionStatus(&gs->missions, gs->settings);
-	PanelState state = UpdateShopPanel(&gs->shop, gs->settings);
+				  screen.width, screen.height);
+	UpdateMissionStatus(&gs->missions);
+	PanelState state = UpdateShopPanel(&gs->shop);
 	if (state == PANEL_BUY) {
 		// Ouvrir un sous‑menu d’achat (à implémenter)
 	} else if (state == PANEL_SELL) {
@@ -70,7 +70,7 @@ void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
 	if (IsKeyPressed(KEY_F4))
 		gs->weather.smoke_active = !gs->weather.smoke_active;
 
-	if (IsKeyPressed(gs->settings->key_quit))
+	if (IsKeyPressed(DEFAULT_KEY_QUIT))
 		res->current_state = GAME_OVER_MENU;
 }
 
@@ -107,11 +107,11 @@ void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 	DrawMissionStatus(&gs->missions);
 	DrawShopPanel(&gs->shop);
 	DrawText(TextFormat("[%s] Inventaire  [%s] Missions  [%s] Minimap  [%s] Boutique  [%s] Quitter",
-						CheckKeyName(gs->settings->key_inventory),
-						CheckKeyName(gs->settings->key_mission),
-						CheckKeyName(gs->settings->key_minimap),
-						CheckKeyName(gs->settings->key_shop),
-						CheckKeyName(gs->settings->key_quit)),
+						CheckKeyName(DEFAULT_KEY_INVENTORY),
+						CheckKeyName(DEFAULT_KEY_MISSION),
+						CheckKeyName(DEFAULT_KEY_MINIMAP),
+						CheckKeyName(DEFAULT_KEY_SHOP),
+						CheckKeyName(DEFAULT_KEY_QUIT)),
 			 10, screen.height - 18, 12, (Color){200, 200, 200, 150});
 }
 

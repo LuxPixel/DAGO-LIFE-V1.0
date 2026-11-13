@@ -39,15 +39,7 @@ typedef struct {
 typedef struct {
     Theme theme;
     Settings *settings;
-    bool is_redefining_left;
-    bool is_redefining_right;
-    bool is_redefining_inventory;
-    bool is_redefining_minimap;
-    bool is_redefining_shop;
-    bool is_redefining_mission;
-    bool is_redefining_quit;
     bool done;
-    bool applied;
 } SettingsUI;
 
 typedef struct {

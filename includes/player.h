@@ -32,7 +32,7 @@ typedef struct
 } Player;
 
 void InitPlayer(Player *p, Screen screen);
-void UpdatePlayer(Player *p, Settings settings, float dt);
+void UpdatePlayer(Player *p, float dt);
 void DrawPlayer(Player p);
 
 #endif

@@ -8,9 +8,9 @@ void InitInventoryUI(Inventory *inv)
 		inv->slot_texture = (Texture2D){0};
 }
 
-void UpdateInventoryUI(Inventory *inv, Settings *settings)
+void UpdateInventoryUI(Inventory *inv)
 {
-	if (IsKeyPressed(settings->key_inventory))
+	if (IsKeyPressed(DEFAULT_KEY_INVENTORY))
 		inv->ui_open = !inv->ui_open;
 }
 

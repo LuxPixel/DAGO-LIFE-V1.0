@@ -20,11 +20,11 @@ void InitMinimap(Minimap *mm, int screen_w, int screen_h)
 }
 
 void UpdateMinimap(Minimap *mm, float player_x,
-				   int screen_w, int screen_h, Settings *settings)
+				   int screen_w, int screen_h)
 {
 	float half_w, map_width, ratio;
 
-	if (IsKeyPressed(settings->key_minimap))
+	if (IsKeyPressed(DEFAULT_KEY_MINIMAP))
 		mm->active = !mm->active;
 	if (!mm->active)
 		return;

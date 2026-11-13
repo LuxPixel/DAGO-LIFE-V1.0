@@ -16,30 +16,19 @@ int main(void)
 	bool quit_game;
 
 	LoadSettings(&settings);
+	
+	SetConfigFlags(FLAG_FULLSCREEN_MODE | FLAG_VSYNC_HINT);
+	InitWindow(0, 0, GAME_TITLE);	
+	
+	int monitor = GetCurrentMonitor();
+	res.screen.width = GetMonitorWidth(monitor);
+	res.screen.height = GetMonitorHeight(monitor);
 
-	res.screen = (Screen){resolutions[settings.resolution_id].width,
-				resolutions[settings.resolution_id].height};
-
+	res.screen.width = GetScreenWidth();
+	res.screen.height = GetScreenHeight();
+	
 	InitAudioDevice();
-
-	if (settings.is_fullscreen)
-	{
-		SetConfigFlags(FLAG_WINDOW_HIDDEN);
-		InitWindow(res.screen.width, res.screen.height, GAME_TITLE);
-
-		int monitor = GetCurrentMonitor();
-		res.screen.width = GetMonitorWidth(monitor);
-		res.screen.height = GetMonitorHeight(monitor);
-
-		CloseWindow();
-
-		InitWindow(res.screen.width, res.screen.height, GAME_TITLE);
-		ToggleFullscreen();
-	}
-	else
-	{
-		InitWindow(res.screen.width, res.screen.height, GAME_TITLE);
-	}
+	res.audio_initialized = IsAudioDeviceReady();
 
 	res.mouse_pos = GetMousePosition();
 
@@ -50,7 +39,7 @@ int main(void)
 
 	InitLogoScreen(&logo_screen);
 	InitIntro(&intro);
-	InitOver(&over, res);
+	InitOver(&over, &res);
 
 	InitMainMenu(&main_menu);
 
@@ -63,14 +52,13 @@ int main(void)
 
 	SetExitKey(KEY_NULL);
 
-	SetTargetFPS(TARGET_FPS);
 	while (!WindowShouldClose() && !quit_game)
 	{
-		if (IsWindowResized()) {
-			res.screen.width = GetScreenWidth();
-			res.screen.height = GetScreenHeight();
-		}
+		res.screen.width = GetScreenWidth();
+		res.screen.height = GetScreenHeight();
+
 		res.dt = GetFrameTime();
+
 		if (res.audio_initialized && res.music_manager)
 		{
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
@@ -94,6 +82,7 @@ int main(void)
 			if (res.current_state == GAME_SCREEN)
 			{
 				game_screen.player.position.x = intro.player_x;
+				InitGameScreen(&game_screen, &settings, &data, res.screen);
 			}
 			if (res.current_state == SETTINGS_SCREEN)
 			{
@@ -135,7 +124,7 @@ int main(void)
 			DrawGameScreen(&game_screen, &res, res.screen);
 			break;
 		case GAME_OVER_MENU:
-			DrawOver(over, res);
+			DrawOver(&over, &res);
 			break;
 
 		default:

@@ -60,49 +60,47 @@ void	UpdateMissionStatus(MissionList *ml, Settings *settings)
 		ml->ui_open = !ml->ui_open;
 }
 
-void	DrawMissionStatus(const MissionList *ml)
+void DrawMissionStatus(const MissionList *ml)
 {
-	int i;
-	int y;
-	int sw;
-	int panel_w;
-	int panel_h;
-	int px;
-	int py;
-	Color c;
+	int i, y;
+	int sw = GetScreenWidth();
+	int sh = GetScreenHeight();
 
 	if (!ml->ui_open)
 		return;
-	sw = GetScreenWidth();
-	panel_w = 400;
-	panel_h = 50 + ml->count * 60;
-	px = (sw - panel_w) / 2;
-	py = 60;
-	DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(),
-				  (Color){0, 0, 0, 120});
+
+	int panel_w = (sw < 500) ? sw - 40 : 400;
+	int panel_h = 50 + ml->count * 60;
+	int px = (sw - panel_w) / 2;
+	int py = (sh < panel_h + 120) ? 20 : 60;   // marge si petit écran
+
+	DrawRectangle(0, 0, sw, sh, (Color){0, 0, 0, 120});
+
 	DrawRectangleRounded((Rectangle){px, py, panel_w, panel_h},
 						 0.05f, 8, (Color){40, 40, 50, 230});
 	DrawRectangleRoundedLinesEx((Rectangle){px, py, panel_w, panel_h},
 								0.05f, 8, 2, GOLD);
-	DrawText("MISSIONS", px + panel_w / 2 - MeasureText("MISSIONS", 24) / 2, py + 10, 24, GOLD);
+
+	DrawText("MISSIONS",
+			 px + panel_w / 2 - MeasureText("MISSIONS", 24) / 2,
+			 py + 10, 24, GOLD);
+
 	i = 0;
 	y = py + 45;
 	while (i < ml->count)
 	{
-		if (ml->missions[i].completed)
-			c = GREEN;
-		else
-			c = WHITE;
-		DrawText(TextFormat("%s %s", ml->missions[i].completed ? "[x]" : "[ ]", ml->missions[i].name),
+		Color c = ml->missions[i].completed ? GREEN : WHITE;
+		DrawText(TextFormat("%s %s",
+							ml->missions[i].completed ? "[x]" : "[ ]",
+							ml->missions[i].name),
 				 px + 15, y, 16, c);
 		DrawText(ml->missions[i].description,
 				 px + 35, y + 20, 12, LIGHTGRAY);
-		DrawText(TextFormat("Recompense: %d Ar",
-							ml->missions[i].reward),
+		DrawText(TextFormat("Recompense: %d Ar", ml->missions[i].reward),
 				 px + 35, y + 35, 11, YELLOW);
 		y += 60;
 		i++;
 	}
 	DrawText("[Missions] Fermer", px + panel_w - 130, py + panel_h - 20,
-		12, GRAY);
+			 12, GRAY);
 }

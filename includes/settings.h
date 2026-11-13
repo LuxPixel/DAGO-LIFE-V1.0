@@ -14,7 +14,6 @@ typedef struct {
 
 typedef struct {
     int     resolution_id;
-    bool    is_fullscreen;
     float   volume;
     int     left_touch;
     int     right_touch;

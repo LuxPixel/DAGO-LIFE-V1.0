@@ -3,8 +3,7 @@
 
 #include "dlf.h"
 
-typedef struct
-{
+typedef struct {
     Texture2D over_image;
     Rectangle src;
     Rectangle dest;
@@ -14,9 +13,9 @@ typedef struct
     int choice;
 } Over;
 
-void InitOver(Over *over, Res res);
+void InitOver(Over *over, Res *res);
 void UpdateOver(Over *over, Res *res, MainMenu *main_menu);
-void DrawOver(Over over, Res res);
+void DrawOver(Over *over, const Res *res);
 void UnloadOver(Over *over);
 
 #endif

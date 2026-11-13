@@ -14,5 +14,10 @@ void UpdateCamera2D(Camera2D *camera, Player p, Screen screen)
 		camera->target.x = p.position.x + (DEAD_ZONE_X / 2);
 	else if (delta_x > DEAD_ZONE_X / 2)
 		camera->target.x = p.position.x - (DEAD_ZONE_X / 2);
-	camera->target.x = Clamp(camera->target.x, screen.width/2, MAP_WIDTH - screen.width/2);
+	
+	float half_w = screen.width / 2.0f;
+	float min_x  = half_w;
+	float max_x  = MAP_WIDTH - half_w;
+	if (min_x > max_x) min_x = max_x = MAP_WIDTH / 2.0f; // map plus petite que l'écran
+	camera->target.x = Clamp(camera->target.x, min_x, max_x);
 }

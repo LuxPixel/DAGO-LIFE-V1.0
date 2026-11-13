@@ -8,6 +8,7 @@
 #include <string.h>
 #include <time.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 #include "constant.h"
 #include "dlf_struct.h"
@@ -17,7 +18,6 @@
 #include "timecycle.h"
 #include "settings.h"
 #include "game_screen.h"
-#include "settings_menu.h"
 #include "logo_screen.h"
 #include "intro.h"
 #include "over.h"
@@ -51,6 +51,8 @@ const char *CheckKeyName(int key);
 
 // Transition functions
 bool AlphaFadingValue(float min, float max, float dt, float factor, float *alpha);
+bool AlphaFadingValueEx(float min, float max, float dt, float factor,
+                        t_alpha_fader *fader, float *alpha);   // <-- ajouté
 
 // Weather functions
 void InitWeather(Weather *w);
@@ -63,7 +65,7 @@ void InitInventory(Inventory *inv, int capacity);
 Item *NewInvItem(int id, const char *nom, int prix, int qty);
 void AddInvItem(Inventory *inv, Item *item);
 bool BuyItem(Inventory *inv, int *money, int id,
-			 const char *nom, int prix, int qty);
+             const char *nom, int prix, int qty);
 bool SellItem(Inventory *inv, int *money, int id, int qty);
 void FreeInventory(Inventory *inv);
 
@@ -76,14 +78,13 @@ void UnloadInventoryUI(Inventory *inv);
 // Minimap functions
 void InitMinimap(Minimap *mm, int screen_w, int screen_h);
 void UpdateMinimap(Minimap *mm, float player_x,
-				   int screen_w, int screen_h, Settings *settings);
+                   int screen_w, int screen_h, Settings *settings);
 void DrawMinimap(const Minimap *mm, int screen_w, int screen_h);
 void UnloadMinimap(Minimap *mm);
 
 // Secondary mission functions
 void InitMissions(MissionList *ml);
-void CheckMissionProgress(MissionList *ml, Inventory *inv,
-						  int *money);
+void CheckMissionProgress(MissionList *ml, Inventory *inv, int *money);
 void UpdateMissionStatus(MissionList *ml, Settings *settings);
 void DrawMissionStatus(const MissionList *ml);
 

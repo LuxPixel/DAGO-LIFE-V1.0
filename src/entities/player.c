@@ -57,12 +57,6 @@ void UpdatePlayer(Player *p, Settings settings, float dt)
         p->on_ground  = false;
     }
 
-    if (p->on_ground && IsKeyPressed(KEY_SPACE)) {
-        p->velocity_y = -PLAYER_JUMP_SPEED;
-        p->is_jumping = true;
-        p->on_ground  = false;
-    }
-
     if (p->is_jumping) {
         p->velocity_y += PLAYER_GRAVITY * dt;
         p->position.y += p->velocity_y * dt;

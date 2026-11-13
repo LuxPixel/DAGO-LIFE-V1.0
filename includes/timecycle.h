@@ -4,8 +4,6 @@
 #include "raylib.h"
 #include <time.h>
 
-#define TIME_SPEED  3600.0f
-
 typedef struct s_time
 {
 	time_t nonformated_time;
@@ -83,5 +81,6 @@ void UpdateSun(t_sun *sun, t_time time, Screen screen);
 void DrawTime(t_time time, Screen screen);
 void DrawSky(t_time time, Screen screen, t_sun sun);
 void DrawSun(t_sun sun);
+float GetAmbientLight(t_time time);
 
 #endif

@@ -227,8 +227,6 @@ void DrawSettingsUI(SettingsUI *sui) {
     Vector2 mouse_pos = GetMousePosition();
     t_settings_layout L = ComputeLayout(width, height);
 
-    bool left_sur     = CheckCollisionPointRec(mouse_pos, L.left_arrow);
-    bool right_sur    = CheckCollisionPointRec(mouse_pos, L.right_arrow);
     bool survol_apply = CheckCollisionPointRec(mouse_pos, L.apply_button);
     bool survol_back  = CheckCollisionPointRec(mouse_pos, L.back_button);
 
@@ -239,20 +237,6 @@ void DrawSettingsUI(SettingsUI *sui) {
     DrawTextEx(theme.font, "OPTIONS",
                (Vector2){L.panel.x + 20, L.panel.y + 20},
                (float)L.font_size_title, 1, theme.text);
-
-    // Résolution
-    DrawTextEx(theme.font, "Resolution :",
-               (Vector2){L.panel.x + L.panel.width * 0.04f, L.left_arrow.y + 4},
-               (float)L.font_size_base, 1, theme.text);
-    DrawButton(L.left_arrow, "<", left_sur, theme);
-    DrawRectangleRounded(L.resolution_rec, 0.08f, 4, Fade((Color){0,0,0,120}, 0.3f));
-    const char *res_name = resolutions[s->resolution_id].name;
-    Vector2 res_size = MeasureTextEx(theme.font, res_name, (float)L.font_size_base, 1);
-    DrawTextEx(theme.font, res_name,
-               (Vector2){L.resolution_rec.x + (L.resolution_rec.width - res_size.x) / 2,
-                         L.resolution_rec.y + (L.resolution_rec.height - res_size.y) / 2},
-               (float)L.font_size_base, 1, theme.text);
-    DrawButton(L.right_arrow, ">", right_sur, theme);
 
     // Volume
     DrawTextEx(theme.font, TextFormat("Volume : %d%%", (int)(s->volume * 100)),

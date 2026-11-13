@@ -1,11 +1,5 @@
 #include "../../includes/dlf.h"
 
-const Resolution resolutions[3] = {
-	{1024, 768, "1024x768"},
-	{1280, 720, "1280x720"},
-	{1920, 1080, "1920x1080"},
-};
-
 void LoadResources(Res *res)
 {
 	Screen screen;

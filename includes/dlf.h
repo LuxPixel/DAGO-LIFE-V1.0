@@ -22,7 +22,6 @@
 #include "intro.h"
 #include "over.h"
 
-extern const Resolution resolutions[3];
 
 // Resources management
 void LoadResources(Res *res);

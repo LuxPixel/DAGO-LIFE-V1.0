@@ -74,7 +74,6 @@ void DrawMainMenu(MainMenu *mm, Font font, Screen screen) {
     DrawRectangleGradientV(0, 0, screen.width, screen.height,
         (Color){10, 10, 25, 255}, (Color){20, 10, 40, 255});
 
-    // --- Fullscreen only : tailles proportionnelles ---
     int title_size = (int)(screen.height * 0.09f);
     if (title_size < 44)  title_size = 44;
     if (title_size > 128) title_size = 128;
@@ -148,12 +147,4 @@ void DrawMainMenu(MainMenu *mm, Font font, Screen screen) {
         DrawText(label, (int)lx, (int)ly, btn_label_size,
             Fade(sel ? WHITE : (Color){180, 180, 200, 255}, mm->btn_alpha));
     }
-
-    const char *hint = "[HAUT/BAS] Naviguer   [ENTREE] Confirmer";
-    float hint_x = (screen.width - MeasureText(hint, hint_size)) / 2.0f;
-    DrawText(hint, (int)hint_x, screen.height - 30, hint_size,
-        Fade((Color){150, 150, 170, 255}, mm->btn_alpha * 0.8f));
-
-    DrawText("v1.0", screen.width - 50, screen.height - 24, 14,
-        Fade((Color){100, 100, 120, 255}, 0.7f));
 }

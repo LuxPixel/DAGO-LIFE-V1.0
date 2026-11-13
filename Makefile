@@ -60,7 +60,7 @@ SRC_DAGO = src/core/dago_life.c src/core/resource_manager.c src/core/data_persis
 			src/entities/timecycle.c src/utils/transition_behaviour.c src/core/music_manager.c\
 			src/entities/weather.c src/ui/inventory.c src/ui/inventory_ui.c \
 			src/entities/secondary_mission.c src/ui/sellnbuy_panel.c src/ui/minimap.c \
-			src/ui/settings_ui.c src/ui/main_menu.c src/utils/key_management.c \
+			src/ui/settings_ui.c src/core/menu_screen.c src/utils/key_management.c \
 			src/core/game_screen.c src/core/logo_screen.c src/core/intro_screen.c src/core/over_screen.c \
 			src/entities/camera.c src/entities/npc.c src/ui/dialogue.c
 

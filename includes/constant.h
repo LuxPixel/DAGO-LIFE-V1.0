@@ -30,4 +30,12 @@
 #define DEFAULT_LIFE  100
 #define DEFAULT_MONEY 1500
 
+#define COL_BG_TOP     ((Color){230, 205, 170, 255})
+#define COL_BG_BOTTOM  ((Color){210, 185, 150, 255})
+#define COL_SHADOW     ((Color){ 74,  59,  51, 255})
+#define COL_WHITE      ((Color){245, 245, 245, 255})
+#define COL_RED        ((Color){220,  40,  40, 255})
+#define COL_GREEN      ((Color){ 20, 160,  90, 255})
+#define COL_GOLD       ((Color){200, 160, 100, 255})
+
 #endif

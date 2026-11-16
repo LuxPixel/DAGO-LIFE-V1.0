@@ -21,12 +21,12 @@ void InitGameScreen(GameScreen *gs, Settings *settings, Data *data,
 
 	InitDialogue(&gs->dialogue);
 	// Dialogue test
-	DialogueLine lines[] = {
-		{ "Bonjour, étranger !", SPEAKER_NPC, false },
-		{ "Tu cherches quelque chose ?", SPEAKER_NPC, false },
-		{ "Oui, je cherche du Vary.", SPEAKER_PLAYER, false },
-	};
-	StartDialogue(&gs->dialogue, lines, 3);
+	// DialogueLine lines[] = {
+	// 	{ "Bonjour, étranger !", SPEAKER_NPC, false },
+	// 	{ "Tu cherches quelque chose ?", SPEAKER_NPC, false },
+	// 	{ "Oui, je cherche du Vary.", SPEAKER_PLAYER, false },
+	// };
+	// StartDialogue(&gs->dialogue, lines, 3);
 }
 
 void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
@@ -45,7 +45,7 @@ void UpdateGameScreen(GameScreen *gs, Res *res, Screen screen, float dt)
         UpdatePlayer(&gs->player, dt);
     }
 
-	UpdateNPCManager(&gs->npc_manager, dt);
+	// UpdateNPCManager(&gs->npc_manager, dt);
 	UpdateCamera2D(&gs->camera, gs->player, screen);	
 
 	UpdateWeather(&gs->weather, res->dt);
@@ -88,7 +88,7 @@ void DrawGameScreen(const GameScreen *gs, const Res *res, Screen screen)
 		DrawRectangle(i*100, (MAP_HEIGHT*0.9), 50, 10, WHITE);
 	}
 	
-	DrawNPCManager(&gs->npc_manager);
+	// DrawNPCManager(&gs->npc_manager);
 	DrawPlayer(gs->player);
 
 	

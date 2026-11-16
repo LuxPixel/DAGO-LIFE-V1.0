@@ -12,12 +12,6 @@ typedef struct {
 typedef struct {
     int width;
     int height;
-    const char *name;
-} Resolution;
-
-typedef struct {
-    int width;
-    int height;
 } Screen;
 
 typedef enum {
@@ -34,6 +28,8 @@ typedef struct {
     float title_alpha;
     float btn_alpha;
     float hover_anim[3];
+    float indicator_y;
+    float exit_fade; 
 } MainMenu;
 
 typedef struct {

@@ -62,10 +62,10 @@ int main(void)
 		if (res.audio_initialized && res.music_manager)
 		{
 			UpdateMusicStream(res.music_manager->musics[res.music_manager->current_id]);
-			if (res.music_manager->volume != settings.volume) {
-				res.music_manager->volume = settings.volume;
+			if (res.music_manager->volume != settings.volume_music) {
+				res.music_manager->volume = settings.volume_music;
 				SetMusicVolume(res.music_manager->musics[res.music_manager->current_id],
-						   settings.volume);
+						   settings.volume_music);
 			}
 		}
 		res.mouse_pos = GetMousePosition();

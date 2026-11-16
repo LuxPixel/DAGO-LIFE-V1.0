@@ -38,11 +38,11 @@ static void UpdateFogLayer(t_cloud *n, int nb)
 	}
 }
 
-static void DrawCloud(Vector2 position, float size)
+static void DrawCloud(Vector2 position, float size, float light_factor)
 {
-	Color lightGray = (Color){240, 240, 240, 255};
-	Color white     = WHITE;
-	Color darkWhite = (Color){220, 220, 220, 255};
+	Color white     = (Color){255 * light_factor, 255 * light_factor, 255 * light_factor, 255};
+    Color lightGray = (Color){240 * light_factor, 240 * light_factor, 240 * light_factor, 255};
+    Color darkWhite = (Color){220 * light_factor, 220 * light_factor, 220 * light_factor, 255};
 
 	DrawCircleV((Vector2){position.x, position.y + size * 0.1f}, size, darkWhite);
 	DrawCircleV((Vector2){position.x + size * 0.8f, position.y - size * 0.1f}, size * 0.8f, darkWhite);
@@ -54,10 +54,13 @@ static void DrawCloud(Vector2 position, float size)
 	DrawCircleV((Vector2){position.x + size * 1.8f, position.y}, size * 0.6f, lightGray);
 }
 
-static void DrawFogLayer(t_cloud *n, int nb)
+static void DrawFogLayer(t_cloud *n, int nb, float light_factor)
 {
-	int i = 0;
-	while (i < nb) { DrawCloud(n[i].pos, n[i].size); i++; }
+    int i = 0;
+    while (i < nb) { 
+        DrawCloud(n[i].pos, n[i].size, light_factor); 
+        i++; 
+    }
 }
 
 // SMOKE
@@ -226,10 +229,10 @@ static void DrawThunder(Weather *w)
 void InitWeather(Weather *w)
 {
 	memset(w, 0, sizeof(Weather));
-	w->fog_active   = false;
+	w->fog_active   = true;
 	w->smoke_active = false;
-	w->rain_active  = true;
-	w->thunder_active = true;
+	w->rain_active  = false;
+	w->thunder_active = false;
 	w->smoke_origin = (Vector2){GetScreenWidth() * 0.8f,
 								GetScreenHeight() * 0.65f};
 	InitFogLayer(w->fog, FOG_CLOUDS_COUNT, 0.1f, 0.3f);
@@ -241,6 +244,7 @@ void InitWeather(Weather *w)
 		w->thunder_sound = LoadSound("assets/sounds/thunder.mp3");
 		w->thunder_sound_loaded = true;
 	}
+	w->day_night_light = 0.5f;
 }
 
 void UpdateWeather(Weather *w, float dt)
@@ -254,7 +258,7 @@ void UpdateWeather(Weather *w, float dt)
 void DrawWeather(Weather *w)
 {
 	if (w->rain_active)    DrawRain(w);
-	if (w->fog_active)     DrawFogLayer(w->fog, FOG_CLOUDS_COUNT);
+	if (w->fog_active)     DrawFogLayer(w->fog, FOG_CLOUDS_COUNT, w->day_night_light);
 	if (w->smoke_active)   DrawSmoke(w);
 	if (w->thunder_active) DrawThunder(w);
 }

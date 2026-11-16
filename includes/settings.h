@@ -22,7 +22,8 @@ typedef struct {
 } Theme;
 
 typedef struct {
-    float volume;
+    float volume_music;
+    float volume_sfx;
 } Settings;
 
 void LoadSettings(Settings *settings);

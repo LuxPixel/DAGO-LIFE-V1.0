@@ -72,6 +72,7 @@ typedef struct s_weather
 	bool lightning_draw;
 	Sound thunder_sound;
 	bool thunder_sound_loaded;
+	float day_night_light;
 } Weather;
 
 void sleep_sec(double sec);

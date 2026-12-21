@@ -1,0 +1,8 @@
+[project]
+name = ".github"
+kind = "game"
+engine = "raylib"
+
+[itch]
+user = "luxpixel"
+game = "dagolife"

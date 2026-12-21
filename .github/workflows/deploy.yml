@@ -1,0 +1,64 @@
+name: Build Game - DAGO-LIFE-V1.0
+on:
+  push: null
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Build game
+      run: cargo build --release
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: DAGO-LIFE-V1.0-linux
+        path: target/release
+    - name: Publish to itch.io
+      uses: josephbmanley/butler-publish-itchio-action@v1
+      with:
+        butler_key: ${{ secrets.BUTLER_CREDENTIALS }}
+        channel: linux
+        itch_game: dagolife
+        itch_user: luxpixel
+        package: target/release
+  build-macos:
+    runs-on: macos-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Build game
+      run: cargo build --release
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: DAGO-LIFE-V1.0-macos
+        path: target/release
+    - name: Publish to itch.io
+      uses: josephbmanley/butler-publish-itchio-action@v1
+      with:
+        butler_key: ${{ secrets.BUTLER_CREDENTIALS }}
+        channel: osx
+        itch_game: dagolife
+        itch_user: luxpixel
+        package: target/release
+  build-windows:
+    runs-on: windows-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Build game
+      run: cargo build --release
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: DAGO-LIFE-V1.0-windows
+        path: target/release
+    - name: Publish to itch.io
+      uses: josephbmanley/butler-publish-itchio-action@v1
+      with:
+        butler_key: ${{ secrets.BUTLER_CREDENTIALS }}
+        channel: windows
+        itch_game: dagolife
+        itch_user: luxpixel
+        package: target/release

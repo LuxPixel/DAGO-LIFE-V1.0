@@ -1,0 +1,8 @@
+[project]
+name = "DAGO-LIFE-V1.0 GIT"
+kind = "game"
+engine = "raylib"
+
+[itch]
+user = "LuxCompany"
+game = "DAGO LIFE"

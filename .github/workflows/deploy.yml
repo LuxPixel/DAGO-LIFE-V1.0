@@ -1,0 +1,40 @@
+name: Build Game - DAGO-LIFE-V1.0 GIT
+on:
+  push:
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Install Raylib
+      run: sudo apt-get update && sudo apt-get install -y build-essential libasound2-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev libwayland-dev libxkbcommon-dev && git clone --depth 1 --branch 5.5 https://github.com/raysan5/raylib.git /tmp/raylib && make -C /tmp/raylib/src PLATFORM=PLATFORM_DESKTOP && sudo make -C /tmp/raylib/src install
+    - name: Build game
+      run: make
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: DAGO-LIFE-V1.0 GIT-linux
+        path: .
+    - name: Publish to itch.io
+      env:
+        BUTLER_API_KEY: ${{ secrets.BUTLER_CREDENTIALS }}
+      run: curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default && unzip -oq butler.zip && chmod +x butler && ./butler push . "LuxCompany/DAGO LIFE:linux"
+  build-windows:
+    runs-on: windows-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Install Raylib
+      run: Invoke-WebRequest -Uri https://github.com/raysan5/raylib/releases/download/5.5/raylib-5.5_win64_mingw-w64.zip -OutFile raylib.zip; Expand-Archive -Path raylib.zip -DestinationPath C:/; Rename-Item C:/raylib-5.5_win64_mingw-w64 C:/raylib
+    - name: Build game
+      run: make
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: DAGO-LIFE-V1.0 GIT-windows
+        path: .
+    - name: Publish to itch.io
+      env:
+        BUTLER_API_KEY: ${{ secrets.BUTLER_CREDENTIALS }}
+      run: Invoke-WebRequest -Uri https://broth.itch.zone/butler/windows-amd64/LATEST/archive/default -OutFile butler.zip; Expand-Archive -Path butler.zip -DestinationPath butler_bin -Force; ./butler_bin/butler.exe push . "LuxCompany/DAGO LIFE:windows"

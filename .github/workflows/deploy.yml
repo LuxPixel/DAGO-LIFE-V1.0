@@ -1,4 +1,4 @@
-name: Build Game - DAGO-LIFE-V1.0 GIT
+name: Build Game - DAGO-LIFE-V1.0
 on:
   push: null
 jobs:
@@ -14,27 +14,47 @@ jobs:
     - name: Upload artifact
       uses: actions/upload-artifact@v4
       with:
-        name: DAGO-LIFE-V1.0 GIT-linux
+        name: DAGO-LIFE-V1.0-linux
         path: .
     - name: Publish to itch.io
       env:
         BUTLER_API_KEY: ${{ secrets.BUTLER_CREDENTIALS }}
-      run: curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default && unzip -oq butler.zip && chmod +x butler && ./butler push . LuxCompany/DAGO LIFE:linux
+      run: curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default && unzip -oq butler.zip && chmod +x butler && ./butler push . LuxCompany/dago-life:linux
+  build-web:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Setup Emscripten
+      uses: mymindstorm/setup-emsdk@v14
+    - name: Install Raylib
+      run: git clone --depth 1 --branch 5.5 https://github.com/raysan5/raylib.git /tmp/raylib && make -C /tmp/raylib/src PLATFORM=PLATFORM_WEB -B
+    - name: Build game
+      run: mkdir -p build-web && emcc $(find src -name '*.c') -o build-web/index.html -I/tmp/raylib/src /tmp/raylib/src/libraylib.a -s USE_GLFW=3 -s ASYNCIFY --preload-file assets -DPLATFORM_WEB
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: DAGO-LIFE-V1.0-web
+        path: build-web
+    - name: Publish to itch.io
+      env:
+        BUTLER_API_KEY: ${{ secrets.BUTLER_CREDENTIALS }}
+      run: curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default && unzip -oq butler.zip && chmod +x butler && ./butler push build-web LuxCompany/dago-life:html5
   build-windows:
     runs-on: windows-latest
     steps:
     - name: Checkout
       uses: actions/checkout@v4
     - name: Install Raylib
-      run: Invoke-WebRequest -Uri https://github.com/raysan5/raylib/releases/download/5.5/raylib-5.5_win64_mingw-w64.zip -OutFile raylib.zip; Expand-Archive -Path raylib.zip -DestinationPath C:/; Rename-Item C:/raylib-5.5_win64_mingw-w64 C:/raylib
+      run: Invoke-WebRequest -Uri https://github.com/raysan5/raylib/releases/download/5.5/raylib-5.5_win64_mingw-w64.zip -OutFile raylib.zip; Expand-Archive -Path raylib.zip -DestinationPath C:/ -Force; Rename-Item C:/raylib-5.5_win64_mingw-w64 C:/raylib; echo "CPATH=C:/raylib/include" >> $env:GITHUB_ENV; echo "C_INCLUDE_PATH=C:/raylib/include" >> $env:GITHUB_ENV; echo "LIBRARY_PATH=C:/raylib/lib" >> $env:GITHUB_ENV
     - name: Build game
       run: make
     - name: Upload artifact
       uses: actions/upload-artifact@v4
       with:
-        name: DAGO-LIFE-V1.0 GIT-windows
+        name: DAGO-LIFE-V1.0-windows
         path: .
     - name: Publish to itch.io
       env:
         BUTLER_API_KEY: ${{ secrets.BUTLER_CREDENTIALS }}
-      run: Invoke-WebRequest -Uri https://broth.itch.zone/butler/windows-amd64/LATEST/archive/default -OutFile butler.zip; Expand-Archive -Path butler.zip -DestinationPath butler_bin -Force; ./butler_bin/butler.exe push . LuxCompany/DAGO LIFE:windows
+      run: Invoke-WebRequest -Uri https://broth.itch.zone/butler/windows-amd64/LATEST/archive/default -OutFile butler.zip; Expand-Archive -Path butler.zip -DestinationPath butler_bin -Force; ./butler_bin/butler.exe push . LuxCompany/dago-life:windows

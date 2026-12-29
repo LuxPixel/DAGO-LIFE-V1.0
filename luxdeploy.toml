@@ -1,8 +1,8 @@
 [project]
-name = "DAGO-LIFE-V1.0 GIT"
+name = "DAGO-LIFE-V1.0"
 kind = "game"
 engine = "raylib"
 
 [itch]
 user = "LuxCompany"
-game = "DAGO LIFE"
+game = "dago-life"
